@@ -1,0 +1,14 @@
+{
+  "name": "@yorgute/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tokens do Yorgute DS em DTCG 2025.10, com CSS e JSON gerados.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["src", "dist"],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "scripts": { "build": "node scripts/build.mjs" }
+}

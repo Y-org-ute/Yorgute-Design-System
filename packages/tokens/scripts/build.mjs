@@ -1,0 +1,96 @@
+// Gera os tokens do Yorgute DS a partir dos arquivos DTCG (2025.10).
+// Entrada: packages/tokens/src/base.tokens.json + sotaques/*.tokens.json
+// Saída:   packages/tokens/dist/tokens.css, tokens.json e contraste.md
+// Sem dependências: roda com `node packages/tokens/scripts/build.mjs`.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pkg = join(here, "..");
+const root = join(pkg, "..", "..");
+const DEFAULT = "limpo"; // sotaque aplicado quando nenhum data-sotaque é informado
+const PREFIX = "yds";
+
+const read = (f) => JSON.parse(readFileSync(f, "utf8"));
+
+// Percorre a árvore DTCG e devolve [{ path, type, value }]
+function flatten(node, path = [], inherited) {
+  const out = [];
+  const type = node.$type ?? inherited;
+  for (const [k, v] of Object.entries(node)) {
+    if (k.startsWith("$")) continue;
+    if (v && typeof v === "object" && "$value" in v) out.push({ path: [...path, k], type: v.$type ?? type, value: v.$value });
+    else if (v && typeof v === "object") out.push(...flatten(v, [...path, k], type));
+  }
+  return out;
+}
+
+const hex2 = (n) => Math.round(n * 255).toString(16).padStart(2, "0");
+function css(t) {
+  const v = t.value;
+  switch (t.type) {
+    case "color": return v.alpha !== undefined && v.alpha < 1 ? v.hex + hex2(v.alpha) : v.hex;
+    case "dimension": case "duration": return `${v.value}${v.unit}`;
+    case "fontFamily": return (Array.isArray(v) ? v : [v]).map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(", ");
+    default: return String(v);
+  }
+}
+const varName = (path) => `--${PREFIX}-${path.join("-")}`;
+
+// Contraste WCAG 2.x
+const lum = ([r, g, b]) => [r, g, b].map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const PAIRS = [
+  ["texto principal / superfície", "color.text.primary", "color.bg.surface"],
+  ["texto secundário / superfície", "color.text.secondary", "color.bg.surface"],
+  ["texto principal / fundo", "color.text.primary", "color.bg.base"],
+  ["texto no botão principal", "color.primary.on", "color.primary.default"],
+  ["sucesso", "color.feedback.success.fg", "color.feedback.success.bg"],
+  ["perigo", "color.feedback.danger.fg", "color.feedback.danger.bg"],
+  ["informação", "color.feedback.info.fg", "color.feedback.info.bg"],
+];
+
+const base = flatten(read(join(pkg, "src", "base.tokens.json")));
+const sotDir = join(root, "sotaques");
+const sotaques = readdirSync(sotDir).filter((f) => f.endsWith(".tokens.json")).sort().map((f) => {
+  const doc = read(join(sotDir, f));
+  const meta = doc.$extensions?.["yds.sotaque"] ?? {};
+  return { name: meta.name ?? f.replace(".tokens.json", ""), scheme: meta.colorScheme ?? "light", desc: doc.$description ?? "", tokens: flatten(doc) };
+});
+
+// Todo sotaque precisa ter exatamente os mesmos papéis
+const keyset = (s) => s.tokens.map((t) => t.path.join(".")).sort().join("|");
+const ref = sotaques.find((s) => s.name === DEFAULT) ?? sotaques[0];
+const errors = sotaques.filter((s) => keyset(s) !== keyset(ref)).map((s) => `O sotaque "${s.name}" não tem os mesmos papéis que "${ref.name}".`);
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+
+const block = (tokens) => tokens.map((t) => `  ${varName(t.path)}: ${css(t)};`).join("\n");
+let out = `/* Yorgute DS · tokens gerados de DTCG 2025.10. Não edite à mão: rode \`npm run tokens\`. */\n\n`;
+out += `:root {\n${block(base)}\n}\n\n`;
+const def = sotaques.find((s) => s.name === DEFAULT);
+out += `:root,\n[data-sotaque="${def.name}"] {\n  color-scheme: ${def.scheme};\n${block(def.tokens)}\n}\n`;
+for (const s of sotaques.filter((s) => s.name !== DEFAULT)) {
+  out += `\n/* ${s.desc} */\n[data-sotaque="${s.name}"] {\n  color-scheme: ${s.scheme};\n${block(s.tokens)}\n}\n`;
+}
+
+const dist = join(pkg, "dist");
+mkdirSync(dist, { recursive: true });
+writeFileSync(join(dist, "tokens.css"), out);
+
+const json = { prefix: PREFIX, default: DEFAULT, base: Object.fromEntries(base.map((t) => [t.path.join("."), css(t)])), sotaques: Object.fromEntries(sotaques.map((s) => [s.name, { colorScheme: s.scheme, description: s.desc, tokens: Object.fromEntries(s.tokens.map((t) => [t.path.join("."), css(t)])) }])) };
+writeFileSync(join(dist, "tokens.json"), JSON.stringify(json, null, 2));
+
+let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. AA = 4,5:1 pra texto normal; 3:1 vale só pra texto grande.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
+let below = 0;
+for (const s of sotaques) {
+  const get = (k) => s.tokens.find((t) => t.path.join(".") === k).value.components;
+  for (const [label, fg, bg] of PAIRS) {
+    const r = ratio(get(fg), get(bg));
+    const res = r >= 4.5 ? "passa AA" : r >= 3 ? "só texto grande" : "não passa";
+    if (r < 4.5) below++;
+    md += `| ${s.name} | ${label} | ${r.toFixed(2).replace(".", ",")}:1 | ${res} |\n`;
+  }
+}
+writeFileSync(join(dist, "contraste.md"), md);
+console.log(`✓ ${base.length} tokens base · ${sotaques.length} sotaques × ${ref.tokens.length} papéis de cor · ${below} pares abaixo de AA (ver dist/contraste.md)`);

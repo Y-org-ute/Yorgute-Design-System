@@ -1,0 +1,14 @@
+{
+  "name": "yorgute-ds",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Yorgute DS: o design system do Yorgute, aberto pra qualquer produto. Brasileiro e pronto pra IA.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "tokens": "node packages/tokens/scripts/build.mjs",
+    "check": "npm run tokens"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,71 @@
+# Yorgute DS
+
+**O design system do [Yorgute](https://yorgute.com), aberto pra qualquer produto.** Brasileiro, pt-BR primeiro e pronto pra IA. É o mesmo sistema que roda o Yorgute, uma rede social sem algoritmo de engajamento, agora com sotaques pra vestir qualquer marca.
+
+> 🚧 **Versão 0, em construção.** O que já funciona: os tokens em DTCG e os 5 sotaques. Os componentes chegam nas próximas ondas (veja o [ROADMAP](./ROADMAP.md)).
+
+## Por que mais um design system
+
+- **pt-BR primeiro.** Doc, exemplos e microcopy nascem em português e ganham inglês e espanhol depois. Quase nenhum DS grande nasce em português.
+- **Sotaques, não só temas.** O mesmo componente fala com o jeito da sua marca. Troca com um atributo, sem recarregar.
+- **Kit social.** Componentes que só uma rede social de verdade precisa: barra de reações, identidade de pessoa, caderninho, linha do tempo, compositor com @menção e #hashtag.
+- **Feito pra IA ler.** `llms.txt`, servidor MCP, skills prontas e regras em `AGENTS.md`. A IA usa o componente certo em vez de inventar.
+- **Contraste conferido no build.** Todo sotaque gera um placar de contraste WCAG. Nada vai pro ar sem você saber o que passa e o que não passa.
+
+## Sotaques
+
+| Sotaque | Esquema | Jeito |
+|---|---|---|
+| `limpo` (padrão) | claro | Neutro e leve, roxo forte. O ponto de partida pra qualquer marca. |
+| `madrugada` | escuro | O Limpo à noite. |
+| `yorgute` | claro | Lilás, amarelo e contorno preto. O sotaque original. |
+| `nebulosa` | escuro | O Yorgute à noite. |
+| `saudade` | claro | Cara de 2004: azul-acinzentado e rosa-choque. |
+
+```html
+<link rel="stylesheet" href="@yorgute/tokens/tokens.css">
+<html data-sotaque="saudade">
+```
+
+## Tokens
+
+Os tokens seguem o formato [DTCG 2025.10](https://www.designtokens.org), o padrão aberto do W3C Design Tokens Community Group.
+
+```bash
+npm run tokens
+```
+
+Gera em `packages/tokens/dist/`:
+
+- `tokens.css`: variáveis `--yds-*`, uma regra por sotaque
+- `tokens.json`: tudo achatado, pra ferramentas e IA
+- `contraste.md`: o placar de contraste de cada sotaque
+
+## Estrutura
+
+```
+packages/
+  tokens/     DTCG → CSS e JSON (funcionando)
+  react/      componentes React
+  css/        só CSS, pra quem não usa React
+  icons/      ícones
+  cli/        npx yorgute-ds add · npx yorgute-ds sotaque
+apps/
+  vitrine/    o nosso "Storybook", feito com o próprio DS
+  yorgute/    o Yorgute como produto de exemplo
+sotaques/     um arquivo DTCG por sotaque
+receitas/     telas prontas
+skills/       skills pra agentes de IA
+mcp/          servidor MCP do DS
+snippets/     snippets de VS Code
+figma/        arquivo da Community e Code Connect
+docs/         decisões (ADRs) e guias
+```
+
+## Contribuir
+
+Leia o [CONTRIBUTING](./CONTRIBUTING.md). Agentes de IA: leiam o [AGENTS.md](./AGENTS.md) primeiro.
+
+## Licença
+
+Código sob [MIT](./LICENSE). A marca Yorgute não entra na licença: veja [MARCA.md](./MARCA.md).

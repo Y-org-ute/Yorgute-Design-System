@@ -1,0 +1,21 @@
+# Yorgute DS
+
+> Design system brasileiro, aberto e pronto pra IA. React + tokens DTCG. pt-BR primeiro. Temas se chamam sotaques e trocam com o atributo data-sotaque na raiz.
+
+Estado: versão 0. Tokens e sotaques funcionam; componentes chegam por ondas.
+
+## Comece por aqui
+
+- [README](README.md): o que é, sotaques, estrutura
+- [AGENTS.md](AGENTS.md): regras inegociáveis pra agentes
+- [ROADMAP](ROADMAP.md): o que existe e o que vem
+
+## Tokens
+
+- [Tokens base](packages/tokens/src/base.tokens.json): espaço, raio, traço, tipografia
+- [Sotaques](sotaques/): limpo (padrão), madrugada, yorgute, nebulosa, saudade
+- Variáveis CSS geradas: prefixo --yds-, por exemplo --yds-color-primary-default, --yds-space-16, --yds-radius-lg
+
+## Decisões
+
+- [ADRs](docs/decisoes/)

@@ -1,0 +1,311 @@
+{
+  "$description": "Neutro e leve, roxo forte como cor principal. O ponto de partida pra qualquer marca. Claro.",
+  "$extensions": {
+    "yds.sotaque": {
+      "name": "limpo",
+      "colorScheme": "light",
+      "origem": "valores lidos de src/ui/foundations do app Yorgute em 30/11/2026"
+    }
+  },
+  "color": {
+    "$type": "color",
+    "bg": {
+      "base": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "surface": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9804,
+            0.9804
+          ],
+          "hex": "#fafafa"
+        }
+      },
+      "hover": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0745,
+            0.0863
+          ],
+          "hex": "#121316",
+          "alpha": 0.0392
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1294,
+            0.1294,
+            0.1294
+          ],
+          "hex": "#212121"
+        }
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "hex": "#666666"
+        }
+      },
+      "tertiary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "hex": "#666666"
+        }
+      },
+      "inverse": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9922,
+            0.9451
+          ],
+          "hex": "#fffdf1"
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0745,
+            0.0863
+          ],
+          "hex": "#121316",
+          "alpha": 0.1608
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5608,
+            0.5608,
+            0.5608
+          ],
+          "hex": "#8f8f8f"
+        }
+      },
+      "field": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "hex": "#666666"
+        }
+      }
+    },
+    "primary": {
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4275,
+            0.2784,
+            0.7529
+          ],
+          "hex": "#6d47c0"
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2902,
+            0.1961,
+            0.5647
+          ],
+          "hex": "#4a3290"
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9608,
+            1.0
+          ],
+          "hex": "#faf5ff"
+        }
+      },
+      "on": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      }
+    },
+    "accent": {
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0745,
+            0.0863
+          ],
+          "hex": "#121316",
+          "alpha": 0.0784
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1294,
+            0.1294,
+            0.1294
+          ],
+          "hex": "#212121"
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9804,
+            0.9804
+          ],
+          "hex": "#fafafa"
+        }
+      }
+    },
+    "feedback": {
+      "success": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8471,
+              0.9412,
+              0.902
+            ],
+            "hex": "#d8f0e6"
+          }
+        },
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0431,
+              0.4471,
+              0.2902
+            ],
+            "hex": "#0b724a"
+          }
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9922,
+              0.9216,
+              0.9255
+            ],
+            "hex": "#fdebec"
+          }
+        },
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6588,
+              0.1882,
+              0.3059
+            ],
+            "hex": "#a8304e"
+          }
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.9216,
+              0.9608
+            ],
+            "hex": "#e6ebf5"
+          }
+        },
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1843,
+              0.4314,
+              0.6275
+            ],
+            "hex": "#2f6ea0"
+          }
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9608,
+              0.9608,
+              0.9608
+            ],
+            "hex": "#f5f5f5"
+          }
+        },
+        "fg": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5608,
+              0.5608,
+              0.5608
+            ],
+            "hex": "#8f8f8f"
+          }
+        }
+      }
+    }
+  }
+}
