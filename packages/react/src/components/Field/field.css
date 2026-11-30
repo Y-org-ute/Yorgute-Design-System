@@ -1,0 +1,20 @@
+/* Field · rótulo, ajuda e mensagens. */
+.yds-field { display: grid; gap: var(--yds-space-8); min-width: 0; }
+.yds-field__label {
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-control);
+  font-weight: var(--yds-font-weight-bold);
+  color: var(--yds-color-text-primary);
+}
+.yds-field__required { color: var(--yds-color-feedback-danger-fg); margin-inline-start: var(--yds-space-4); }
+.yds-field__description,
+.yds-field__message {
+  margin: 0;
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-label);
+  line-height: 1.4;
+}
+.yds-field__description { color: var(--yds-color-text-secondary); }
+.yds-field__message--error { color: var(--yds-color-feedback-danger-fg); }
+.yds-field__message--success { color: var(--yds-color-feedback-success-fg); }
+.yds-field--disabled .yds-field__label { color: var(--yds-color-feedback-disabled-fg); }

@@ -145,6 +145,13 @@
           "unit": "px"
         },
         "$description": "Texto de botão e controles (valor do Button do app)."
+      },
+      "input": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Texto dentro de campos. 16px evita o zoom automático do iOS ao focar."
       }
     },
     "weight": {

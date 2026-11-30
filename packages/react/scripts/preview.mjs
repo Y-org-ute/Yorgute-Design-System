@@ -6,7 +6,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const comps = ["Button", "MadeWithYorgute"];
+const comps = ["Button", "Field", "Checkbox", "MadeWithYorgute"];
 const scenes = [];
 for (const c of comps) {
   const mod = await import(join(root, `.vitrine-build/components/${c}/${c}.vitrine.js`));
@@ -17,7 +17,7 @@ const styles = readFileSync(join(root, "dist/styles.css"), "utf8");
 const sotaques = ["yorgute", "nebulosa", "saudade", "limpo", "madrugada"];
 
 const col = (s) => `<section data-sotaque="${s}" class="sot"><h2>${s}</h2>${scenes
-  .map((sc) => `<div class="scene"><h3>${sc.name}</h3><div class="row">${renderToStaticMarkup(h("div", { style: { display: "contents" } }, sc.render()))}</div></div>`)
+  .map((sc) => `<div class="scene"><h3>${sc.name}</h3><div class="row">${renderToStaticMarkup(h("div", { style: { display: "contents" } }, sc.render()), { identifierPrefix: `${s}-` })}</div></div>`)
   .join("")}</section>`;
 
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

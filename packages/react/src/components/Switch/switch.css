@@ -1,0 +1,31 @@
+/* Switch · trilho e bolinha; o input nativo (role=switch) fica por cima. */
+.yds-switch__track {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--yds-size-icon-md) * 2);
+  height: var(--yds-size-icon-md);
+  border: var(--yds-stroke-regular) solid var(--yds-color-border-field);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-color-bg-surface);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.yds-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--yds-stroke-regular);
+  width: calc(var(--yds-size-icon-md) - var(--yds-space-8));
+  height: calc(var(--yds-size-icon-md) - var(--yds-space-8));
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-color-text-secondary);
+  transform: translateY(-50%);
+  transition: left 120ms ease, background-color 120ms ease;
+}
+.yds-switch:hover .yds-switch__track { border-color: var(--yds-color-text-primary); }
+.yds-switch .yds-choice__input:checked + .yds-switch__track { background: var(--yds-color-primary-default); border-color: var(--yds-color-text-primary); }
+.yds-switch .yds-choice__input:checked + .yds-switch__track .yds-switch__thumb {
+  left: calc(100% - var(--yds-size-icon-md) + var(--yds-space-8) - var(--yds-stroke-regular));
+  background: var(--yds-color-primary-on);
+}
+.yds-switch .yds-choice__input:focus-visible + .yds-switch__track { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); }
+.yds-choice--disabled .yds-switch__track { background: var(--yds-color-feedback-disabled-bg); border-color: var(--yds-color-feedback-disabled-fg); }
+@media (prefers-reduced-motion: reduce) { .yds-switch__track, .yds-switch__thumb { transition: none; } }

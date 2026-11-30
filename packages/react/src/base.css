@@ -10,3 +10,12 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Todo componente mede borda e espaçamento por dentro, sem depender do CSS de quem usa. */
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with, .yds-link),
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with) *,
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with) *::before,
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with) *::after,
+:where(.yds-button)::after {
+  box-sizing: border-box;
+}

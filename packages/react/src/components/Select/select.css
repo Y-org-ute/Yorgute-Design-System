@@ -1,0 +1,4 @@
+/* Select · <select> nativo com a superfície .yds-control. */
+.yds-control__select { appearance: none; cursor: pointer; padding-inline-end: var(--yds-space-24); }
+.yds-control__select:has(option[value=""]:checked) { color: var(--yds-color-text-secondary); }
+.yds-control__chevron { position: absolute; inset-inline-end: var(--yds-space-12); pointer-events: none; }

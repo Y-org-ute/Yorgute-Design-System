@@ -14,8 +14,9 @@ Saiu do benchmark de 30/11/2026, que cruzou os 75 componentes do pacote `@yorgut
 Trazer do `@yorgute/ds` pro `@yorgute/ds`, com nome de mercado, API revisada e tokens `--yds-*`.
 
 - [x] **Button** (piloto, junta Button + ButtonLink)
+- [x] **Lote 1 · formulários:** Field, TextInput, Select
 
-Accordion, Alert, App shell, Avatar, Avatar group, Banner, Breadcrumbs, Checkbox, Chip, Combobox, Date picker, Drawer / Sheet, Empty state, Error summary, File upload, Header, Heading, Hero / Cover, Icon, Image, Label, Link, List, Menu, Navigation, OTP input, Pagination, Popover, Prose, Radio, Scroll area, Segmented control, Select, Skeleton, Split layout, Status label, Table, Tabs, Tag, Text input, Textarea, Toast, Switch, Tooltip, Truncate.
+Accordion, Alert, App shell, Avatar, Avatar group, Banner, Breadcrumbs, Checkbox, Chip, Combobox, Date picker, Drawer / Sheet, Empty state, Error summary, File upload, Header, Heading, Hero / Cover, Icon, Image, Link, List, Menu, Navigation, OTP input, Pagination, Popover, Prose, Radio, Scroll area, Segmented control, Skeleton, Split layout, Status label, Table, Tabs, Tag, Textarea, Toast, Switch, Tooltip, Truncate.
 
 Juntar ou renomear: Button + ButtonLink, CheckboxControl + CheckboxOption, RadioControl + RadioOption, Menu + Dropdown, Autocomplete → Combobox, SwitchToggle → Switch, Hyperlink → Link, FormInputText → TextInput.
 

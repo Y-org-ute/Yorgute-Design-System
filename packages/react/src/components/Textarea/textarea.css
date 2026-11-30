@@ -1,0 +1,21 @@
+/* Textarea · usa a superfície .yds-control do TextInput. */
+.yds-control--multiline { flex-direction: column; align-items: stretch; padding-block: var(--yds-space-8); }
+.yds-control__textarea {
+  height: auto;
+  min-height: calc(var(--yds-font-size-input) * 1.5 * 3);
+  line-height: 1.5;
+  resize: vertical;
+}
+.yds-control__textarea--grow {
+  field-sizing: content;
+  resize: none;
+  max-height: calc(var(--yds-font-size-input) * 1.5 * var(--yds-textarea-max-rows, 8));
+}
+.yds-control__count {
+  align-self: flex-end;
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-label);
+  color: var(--yds-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.yds-control__count--limit { color: var(--yds-color-feedback-danger-fg); }

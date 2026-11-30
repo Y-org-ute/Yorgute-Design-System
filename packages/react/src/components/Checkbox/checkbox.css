@@ -1,0 +1,55 @@
+/* Checkbox, Radio e Switch compartilham .yds-choice. O input nativo fica invisível por cima da área toda. */
+.yds-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--yds-space-8);
+  min-height: var(--yds-size-touch);
+  padding-block: calc((var(--yds-size-touch) - var(--yds-size-icon-md)) / 2);
+  font-family: var(--yds-font-family-text);
+  color: var(--yds-color-text-primary);
+  cursor: pointer;
+}
+.yds-choice__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.yds-choice__box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--yds-size-icon-md);
+  height: var(--yds-size-icon-md);
+  border: var(--yds-stroke-regular) solid var(--yds-color-border-field);
+  background: var(--yds-color-bg-surface);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.yds-choice__box--checkbox { border-radius: var(--yds-radius-sm); }
+.yds-choice__mark { display: none; width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); color: var(--yds-color-primary-on); }
+.yds-choice__mark > svg { width: 100%; height: 100%; stroke-width: 3; }
+.yds-choice:hover .yds-choice__box { border-color: var(--yds-color-text-primary); }
+.yds-choice__input:checked + .yds-choice__box,
+.yds-choice__input:indeterminate + .yds-choice__box,
+.yds-choice__input[aria-checked="mixed"] + .yds-choice__box {
+  background: var(--yds-color-primary-default);
+  border-color: var(--yds-color-text-primary);
+}
+.yds-choice__input:checked:not(:indeterminate):not([aria-checked="mixed"]) + .yds-choice__box .yds-choice__mark--check,
+.yds-choice__input:indeterminate + .yds-choice__box .yds-choice__mark--mixed,
+.yds-choice__input[aria-checked="mixed"] + .yds-choice__box .yds-choice__mark--mixed { display: block; }
+.yds-choice__input:focus-visible + .yds-choice__box {
+  outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary);
+  outline-offset: var(--yds-stroke-regular);
+}
+.yds-choice__input[aria-invalid="true"] + .yds-choice__box { border-color: var(--yds-color-feedback-danger-fg); }
+.yds-choice__text { display: grid; gap: var(--yds-space-4); min-width: 0; }
+.yds-choice__label { font-size: var(--yds-font-size-control); line-height: var(--yds-size-icon-md); }
+.yds-choice__description { font-size: var(--yds-font-size-label); line-height: 1.4; color: var(--yds-color-text-secondary); }
+.yds-choice--disabled { cursor: not-allowed; color: var(--yds-color-feedback-disabled-fg); }
+.yds-choice--disabled .yds-choice__box { background: var(--yds-color-feedback-disabled-bg); border-color: var(--yds-color-feedback-disabled-fg); }

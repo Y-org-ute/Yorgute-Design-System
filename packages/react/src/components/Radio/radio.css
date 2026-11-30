@@ -1,0 +1,8 @@
+/* RadioGroup + Radio · usam .yds-choice do Checkbox. */
+.yds-radio-group { display: grid; gap: var(--yds-space-4); margin: 0; padding: 0; border: 0; min-width: 0; }
+.yds-radio-group > legend { padding: 0; margin-bottom: var(--yds-space-4); }
+.yds-radio-group__options { display: flex; flex-direction: column; }
+.yds-radio-group--horizontal .yds-radio-group__options { flex-direction: row; flex-wrap: wrap; column-gap: var(--yds-space-24); }
+.yds-choice__box--radio { border-radius: var(--yds-radius-full); }
+.yds-choice__dot { display: none; width: var(--yds-space-8); height: var(--yds-space-8); border-radius: var(--yds-radius-full); background: var(--yds-color-primary-on); }
+.yds-choice__input:checked + .yds-choice__box--radio .yds-choice__dot { display: block; }

@@ -19,13 +19,17 @@ import "@yorgute/ds/styles.css";
 
 - `npm run build`: compila pra `dist/` (ESM + tipos) e junta o CSS
 - `npm test`: build + testes de renderização (node:test)
-- `npm run preview`: gera `preview/button.html` com todas as cenas nos 5 sotaques
+- `npm run preview`: gera `preview/index.html` com todas as cenas nos 5 sotaques
 
 ## Componentes
 
 | Componente | Status |
 |---|---|
-| Button | piloto da onda Base · [migração](../../docs/migracao/button.md) |
+| Button | onda Base · [migração](../../docs/migracao/button.md) |
+| Field, TextInput, Textarea, Select | lote 1 · [migração](../../docs/migracao/formularios.md) |
+| Checkbox, RadioGroup + Radio, Switch | lote 1 · [migração](../../docs/migracao/formularios.md) |
+| Link | lote 1 |
+| MadeWithYorgute | selo de crédito, opcional |
 
 Cada componente tem: `Nome.tsx`, `nome.css` (só tokens `--yds-*`), `Nome.vitrine.tsx` (cenas) e teste em `test/`.
 
