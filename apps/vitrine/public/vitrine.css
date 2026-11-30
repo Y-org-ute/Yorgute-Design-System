@@ -18,5 +18,15 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-scene > h2 span { color: var(--yds-color-text-secondary); font-weight: var(--yds-font-weight-regular); }
 .v-stage { display: flex; flex-wrap: wrap; gap: var(--yds-space-12); align-items: center; padding: var(--yds-space-24); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-lg); background: var(--yds-color-bg-surface); }
 .v-footer { padding: var(--yds-space-16) 0; }
-@media (max-width: 760px) { .v-layout { grid-template-columns: 1fr; } .v-nav { display: none; } .v-header { position: static; } }
+.v-scene { min-width: 0; }
+@media (max-width: 760px) {
+  .v-layout { grid-template-columns: minmax(0, 1fr); }
+  .v-header { position: static; padding: var(--yds-space-12) var(--yds-space-16); }
+  .v-controls { width: 100%; }
+  .v-controls .yds-field { flex: 1; min-width: 0; }
+  .v-nav { position: static; display: flex; align-items: flex-start; gap: var(--yds-space-16); max-height: none; overflow-x: auto; padding: var(--yds-space-8) var(--yds-space-16); border-right: 0; border-bottom: var(--yds-stroke-thin) solid var(--yds-color-border-default); }
+  .v-nav__group { flex: none; align-content: start; margin-bottom: 0; }
+  .v-main { padding: var(--yds-space-16); }
+  .v-stage { padding: var(--yds-space-16); }
+}
 .v-theme-box { padding: var(--yds-space-16); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-lg); }

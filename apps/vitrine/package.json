@@ -5,7 +5,8 @@
   "description": "Playground do Yorgute DS (semente da Vitrine): todos os componentes interativos, com troca de sotaque e idioma.",
   "type": "module",
   "scripts": {
-    "dev": "node dev.mjs"
+    "dev": "node dev.mjs",
+    "build": "node build.mjs"
   },
   "devDependencies": {
     "@phosphor-icons/react": "^2.1.10",

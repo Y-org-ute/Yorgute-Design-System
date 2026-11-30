@@ -39,7 +39,7 @@ function App() {
           <header className="v-header">
             <div className="v-brand">
               <strong>Yorgute DS</strong>
-              <span>Vitrine · playground</span>
+              <span>Vitrine · 76 componentes · 5 sotaques · 3 idiomas · ⌘K abre a paleta</span>
             </div>
             <div className="v-controls">
               <Field label="Sotaque"><Select value={sotaque} onChange={(e) => setSotaque(e.target.value)} options={SOTAQUES} /></Field>
