@@ -2,7 +2,9 @@
 
 > Design system brasileiro, aberto e pronto pra IA. React + tokens DTCG. pt-BR primeiro. Temas se chamam sotaques e trocam com o atributo data-sotaque na raiz.
 
-Estado: versão 0. Tokens e sotaques funcionam; componentes chegam por ondas.
+Estado: versão 0. Tokens, sotaques e os 48 componentes da onda Base funcionam.
+Componentes (@yorgute/ds): Accordion, Alert, AppShell, Avatar, AvatarGroup, Banner, BottomNav, Breadcrumbs, Button, Checkbox, Chip, Combobox, Cover, DatePicker, Drawer, EmptyState, ErrorSummary, Field, FileUpload, Header, Heading, Icon, Image, Link, List, MadeWithYorgute, Menu, NavList, OTPInput, Pagination, Popover, Prose, Radio, ScrollArea, SegmentedControl, Select, Skeleton, SplitLayout, StatusLabel, Switch, Table, Tabs, Tag, TextInput, Textarea, Toast, Tooltip, Truncate.
+Guias de migração do pacote antigo: docs/migracao/ (button, formularios, mostrar, navegar, estrutura).
 
 ## Comece por aqui
 

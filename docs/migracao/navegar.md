@@ -10,7 +10,7 @@ Overlays e navegação agora ficam sobre o Base UI (decisão 0005): foco, teclad
 | `Popover` + `useFloatingPanel` | `Popover trigger title` | No celular continua flutuante; pra sheet use `Drawer side="bottom"` |
 | `Menu` + `Dropdown` | `Menu trigger` + `MenuItem` / `MenuLinkItem` / `MenuSeparator` / `MenuGroup` | Setas, letra pra pular, Esc devolve o foco ao botão; `tone="danger"` |
 | `Drawer` + `StackSheet` | `Drawer side="right" | "left" | "bottom"` | Arrastar pra fechar; foco preso dentro; título obrigatório |
-| `SideNavigation` | lote 4 | |
+| `SideNavigation` | `NavList` (lote 4, veja [estrutura](./estrutura.md)) | |
 | `Breadcrumb` | `Breadcrumbs items` | Último item é a página atual (`aria-current`); `renderLink` pro Link do Next |
 | `Pagination` (protótipo do hub) | `Pagination page total onPageChange` ou `getHref` | Com `getHref` vira links (bom pra SEO); faixa com reticências |
 | `AvatarStack` (com dialog próprio) | `AvatarGroup expandable` | A lista completa abre num Popover |

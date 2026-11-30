@@ -13,3 +13,6 @@ export const DangerIcon = () => (<svg {...base}><path d="M12 3.5 21 19H3L12 3.5Z
 export const XIcon = () => (<svg {...base}><path d="M6 6l12 12M18 6 6 18" /></svg>);
 export const ChevronLeftIcon = () => (<svg {...base}><path d="M15 6l-6 6 6 6" /></svg>);
 export const ChevronRightIcon = () => (<svg {...base}><path d="M9 6l6 6-6 6" /></svg>);
+export const UploadIcon = () => (<svg {...base}><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></svg>);
+export const CalendarIcon = () => (<svg {...base}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>);
+export const ClockIcon = () => (<svg {...base}><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>);

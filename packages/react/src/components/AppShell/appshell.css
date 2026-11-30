@@ -1,0 +1,38 @@
+/* AppShell · grid do Yorgute: 320 · 1fr · 320, até 1280px. */
+.yds-shell { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--yds-color-bg-base); color: var(--yds-color-text-primary); font-family: var(--yds-font-family-text); }
+.yds-skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: var(--yds-space-8);
+  left: var(--yds-space-8);
+  padding: var(--yds-space-8) var(--yds-space-16);
+  border-radius: var(--yds-radius-md);
+  background: var(--yds-color-primary-default);
+  color: var(--yds-color-primary-on);
+  font-weight: var(--yds-font-weight-bold);
+  transform: translateY(-200%);
+}
+.yds-skip-link:focus { transform: none; outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); }
+.yds-shell__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--yds-space-24);
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--yds-space-24) var(--yds-space-16);
+}
+.yds-shell__main:focus { outline: 0; }
+.yds-shell__nav, .yds-shell__aside { display: none; }
+.yds-shell__bottom { position: sticky; bottom: 0; z-index: 20; }
+@media (min-width: 900px) {
+  .yds-shell--nav .yds-shell__body { grid-template-columns: 280px minmax(0, 1fr); }
+  .yds-shell__nav { display: block; position: sticky; top: var(--yds-space-24); align-self: start; }
+  .yds-shell__bottom { display: none; }
+}
+@media (min-width: 1200px) {
+  .yds-shell--nav.yds-shell--aside .yds-shell__body { grid-template-columns: 320px minmax(0, 1fr) 320px; }
+  .yds-shell--aside:not(.yds-shell--nav) .yds-shell__body { grid-template-columns: minmax(0, 1fr) 320px; }
+  .yds-shell__aside { display: block; }
+}

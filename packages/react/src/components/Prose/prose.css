@@ -1,0 +1,16 @@
+.yds-prose { font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-text); line-height: 1.6; color: var(--yds-color-text-primary); overflow-wrap: anywhere; }
+.yds-prose > :first-child { margin-top: 0; }
+.yds-prose > :last-child { margin-bottom: 0; }
+.yds-prose :where(p, ul, ol, blockquote, pre, figure) { margin: 0 0 var(--yds-space-12); }
+.yds-prose :where(h2, h3, h4) { margin: var(--yds-space-24) 0 var(--yds-space-8); font-family: var(--yds-font-family-display); line-height: 1.2; }
+.yds-prose h2 { font-size: var(--yds-font-size-heading-sm); }
+.yds-prose :where(h3, h4) { font-size: var(--yds-font-size-text); }
+.yds-prose :where(ul, ol) { padding-inline-start: var(--yds-space-24); }
+.yds-prose li + li { margin-top: var(--yds-space-4); }
+.yds-prose a { color: inherit; font-weight: var(--yds-font-weight-bold); text-decoration-color: var(--yds-color-primary-strong); text-underline-offset: 0.2em; }
+.yds-prose blockquote { padding-inline-start: var(--yds-space-16); border-inline-start: var(--yds-space-4) solid var(--yds-color-accent-strong); color: var(--yds-color-text-secondary); }
+.yds-prose :where(code) { padding: 0.1em 0.35em; border-radius: var(--yds-radius-sm); background: var(--yds-color-bg-hover); font-size: 0.92em; }
+.yds-prose pre { padding: var(--yds-space-12); border-radius: var(--yds-radius-md); background: var(--yds-color-bg-hover); overflow-x: auto; }
+.yds-prose pre code { padding: 0; background: none; }
+.yds-prose img { max-width: 100%; height: auto; border-radius: var(--yds-radius-md); }
+.yds-prose hr { border: 0; border-top: var(--yds-stroke-thin) solid var(--yds-color-border-default); margin: var(--yds-space-24) 0; }

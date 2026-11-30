@@ -2,7 +2,7 @@
 
 **O design system do [Yorgute](https://yorgute.com), aberto pra qualquer produto.** Brasileiro, pt-BR primeiro e pronto pra IA. É o mesmo sistema que roda o Yorgute, uma rede social sem algoritmo de engajamento, agora com sotaques pra vestir qualquer marca.
 
-> 🚧 **Versão 0, em construção.** O que já funciona: os tokens em DTCG e os 5 sotaques. Os componentes chegam nas próximas ondas (veja o [ROADMAP](./ROADMAP.md)).
+> 🚧 **Versão 0, quase lá.** Já funciona: tokens em DTCG, os 5 sotaques e os 48 componentes da onda Base (formulários, mostrar coisas, navegar e sobrepor, estrutura). Falta publicar no npm e a Vitrine no ar (veja o [ROADMAP](./ROADMAP.md)).
 
 ## Por que mais um design system
 

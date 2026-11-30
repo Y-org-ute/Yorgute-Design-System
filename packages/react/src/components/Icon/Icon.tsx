@@ -1,0 +1,28 @@
+import type { HTMLAttributes, ReactNode } from "react";
+
+export type IconProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
+  /** O SVG (da biblioteca do Yorgute, do Phosphor ou seu). */
+  children: ReactNode;
+  /** `sm` 16 · `md` 20 (padrão) · `lg` 24. */
+  size?: "sm" | "md" | "lg";
+  /** Se o ícone sozinho carrega significado, descreva aqui. Sem label, ele é decorativo. */
+  label?: string;
+};
+
+/**
+ * A caixa de todo ícone: tamanho fixo, cor herdada do texto e acessibilidade certa
+ * (decorativo some pro leitor; com label, vira imagem com nome). Antes chamava IconRenderer.
+ */
+export function Icon({ children, size = "md", label, className, ...rest }: IconProps) {
+  return (
+    <span
+      {...rest}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={["yds-icon", `yds-icon--${size}`, className].filter(Boolean).join(" ")}
+    >
+      {children}
+    </span>
+  );
+}

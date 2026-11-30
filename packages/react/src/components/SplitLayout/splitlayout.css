@@ -1,0 +1,7 @@
+.yds-split { container-type: inline-size; }
+.yds-split__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--yds-space-24); }
+@container (min-width: 760px) {
+  .yds-split--end .yds-split__inner { grid-template-columns: minmax(0, 1fr) var(--yds-split-aside); }
+  .yds-split--start .yds-split__inner { grid-template-columns: var(--yds-split-aside) minmax(0, 1fr); }
+  .yds-split--start .yds-split__aside { order: -1; }
+}

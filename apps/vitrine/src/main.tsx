@@ -21,7 +21,7 @@ const IDIOMAS = [
 
 const read = (k: string, fallback: string) => { try { return localStorage.getItem(k) ?? fallback; } catch { return fallback; } };
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function App() {
   const [sotaque, setSotaque] = useState(() => read("yds-sotaque", "yorgute"));

@@ -28,6 +28,16 @@ export type YdsMessages = {
   previous: string;
   next: string;
   page: (n: number) => string;
+  skipToContent: string;
+  noResults: string;
+  openList: string;
+  chooseFile: string;
+  orDropHere: string;
+  removeFile: (name: string) => string;
+  fileTooBig: (name: string, max: string) => string;
+  codeChar: (i: number, n: number) => string;
+  errorSummaryTitle: string;
+  navigation: string;
 };
 
 export const messages: Record<YdsLocale, YdsMessages> = {
@@ -49,6 +59,16 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     previous: "Anterior",
     next: "Próxima",
     page: (n) => `Página ${n}`,
+    skipToContent: "Pular pro conteúdo",
+    noResults: "Nada encontrado",
+    openList: "Abrir lista",
+    chooseFile: "Escolher arquivo",
+    orDropHere: "ou arraste aqui",
+    removeFile: (name) => `Remover ${name}`,
+    fileTooBig: (name, max) => `${name} passa de ${max}`,
+    codeChar: (i, n) => `Caractere ${i} de ${n}`,
+    errorSummaryTitle: "Tem coisa pra arrumar",
+    navigation: "Navegação",
   },
   en: {
     loading: "Loading",
@@ -68,6 +88,16 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     previous: "Previous",
     next: "Next",
     page: (n) => `Page ${n}`,
+    skipToContent: "Skip to content",
+    noResults: "No results",
+    openList: "Open list",
+    chooseFile: "Choose file",
+    orDropHere: "or drop it here",
+    removeFile: (name) => `Remove ${name}`,
+    fileTooBig: (name, max) => `${name} is larger than ${max}`,
+    codeChar: (i, n) => `Character ${i} of ${n}`,
+    errorSummaryTitle: "There is a problem",
+    navigation: "Navigation",
   },
   es: {
     loading: "Cargando",
@@ -87,5 +117,15 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     previous: "Anterior",
     next: "Siguiente",
     page: (n) => `Página ${n}`,
+    skipToContent: "Saltar al contenido",
+    noResults: "Nada encontrado",
+    openList: "Abrir lista",
+    chooseFile: "Elegir archivo",
+    orDropHere: "o arrástralo aquí",
+    removeFile: (name) => `Quitar ${name}`,
+    fileTooBig: (name, max) => `${name} supera ${max}`,
+    codeChar: (i, n) => `Carácter ${i} de ${n}`,
+    errorSummaryTitle: "Hay algo que corregir",
+    navigation: "Navegación",
   },
 };

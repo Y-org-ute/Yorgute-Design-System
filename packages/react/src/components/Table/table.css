@@ -1,0 +1,9 @@
+.yds-table-wrap { overflow-x: auto; border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-lg); background: var(--yds-color-bg-surface); }
+.yds-table-wrap:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); }
+.yds-table { width: 100%; border-collapse: collapse; font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-control); color: var(--yds-color-text-primary); }
+.yds-table__caption { padding: var(--yds-space-12) var(--yds-space-16) 0; text-align: start; font-weight: var(--yds-font-weight-bold); font-size: var(--yds-font-size-text); }
+.yds-table th, .yds-table td { padding: var(--yds-space-12) var(--yds-space-16); text-align: start; vertical-align: top; border-bottom: var(--yds-stroke-thin) solid var(--yds-color-border-default); }
+.yds-table thead th { font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-secondary); white-space: nowrap; }
+.yds-table tbody tr:last-child > * { border-bottom: 0; }
+.yds-table--striped tbody tr:nth-child(even) { background: var(--yds-color-bg-hover); }
+.yds-table .yds-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
