@@ -5,10 +5,16 @@
   "description": "Yorgute DS: o design system do Yorgute, aberto pra qualquer produto. Brasileiro e pronto pra IA.",
   "license": "MIT",
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "tokens": "node packages/tokens/scripts/build.mjs",
-    "check": "npm run tokens"
+    "test": "npm run tokens && npm test -w @yorgute/ds",
+    "preview": "npm run tokens && npm run preview -w @yorgute/ds"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

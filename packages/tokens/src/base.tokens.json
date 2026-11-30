@@ -138,6 +138,13 @@
           "value": 13,
           "unit": "px"
         }
+      },
+      "control": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Texto de botão e controles (valor do Button do app)."
       }
     },
     "weight": {
@@ -154,6 +161,42 @@
       "heavy": {
         "$value": 800
       }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "Alturas de controle e alvo de toque. Valores do app (--size-button-*).",
+    "control-md": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "control-lg": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "touch": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Alvo de toque mínimo (WCAG 2.5.5). Controles menores ganham área invisível até aqui."
+    },
+    "icon-sm": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "icon-md": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Ícone padrão dentro de controles (valor do app)."
     }
   }
 }

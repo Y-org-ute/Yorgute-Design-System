@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "outDir": ".vitrine-build", "declaration": false },
+  "include": ["src"],
+  "exclude": []
+}
