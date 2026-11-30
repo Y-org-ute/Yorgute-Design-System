@@ -46,6 +46,7 @@ const PAIRS = [
   ["texto secundário / superfície", "color.text.secondary", "color.bg.surface"],
   ["texto principal / fundo", "color.text.primary", "color.bg.base"],
   ["texto no botão principal", "color.primary.on", "color.primary.default"],
+  ["texto no botão de destaque", "color.accent.on", "color.accent.default"],
   ["sucesso", "color.feedback.success.fg", "color.feedback.success.bg"],
   ["perigo", "color.feedback.danger.fg", "color.feedback.danger.bg"],
   ["informação", "color.feedback.info.fg", "color.feedback.info.bg"],
@@ -84,7 +85,10 @@ writeFileSync(join(dist, "tokens.json"), JSON.stringify(json, null, 2));
 let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. AA = 4,5:1 pra texto normal; 3:1 vale só pra texto grande.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
 let below = 0;
 for (const s of sotaques) {
-  const get = (k) => s.tokens.find((t) => t.path.join(".") === k).value.components;
+  // Cor com transparência é composta sobre a superfície antes de medir.
+  const raw = (k) => s.tokens.find((t) => t.path.join(".") === k).value;
+  const surface = raw("color.bg.surface").components;
+  const get = (k) => { const v = raw(k); const a = v.alpha ?? 1; return v.components.map((c, i) => c * a + surface[i] * (1 - a)); };
   for (const [label, fg, bg] of PAIRS) {
     const r = ratio(get(fg), get(bg));
     const res = r >= 4.5 ? "passa AA" : r >= 3 ? "só texto grande" : "não passa";

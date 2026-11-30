@@ -130,6 +130,53 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
+            0.9529,
+            0.9098,
+            1.0
+          ],
+          "hex": "#f3e8ff"
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0.7569,
+            0.9647
+          ],
+          "hex": "#dbc1f6"
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9608,
+            1.0
+          ],
+          "hex": "#faf5ff"
+        }
+      },
+      "on": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.0824,
+            0.0824
+          ],
+          "hex": "#151515"
+        }
+      },
+      "$description": "A cor principal da marca: ações principais (botão principal, seleção). No Yorgute é o roxo/lilás."
+    },
+    "accent": {
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
             1.0,
             0.8784,
             0.5098
@@ -169,42 +216,8 @@
           ],
           "hex": "#151515"
         }
-      }
-    },
-    "accent": {
-      "default": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.8588,
-            0.7569,
-            0.9647
-          ],
-          "hex": "#dbc1f6"
-        }
       },
-      "strong": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7255,
-            0.5804,
-            0.8784
-          ],
-          "hex": "#b994e0"
-        }
-      },
-      "soft": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9529,
-            0.9098,
-            1.0
-          ],
-          "hex": "#f3e8ff"
-        }
-      }
+      "$description": "A cor de destaque: chamadas secundárias e realces. No Yorgute é o amarelo."
     },
     "feedback": {
       "success": {

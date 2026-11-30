@@ -130,22 +130,69 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8314,
-            0.8667,
-            0.9333
+            0.1843,
+            0.4314,
+            0.6275
           ],
-          "hex": "#d4ddee"
+          "hex": "#2f6ea0"
         }
       },
       "strong": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2196,
-            0.4941,
-            0.7412
+            0.1569,
+            0.3686,
+            0.5333
           ],
-          "hex": "#387ebd"
+          "hex": "#285e88"
+        }
+      },
+      "soft": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.9216,
+            0.9608
+          ],
+          "hex": "#e6ebf5"
+        }
+      },
+      "on": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "$description": "A cor principal da marca: ações principais (botão principal, seleção). No Yorgute é o roxo/lilás."
+    },
+    "accent": {
+      "default": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7961,
+            0.0118,
+            0.4824
+          ],
+          "hex": "#cb037b"
+        }
+      },
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6784,
+            0.0118,
+            0.4118
+          ],
+          "hex": "#ad0369"
         }
       },
       "soft": {
@@ -163,48 +210,14 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1059,
-            0.1686,
-            0.2745
+            1.0,
+            1.0,
+            1.0
           ],
-          "hex": "#1b2b46"
-        }
-      }
-    },
-    "accent": {
-      "default": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6157,
-            0.698,
-            0.8275
-          ],
-          "hex": "#9db2d3"
+          "hex": "#ffffff"
         }
       },
-      "strong": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9373,
-            0.0157,
-            0.5686
-          ],
-          "hex": "#ef0491"
-        }
-      },
-      "soft": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.902,
-            0.9216,
-            0.9608
-          ],
-          "hex": "#e6ebf5"
-        }
-      }
+      "$description": "A cor de destaque: chamadas secundárias e realces. No Yorgute é o amarelo."
     },
     "feedback": {
       "success": {

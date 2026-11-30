@@ -1,14 +1,14 @@
 # Sotaques
 
-Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org): os mesmos 28 papéis de cor, com valores diferentes. O build falha se um sotaque tiver papel a mais ou a menos.
+Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org): os mesmos 29 papéis de cor, com valores diferentes. O build falha se um sotaque tiver papel a mais ou a menos.
 
 | Papel | Pra quê |
 |---|---|
 | `bg.base`, `bg.surface`, `bg.hover` | fundo da página, de cartões e de hover |
 | `text.primary/secondary/tertiary/inverse` | texto e ícone |
 | `border.default/strong/field` | bordas comuns, fortes e de campo |
-| `primary.default/strong/soft/on` | a cor principal da marca; `on` é o texto em cima dela |
-| `accent.default/strong/soft` | a cor de apoio |
+| `primary.default/strong/soft/on` | a cor principal da marca (no Yorgute, o roxo); `on` é o texto em cima dela |
+| `accent.default/strong/soft/on` | a cor de destaque (no Yorgute, o amarelo) |
 | `feedback.{success,danger,info,disabled}.{bg,fg}` | estados; `fg` é texto e ícone |
 | `feedback.{success,danger,info}.accent` | a cor clara do estado, só de enfeite |
 

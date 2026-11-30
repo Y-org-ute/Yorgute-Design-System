@@ -171,7 +171,8 @@
           ],
           "hex": "#121316"
         }
-      }
+      },
+      "$description": "A cor principal da marca: ações principais (botão principal, seleção). No Yorgute é o roxo/lilás."
     },
     "accent": {
       "default": {
@@ -207,7 +208,19 @@
           ],
           "hex": "#1e1e1e"
         }
-      }
+      },
+      "on": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.9608,
+            0.9608
+          ],
+          "hex": "#f5f5f5"
+        }
+      },
+      "$description": "A cor de destaque: chamadas secundárias e realces. No Yorgute é o amarelo."
     },
     "feedback": {
       "success": {
