@@ -21,3 +21,8 @@ export const EyeIcon = () => (<svg {...base}><path d="M2.5 12S6 5.5 12 5.5 21.5 
 export const EyeOffIcon = () => (<svg {...base}><path d="M4 4l16 16M10 6.1A9.6 9.6 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a17 17 0 0 1-3 3.8M6.5 7.4C4 9.2 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>);
 export const PlusIcon = () => (<svg {...base}><path d="M12 5v14M5 12h14" /></svg>);
 export const StarIcon = ({ filled = false }: { filled?: boolean }) => (<svg {...base} fill={filled ? "currentColor" : "none"}><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z" /></svg>);
+export const HeartIcon = ({ filled = false }: { filled?: boolean }) => (<svg {...base} fill={filled ? "currentColor" : "none"}><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z" /></svg>);
+export const ChatIcon = () => (<svg {...base}><path d="M4.5 18.5 5.6 15A7.5 7.5 0 1 1 9 18.4Z" /></svg>);
+export const PencilIcon = () => (<svg {...base}><path d="M4 20h4L19 9l-4-4L4 16v4Z" /></svg>);
+export const PauseIcon = () => (<svg {...base}><path d="M9 6v12M15 6v12" /></svg>);
+export const PlayIcon = () => (<svg {...base}><path d="M8 5.5v13l10-6.5Z" /></svg>);

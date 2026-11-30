@@ -32,9 +32,9 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 
 - [x] Button group, Carousel, Character count, Command palette, Context menu, Date input, Footer, Hover card, Kbd, Number input, Password input, Rating, Slider, Stepper, Toggle group (ver `docs/migracao/completo.md`)
 
-## v1.2 · kit social (12)
+## v1.2 · kit social (12) ✓
 
-Reaction bar, User identity, Notebook, Timeline / feed, Rich text composer, Relative time, Inline edit, Image cropper, Color picker com aviso de contraste, Masonry, Marquee, Live indicator.
+- [x] Reaction bar, User identity, Notebook, Timeline / feed, Rich text composer (+ SocialText), Relative time, Inline edit, Image cropper, Color picker com aviso de contraste, Masonry, Marquee, Live indicator (ver `docs/migracao/social.md`)
 
 ## Depois
 

@@ -62,6 +62,25 @@ export type YdsMessages = {
   nextSlide: string;
   commandPlaceholder: string;
   commandPalette: string;
+  like: string;
+  likes: (n: number) => string;
+  reply: string;
+  replies: (n: number) => string;
+  loadMore: string;
+  feedEnd: string;
+  edit: string;
+  save: string;
+  send: string;
+  suggestions: string;
+  zoom: string;
+  cropHint: string;
+  contrast: (ratio: string) => string;
+  contrastPass: string;
+  contrastFail: (min: string) => string;
+  fixContrast: string;
+  pause: string;
+  play: string;
+  presence: Record<"online" | "away" | "busy" | "offline" | "live", string>;
 };
 
 export const messages: Record<YdsLocale, YdsMessages> = {
@@ -117,6 +136,25 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     nextSlide: "Próximo",
     commandPlaceholder: "Busque uma ação ou página",
     commandPalette: "Paleta de comandos",
+    like: "Curtir",
+    likes: (n) => (n === 1 ? "1 curtida" : `${n} curtidas`),
+    reply: "Responder",
+    replies: (n) => (n === 1 ? "1 resposta" : `${n} respostas`),
+    loadMore: "Carregar mais",
+    feedEnd: "Você viu tudo por aqui",
+    edit: "Editar",
+    save: "Salvar",
+    send: "Enviar",
+    suggestions: "Sugestões",
+    zoom: "Zoom",
+    cropHint: "Arraste a imagem ou use as setas pra enquadrar",
+    contrast: (r) => `Contraste ${r}:1`,
+    contrastPass: "passa",
+    contrastFail: (min) => `precisa de ${min}:1`,
+    fixContrast: "Ajustar pro mínimo",
+    pause: "Pausar",
+    play: "Continuar",
+    presence: { online: "Online", away: "Ausente", busy: "Ocupada", offline: "Offline", live: "Ao vivo" },
   },
   en: {
     loading: "Loading",
@@ -170,6 +208,25 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     nextSlide: "Next",
     commandPlaceholder: "Search for an action or page",
     commandPalette: "Command palette",
+    like: "Like",
+    likes: (n) => (n === 1 ? "1 like" : `${n} likes`),
+    reply: "Reply",
+    replies: (n) => (n === 1 ? "1 reply" : `${n} replies`),
+    loadMore: "Load more",
+    feedEnd: "You're all caught up",
+    edit: "Edit",
+    save: "Save",
+    send: "Send",
+    suggestions: "Suggestions",
+    zoom: "Zoom",
+    cropHint: "Drag the image or use the arrow keys to frame it",
+    contrast: (r) => `Contrast ${r}:1`,
+    contrastPass: "passes",
+    contrastFail: (min) => `needs ${min}:1`,
+    fixContrast: "Fix to the minimum",
+    pause: "Pause",
+    play: "Play",
+    presence: { online: "Online", away: "Away", busy: "Busy", offline: "Offline", live: "Live" },
   },
   es: {
     loading: "Cargando",
@@ -223,5 +280,24 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     nextSlide: "Siguiente",
     commandPlaceholder: "Busca una acción o página",
     commandPalette: "Paleta de comandos",
+    like: "Me gusta",
+    likes: (n) => (n === 1 ? "1 me gusta" : `${n} me gusta`),
+    reply: "Responder",
+    replies: (n) => (n === 1 ? "1 respuesta" : `${n} respuestas`),
+    loadMore: "Cargar más",
+    feedEnd: "Ya viste todo por aquí",
+    edit: "Editar",
+    save: "Guardar",
+    send: "Enviar",
+    suggestions: "Sugerencias",
+    zoom: "Zoom",
+    cropHint: "Arrastra la imagen o usa las flechas para encuadrarla",
+    contrast: (r) => `Contraste ${r}:1`,
+    contrastPass: "cumple",
+    contrastFail: (min) => `necesita ${min}:1`,
+    fixContrast: "Ajustar al mínimo",
+    pause: "Pausar",
+    play: "Continuar",
+    presence: { online: "En línea", away: "Ausente", busy: "Ocupada", offline: "Desconectada", live: "En vivo" },
   },
 };

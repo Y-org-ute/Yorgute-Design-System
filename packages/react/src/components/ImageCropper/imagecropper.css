@@ -1,0 +1,7 @@
+.yds-cropper { display: grid; gap: var(--yds-space-12); max-width: 100%; }
+.yds-cropper__frame { position: relative; overflow: hidden; max-width: 100%; border-radius: var(--yds-radius-lg); background: var(--yds-color-bg-hover); cursor: grab; touch-action: none; user-select: none; }
+.yds-cropper__frame:active { cursor: grabbing; }
+.yds-cropper__frame:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); }
+.yds-cropper__img { position: absolute; top: 50%; left: 50%; max-width: none; transform-origin: center; pointer-events: none; }
+.yds-cropper__mask { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 var(--yds-stroke-regular) color-mix(in srgb, var(--yds-color-bg-surface) 80%, transparent); }
+.yds-cropper__frame--circle .yds-cropper__mask { border-radius: var(--yds-radius-full); box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--yds-color-text-primary) 45%, transparent), inset 0 0 0 var(--yds-stroke-regular) var(--yds-color-bg-surface); }

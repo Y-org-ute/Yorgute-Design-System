@@ -1,0 +1,15 @@
+.yds-marquee { display: flex; align-items: center; gap: var(--yds-space-8); padding-inline-end: var(--yds-space-4); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-full); background: var(--yds-color-accent-default); color: var(--yds-color-accent-on); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); overflow: hidden; }
+.yds-marquee__viewport { flex: 1; min-width: 0; overflow: hidden; /* Máscara de fade nas pontas: só o alfa importa, a cor é indiferente. */ mask-image: linear-gradient(90deg, transparent, black var(--yds-space-24), black calc(100% - var(--yds-space-24)), transparent); }
+.yds-marquee__track { display: flex; width: max-content; animation: yds-marquee var(--yds-marquee-duration) linear infinite; }
+.yds-marquee__item { flex-shrink: 0; padding: var(--yds-space-8) var(--yds-space-40); white-space: nowrap; }
+@keyframes yds-marquee { to { transform: translateX(-50%); } }
+.yds-marquee:hover .yds-marquee__track, .yds-marquee:focus-within .yds-marquee__track, .yds-marquee--paused .yds-marquee__track { animation-play-state: paused; }
+.yds-marquee__toggle { display: inline-grid; place-items: center; flex-shrink: 0; width: var(--yds-size-touch); height: var(--yds-size-touch); padding: 0; border: 0; border-radius: var(--yds-radius-full); background: transparent; color: inherit; cursor: pointer; }
+.yds-marquee__toggle > svg { width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
+.yds-marquee__toggle:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.yds-marquee__toggle:focus-visible { outline: var(--yds-stroke-regular) solid currentColor; outline-offset: calc(var(--yds-stroke-regular) * -1); }
+@media (prefers-reduced-motion: reduce) {
+  .yds-marquee__track { animation: none; }
+  .yds-marquee__item + .yds-marquee__item, .yds-marquee__toggle { display: none; }
+  .yds-marquee__item { white-space: normal; padding-inline: var(--yds-space-16); }
+}

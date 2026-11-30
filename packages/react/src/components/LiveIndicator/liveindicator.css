@@ -1,0 +1,15 @@
+.yds-live { display: inline-flex; align-items: center; gap: var(--yds-space-8); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-primary); }
+.yds-live--live { padding: var(--yds-space-4) var(--yds-space-8); border-radius: var(--yds-radius-full); background: var(--yds-color-feedback-danger-bg); color: var(--yds-color-feedback-danger-fg); text-transform: none; }
+.yds-live__dot { position: relative; display: inline-block; flex-shrink: 0; width: calc(var(--yds-space-8) + var(--yds-space-4)); height: calc(var(--yds-space-8) + var(--yds-space-4)); border-radius: var(--yds-radius-full); box-sizing: border-box; }
+/* Forma além da cor: cheia, meia-lua, traço, vazia. */
+.yds-live__dot--online { background: var(--yds-color-feedback-success-fg); }
+.yds-live__dot--away { background: linear-gradient(90deg, var(--yds-color-text-secondary) 50%, transparent 50%); border: var(--yds-stroke-regular) solid var(--yds-color-text-secondary); }
+.yds-live__dot--busy { background: var(--yds-color-feedback-danger-fg); }
+.yds-live__dot--busy::after { content: ""; position: absolute; left: 20%; right: 20%; top: 50%; height: var(--yds-stroke-regular); margin-top: calc(var(--yds-stroke-regular) / -2); background: var(--yds-color-bg-surface); border-radius: var(--yds-radius-full); }
+.yds-live__dot--offline { border: var(--yds-stroke-regular) solid var(--yds-color-border-field); }
+.yds-live__dot--live { background: var(--yds-color-feedback-danger-fg); }
+.yds-live__dot--live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--yds-color-feedback-danger-fg); animation: yds-live-pulse 1.6s ease-out infinite; }
+@keyframes yds-live-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .yds-live__dot--live::after { animation: none; } }
+.yds-live-anchor { position: relative; display: inline-flex; }
+.yds-live-anchor > .yds-live__dot { position: absolute; right: 0; bottom: 0; box-shadow: 0 0 0 var(--yds-stroke-regular) var(--yds-color-bg-surface); }

@@ -1,0 +1,5 @@
+/* Antes de medir (servidor, sem JS): grade simples. Depois: cada item na coluna mais curta. */
+.yds-masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--yds-masonry-min)), 1fr)); gap: var(--yds-masonry-gap); margin: 0; padding: 0; list-style: none; }
+.yds-masonry--ready { display: block; position: relative; }
+.yds-masonry--ready > .yds-masonry__item { position: absolute; top: 0; left: 0; }
+.yds-masonry__item { min-width: 0; }
