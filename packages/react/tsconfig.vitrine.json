@@ -1,6 +1,13 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "outDir": ".vitrine-build", "declaration": false },
-  "include": ["src"],
+  "compilerOptions": {
+    "outDir": ".vitrine-build",
+    "declaration": false,
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": [
+    "src"
+  ],
   "exclude": []
 }

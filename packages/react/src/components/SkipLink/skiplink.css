@@ -1,0 +1,13 @@
+.yds-skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: var(--yds-space-8);
+  left: var(--yds-space-8);
+  padding: var(--yds-space-8) var(--yds-space-16);
+  border-radius: var(--yds-radius-md);
+  background: var(--yds-color-primary-default);
+  color: var(--yds-color-primary-on);
+  font-weight: var(--yds-font-weight-bold);
+  transform: translateY(-200%);
+}
+.yds-skip-link:focus { transform: none; outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); }

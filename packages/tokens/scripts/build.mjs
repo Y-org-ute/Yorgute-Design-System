@@ -58,6 +58,11 @@ const PAIRS = [
   ["informação", "color.feedback.info.fg", "color.feedback.info.bg"],
 ];
 
+// Elementos que não são texto (borda de campo, ícone, foco) precisam de 3:1 (WCAG 1.4.11).
+const GRAPHIC_PAIRS = [
+  ["borda de campo / superfície", "color.border.field", "color.bg.surface"],
+];
+
 const base = flatten(read(join(pkg, "src", "base.tokens.json")));
 const sotDir = join(root, "sotaques");
 const sotaques = readdirSync(sotDir).filter((f) => f.endsWith(".tokens.json")).sort().map((f) => {
@@ -88,8 +93,9 @@ writeFileSync(join(dist, "tokens.css"), out);
 const json = { prefix: PREFIX, default: DEFAULT, base: Object.fromEntries(base.map((t) => [t.path.join("."), css(t)])), sotaques: Object.fromEntries(sotaques.map((s) => [s.name, { colorScheme: s.scheme, description: s.desc, tokens: Object.fromEntries(s.tokens.map((t) => [t.path.join("."), css(t)])) }])) };
 writeFileSync(join(dist, "tokens.json"), JSON.stringify(json, null, 2));
 
-let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. AA = 4,5:1 pra texto normal; 3:1 vale só pra texto grande.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
+let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. Texto: AA = 4,5:1 (3:1 vale só pra texto grande). Elemento gráfico (borda de campo): 3:1.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
 let below = 0;
+let belowGraphic = 0;
 for (const s of sotaques) {
   // Cor com transparência é composta sobre a superfície antes de medir.
   const raw = (k) => s.tokens.find((t) => t.path.join(".") === k).value;
@@ -101,6 +107,11 @@ for (const s of sotaques) {
     if (r < 4.5) below++;
     md += `| ${s.name} | ${label} | ${r.toFixed(2).replace(".", ",")}:1 | ${res} |\n`;
   }
+  for (const [label, fg, bg] of GRAPHIC_PAIRS) {
+    const r = ratio(get(fg), get(bg));
+    if (r < 3) belowGraphic++;
+    md += `| ${s.name} | ${label} | ${r.toFixed(2).replace(".", ",")}:1 | ${r >= 3 ? "passa (gráfico)" : "não passa (gráfico)"} |\n`;
+  }
 }
 writeFileSync(join(dist, "contraste.md"), md);
-console.log(`✓ ${base.length} tokens base · ${sotaques.length} sotaques × ${ref.tokens.length} papéis de cor · ${below} pares abaixo de AA (ver dist/contraste.md)`);
+console.log(`✓ ${base.length} tokens base · ${sotaques.length} sotaques × ${ref.tokens.length} papéis de cor · ${below} pares de texto abaixo de AA · ${belowGraphic} elementos gráficos abaixo de 3:1 (ver dist/contraste.md)`);

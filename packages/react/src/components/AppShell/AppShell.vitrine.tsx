@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HeartIcon, ChatCircleIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import type { Scene } from "../Button/Button.vitrine.js";
 import { AppShell } from "./AppShell.js";
 import { Header } from "../Header/Header.js";
@@ -34,7 +35,6 @@ const Users = svg("M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
 const Bell = svg("M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4");
 const Grid = svg("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z");
 const Rows = svg("M4 6h16M4 12h16M4 18h16");
-const Star = svg("M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z");
 
 const cover = `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><rect width="400" height="240" fill="url(#g)"/><circle cx="300" cy="80" r="50" fill="#fff" opacity=".35"/><path d="M0 200 Q100 140 200 190 T400 170 V240 H0Z" fill="#000" opacity=".2"/></svg>')}`;
 
@@ -124,7 +124,8 @@ export const scenes: Scene[] = [
           </Prose>
         </SplitLayout>
         <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-          <Icon size="sm"><Star /></Icon><Icon><Star /></Icon><Icon size="lg" label="Favorito"><Star /></Icon>
+          <Icon size="sm"><HeartIcon /></Icon><Icon><HeartIcon /></Icon><Icon size="lg" label="Curtido"><HeartIcon weight="fill" /></Icon>
+          <Icon size="lg"><ChatCircleIcon weight="duotone" /></Icon><Icon size="lg"><UsersThreeIcon weight="bold" /></Icon>
         </div>
       </div>
     ),

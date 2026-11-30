@@ -1,5 +1,6 @@
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
+import { usePortalContainer } from "../../provider/YdsProvider.js";
 
 export type MenuProps = {
   /** O elemento que abre o menu (geralmente um Button). */
@@ -17,10 +18,11 @@ export type MenuProps = {
  * Esc fecha e o foco volta pro botão. Junta o Menu e o Dropdown antigos.
  */
 export function Menu({ trigger, children, side = "bottom", align = "start", open, onOpenChange, className }: MenuProps) {
+  const portal = usePortalContainer();
   return (
     <BaseMenu.Root open={open} onOpenChange={onOpenChange}>
       <BaseMenu.Trigger render={trigger} />
-      <BaseMenu.Portal>
+      <BaseMenu.Portal container={portal}>
         <BaseMenu.Positioner side={side} align={align} sideOffset={4} collisionPadding={8} className="yds-floating">
           <BaseMenu.Popup className={["yds-menu", className].filter(Boolean).join(" ")}>{children}</BaseMenu.Popup>
         </BaseMenu.Positioner>

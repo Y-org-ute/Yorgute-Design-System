@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 export type IconProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
-  /** O SVG (da biblioteca do Yorgute, do Phosphor ou seu). */
+  /** O SVG. Recomendado: um ícone do Phosphor (`@phosphor-icons/react`), como `<HeartIcon />`. Qualquer SVG funciona. */
   children: ReactNode;
   /** `sm` 16 · `md` 20 (padrão) · `lg` 24. */
   size?: "sm" | "md" | "lg";
@@ -12,6 +12,10 @@ export type IconProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
 /**
  * A caixa de todo ícone: tamanho fixo, cor herdada do texto e acessibilidade certa
  * (decorativo some pro leitor; com label, vira imagem com nome). Antes chamava IconRenderer.
+ *
+ * @example
+ * import { HeartIcon } from "@phosphor-icons/react";
+ * <Icon label="Curtido"><HeartIcon weight="fill" /></Icon>
  */
 export function Icon({ children, size = "md", label, className, ...rest }: IconProps) {
   return (

@@ -1,5 +1,6 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
+import { usePortalContainer } from "../../provider/YdsProvider.js";
 
 export type TooltipProps = {
   /** O texto da dica. Curto, e nunca informação essencial: no celular ele não aparece. */
@@ -18,10 +19,11 @@ export type TooltipProps = {
  * continua obrigatório: a dica complementa, não substitui. No toque, o Base UI não mostra dica.
  */
 export function Tooltip({ content, children, side = "top", delay, open, onOpenChange }: TooltipProps) {
+  const portal = usePortalContainer();
   return (
     <BaseTooltip.Root open={open} onOpenChange={onOpenChange}>
       <BaseTooltip.Trigger delay={delay} render={children} />
-      <BaseTooltip.Portal>
+      <BaseTooltip.Portal container={portal}>
         <BaseTooltip.Positioner side={side} sideOffset={8} className="yds-floating">
           <BaseTooltip.Popup className="yds-tooltip">{content}</BaseTooltip.Popup>
         </BaseTooltip.Positioner>

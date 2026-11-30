@@ -12,7 +12,7 @@ const html = (el) => renderToStaticMarkup(el);
 
 test("AppShell: link de pular pro conteúdo aponta pro main com id", () => {
   const out = html(h(AppShell, { header: h(Header, { logo: "Yorgute" }), nav: "nav", aside: "lado" }, "miolo"));
-  assert.match(out, /<a class="yds-skip-link" href="#conteudo">Pular pro conteúdo<\/a>/);
+  assert.match(out, /<a href="#conteudo" class="yds-skip-link">Pular pro conteúdo<\/a>/);
   assert.match(out, /<main[^>]*id="conteudo"[^>]*tabindex="-1"|<main[^>]*tabindex="-1"[^>]*id="conteudo"/);
   assert.match(out, /<header/);
   assert.match(out, /<aside/);

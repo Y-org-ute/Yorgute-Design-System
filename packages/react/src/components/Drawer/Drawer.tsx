@@ -1,6 +1,6 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
-import { useYds } from "../../provider/YdsProvider.js";
+import { useYds, usePortalContainer } from "../../provider/YdsProvider.js";
 import { XIcon } from "../../icons/internal.js";
 
 export type DrawerProps = {
@@ -27,11 +27,12 @@ const swipe = { right: "right", left: "left", bottom: "down" } as const;
  * Prende o foco dentro, Esc e o fundo fecham, dá pra arrastar pra fechar. Junta Drawer e StackSheet.
  */
 export function Drawer({ trigger, title, description, children, footer, side = "right", open, defaultOpen, onOpenChange, className }: DrawerProps) {
+  const portal = usePortalContainer();
   const { messages } = useYds();
   return (
     <BaseDrawer.Root swipeDirection={swipe[side]} open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger ? <BaseDrawer.Trigger render={trigger} /> : null}
-      <BaseDrawer.Portal>
+      <BaseDrawer.Portal container={portal}>
         <BaseDrawer.Backdrop className="yds-drawer__backdrop" />
         <BaseDrawer.Viewport className={`yds-drawer__viewport yds-drawer__viewport--${side}`}>
           <BaseDrawer.Popup className={["yds-drawer", `yds-drawer--${side}`, className].filter(Boolean).join(" ")}>

@@ -7,7 +7,8 @@ Regras pra qualquer agente de IA (Claude, Cursor, Copilot…) que for usar ou co
 1. Use um componente existente antes de criar um novo. A lista está em `llms.txt` e no servidor MCP (`mcp/`).
 2. Cor, espaço, raio e tipografia vêm **só** de variáveis `--yds-*`. Nunca escreva hex, rgb ou px solto em componente.
 3. Use os papéis, não a aparência: `--yds-color-primary-default`, não "o roxo".
-4. O sotaque é escolhido na raiz (`data-sotaque`). Componente nunca sabe em qual sotaque está.
+4. O sotaque é escolhido na raiz (`data-sotaque`) ou numa área com `ThemeProvider`. Componente nunca sabe em qual sotaque está.
+5. Ícones: Phosphor (`@phosphor-icons/react`) dentro de `<Icon>`. Ícone sozinho com significado leva `label`.
 
 ## Contribuir com o DS
 
@@ -15,6 +16,7 @@ Regras pra qualquer agente de IA (Claude, Cursor, Copilot…) que for usar ou co
 - **Componente novo nasce completo** ou não nasce: código, cenas na Vitrine, doc, página no Figma e checagem de acessibilidade.
 - **Acessibilidade AA é piso**, não meta: foco visível, teclado, papéis ARIA corretos, alvo de toque de 44px.
 - **Texto de interface vem de `locale`**, nunca fixo no componente.
+- **Ícone é Phosphor (`@phosphor-icons/react`) dentro de `<Icon>`**. Nunca SVG solto sem tamanho; ícone sozinho com significado leva `label`.
 - **Nunca substitua uma versão de componente apagando a outra.** A que perde vira variante `legacy`.
 - Mudou token? Rode `npm run tokens` e confira `packages/tokens/dist/contraste.md`.
 

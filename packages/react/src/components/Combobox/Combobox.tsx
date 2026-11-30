@@ -1,6 +1,6 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { useMemo, useRef, type ReactNode } from "react";
-import { useYds } from "../../provider/YdsProvider.js";
+import { useYds, usePortalContainer } from "../../provider/YdsProvider.js";
 import { useFieldControlProps } from "../Field/Field.js";
 import { CheckIcon, ChevronDownIcon, EraserIcon } from "../../icons/internal.js";
 
@@ -29,6 +29,7 @@ export type ComboboxProps = {
  * Use quando a lista passa de uns 10 itens (cidades, espaços, pessoas). Lista curta: Select.
  */
 export function Combobox({ options, value, defaultValue, onValueChange, placeholder, name, emptyText, className, ...props }: ComboboxProps) {
+  const portal = usePortalContainer();
   const { messages } = useYds();
   const control = useFieldControlProps(props);
   const group = useRef<HTMLDivElement>(null);
@@ -54,7 +55,7 @@ export function Combobox({ options, value, defaultValue, onValueChange, placehol
         <BaseCombobox.Clear className="yds-control__clear" aria-label={messages.clear}><EraserIcon /></BaseCombobox.Clear>
         <BaseCombobox.Trigger className="yds-combobox__trigger" aria-label={messages.openList}><ChevronDownIcon /></BaseCombobox.Trigger>
       </BaseCombobox.InputGroup>
-      <BaseCombobox.Portal>
+      <BaseCombobox.Portal container={portal}>
         <BaseCombobox.Positioner anchor={group} align="start" sideOffset={4} collisionPadding={8} className="yds-floating">
           <BaseCombobox.Popup className="yds-menu yds-combobox__popup">
             <BaseCombobox.Empty className="yds-combobox__empty">{emptyText ?? messages.noResults}</BaseCombobox.Empty>

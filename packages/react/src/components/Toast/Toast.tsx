@@ -1,6 +1,6 @@
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import type { ReactNode } from "react";
-import { useYds } from "../../provider/YdsProvider.js";
+import { useYds, usePortalContainer } from "../../provider/YdsProvider.js";
 import { statusIcon, type FeedbackStatus } from "../Alert/Alert.js";
 import { XIcon } from "../../icons/internal.js";
 
@@ -26,10 +26,11 @@ export type ToastProviderProps = {
  * Por baixo é o Toast do Base UI: fila, pausa no hover, foco e aviso pro leitor de tela.
  */
 export function ToastProvider({ children, limit = 3, timeout = 5000 }: ToastProviderProps) {
+  const portal = usePortalContainer();
   return (
     <BaseToast.Provider limit={limit} timeout={timeout}>
       {children}
-      <BaseToast.Portal>
+      <BaseToast.Portal container={portal}>
         <BaseToast.Viewport className="yds-toast-viewport">
           <ToastList />
         </BaseToast.Viewport>

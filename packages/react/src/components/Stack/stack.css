@@ -1,0 +1,5 @@
+.yds-stack { display: flex; gap: var(--yds-stack-gap, var(--yds-space-16)); align-items: var(--yds-stack-align, stretch); justify-content: var(--yds-stack-justify, flex-start); min-width: 0; margin: 0; padding: 0; }
+.yds-stack--vertical { flex-direction: column; }
+.yds-stack--horizontal { flex-direction: row; align-items: var(--yds-stack-align, center); }
+.yds-stack--wrap { flex-wrap: wrap; }
+:where(ul.yds-stack, ol.yds-stack) { list-style: none; }

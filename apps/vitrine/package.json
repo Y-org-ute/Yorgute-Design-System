@@ -8,6 +8,7 @@
     "dev": "node dev.mjs"
   },
   "devDependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "esbuild": "0.24.0"
   }
 }

@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
-import { useYds } from "../../provider/YdsProvider.js";
+import { SkipLink } from "../SkipLink/SkipLink.js";
 
 export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
   /** Barra do topo (use o Header). */
@@ -20,10 +20,9 @@ export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
  * (container de até 1280). Já vem com o link "Pular pro conteúdo" pra quem navega por teclado.
  */
 export function AppShell({ header, nav, aside, bottomNav, mainId = "conteudo", className, children, ...rest }: AppShellProps) {
-  const { messages } = useYds();
   return (
     <div {...rest} className={["yds-shell", nav && "yds-shell--nav", aside && "yds-shell--aside", bottomNav && "yds-shell--bottom", className].filter(Boolean).join(" ")}>
-      <a className="yds-skip-link" href={`#${mainId}`}>{messages.skipToContent}</a>
+      <SkipLink href={`#${mainId}`} />
       {header}
       <div className="yds-shell__body">
         {nav ? <div className="yds-shell__nav">{nav}</div> : null}

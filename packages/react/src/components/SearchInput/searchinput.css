@@ -1,0 +1,2 @@
+.yds-search .yds-control__input::-webkit-search-cancel-button, .yds-search .yds-control__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.yds-search { border-radius: var(--yds-radius-full); }

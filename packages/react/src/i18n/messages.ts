@@ -38,6 +38,9 @@ export type YdsMessages = {
   codeChar: (i: number, n: number) => string;
   errorSummaryTitle: string;
   navigation: string;
+  cancel: string;
+  search: string;
+  progress: string;
 };
 
 export const messages: Record<YdsLocale, YdsMessages> = {
@@ -69,6 +72,9 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     codeChar: (i, n) => `Caractere ${i} de ${n}`,
     errorSummaryTitle: "Tem coisa pra arrumar",
     navigation: "Navegação",
+    cancel: "Cancelar",
+    search: "Buscar",
+    progress: "Progresso",
   },
   en: {
     loading: "Loading",
@@ -98,6 +104,9 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     codeChar: (i, n) => `Character ${i} of ${n}`,
     errorSummaryTitle: "There is a problem",
     navigation: "Navigation",
+    cancel: "Cancel",
+    search: "Search",
+    progress: "Progress",
   },
   es: {
     loading: "Cargando",
@@ -127,5 +136,8 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     codeChar: (i, n) => `Carácter ${i} de ${n}`,
     errorSummaryTitle: "Hay algo que corregir",
     navigation: "Navegación",
+    cancel: "Cancelar",
+    search: "Buscar",
+    progress: "Progreso",
   },
 };

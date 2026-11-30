@@ -1,0 +1,8 @@
+.yds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: calc(var(--yds-space-16) + var(--yds-space-4)); height: calc(var(--yds-space-16) + var(--yds-space-4)); padding: 0 var(--yds-space-4); border-radius: var(--yds-radius-full); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yds-badge--danger { background: var(--yds-color-feedback-danger-fg); color: var(--yds-color-bg-surface); }
+.yds-badge--accent { background: var(--yds-color-accent-default); color: var(--yds-color-accent-on); }
+.yds-badge--primary { background: var(--yds-color-primary-default); color: var(--yds-color-primary-on); }
+.yds-badge--neutral { background: var(--yds-color-text-primary); color: var(--yds-color-bg-surface); }
+.yds-badge--dot { min-width: 0; width: calc(var(--yds-space-8) + var(--yds-space-4)); height: calc(var(--yds-space-8) + var(--yds-space-4)); padding: 0; }
+.yds-badge-anchor { position: relative; display: inline-flex; }
+.yds-badge-anchor > .yds-badge { position: absolute; top: 0; right: 0; transform: translate(35%, -35%); box-shadow: 0 0 0 var(--yds-stroke-regular) var(--yds-color-bg-surface); }

@@ -1,6 +1,6 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
-import { useYds } from "../../provider/YdsProvider.js";
+import { useYds, usePortalContainer } from "../../provider/YdsProvider.js";
 import { XIcon } from "../../icons/internal.js";
 
 export type PopoverProps = {
@@ -22,11 +22,12 @@ export type PopoverProps = {
 
 /** Painel que abre ao clicar, preso a um elemento. Esc e clique fora fecham; o foco volta pro gatilho. */
 export function Popover({ trigger, title, description, children, side = "bottom", align = "center", showClose = true, open, defaultOpen, onOpenChange, className }: PopoverProps) {
+  const portal = usePortalContainer();
   const { messages } = useYds();
   return (
     <BasePopover.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <BasePopover.Trigger render={trigger} />
-      <BasePopover.Portal>
+      <BasePopover.Portal container={portal}>
         <BasePopover.Positioner side={side} align={align} sideOffset={8} collisionPadding={8} className="yds-floating">
           <BasePopover.Popup className={["yds-popover", className].filter(Boolean).join(" ")}>
             {title || showClose ? (

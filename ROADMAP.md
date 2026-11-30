@@ -23,9 +23,10 @@ Juntar ou renomear: Button + ButtonLink, CheckboxControl + CheckboxOption, Radio
 
 Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable (vão pra Vitrine); BrandLogo, LegalOverlay, PageIntro, SpaceCoverHeader, PublicPageShell e os cards de atividade (vão pro app de exemplo).
 
-## v1.0 · essencial (14)
+## v1.0 · essencial (14) ✓
 
-Dialog, Alert dialog, Badge, Card, Field, Fieldset, Progress bar, Search input, Separator, Skip link, Spinner, Stack / layout, Theme provider, Visually hidden.
+- [x] Dialog, Alert dialog, Badge, Card, Field, Fieldset, Progress bar, Search input, Separator, Skip link, Spinner, Stack / layout, Theme provider, Visually hidden
+- [ ] Decidir o token de marca gráfica (3:1) e a borda de campo do Saudade (ver `docs/migracao/essencial.md`)
 
 ## v1.1 · completo (15)
 

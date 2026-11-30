@@ -1,0 +1,5 @@
+.yds-fieldset { display: grid; gap: var(--yds-space-8); min-width: 0; margin: 0; padding: 0; border: 0; font-family: var(--yds-font-family-text); color: var(--yds-color-text-primary); }
+.yds-fieldset__legend { padding: 0; margin-bottom: var(--yds-space-4); font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-bold); }
+.yds-fieldset__description { margin: 0; font-size: var(--yds-font-size-control); color: var(--yds-color-text-secondary); }
+.yds-fieldset__fields { display: grid; gap: var(--yds-space-8); padding-top: var(--yds-space-8); }
+.yds-fieldset:disabled { color: var(--yds-color-feedback-disabled-fg); }
