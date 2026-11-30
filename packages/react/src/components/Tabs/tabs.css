@@ -1,0 +1,41 @@
+/* Tabs · sublinhado que desliza (Indicator do Base UI expõe --active-tab-*). */
+.yds-tabs { display: grid; gap: var(--yds-space-16); min-width: 0; font-family: var(--yds-font-family-text); }
+.yds-tabs__list {
+  position: relative;
+  display: flex;
+  gap: var(--yds-space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: var(--yds-stroke-thin) solid var(--yds-color-border-default);
+}
+.yds-tabs__tab {
+  position: relative;
+  flex-shrink: 0;
+  min-height: var(--yds-size-touch);
+  padding: 0 var(--yds-space-12);
+  border: 0;
+  border-radius: var(--yds-radius-md) var(--yds-radius-md) 0 0;
+  background: transparent;
+  color: var(--yds-color-text-secondary);
+  font: inherit;
+  font-size: var(--yds-font-size-control);
+  font-weight: var(--yds-font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.yds-tabs__tab:hover { color: var(--yds-color-text-primary); background: var(--yds-color-bg-hover); }
+.yds-tabs__tab[data-active] { color: var(--yds-color-text-primary); }
+.yds-tabs__tab[data-disabled] { color: var(--yds-color-feedback-disabled-fg); cursor: not-allowed; }
+.yds-tabs__tab:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: calc(var(--yds-stroke-regular) * -1); }
+.yds-tabs__indicator {
+  position: absolute;
+  bottom: calc(var(--yds-stroke-thin) * -1);
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  height: var(--yds-stroke-regular);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-color-text-primary);
+  transition: left 200ms ease, width 200ms ease;
+}
+.yds-tabs__panel:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-space-4); border-radius: var(--yds-radius-sm); }
+@media (prefers-reduced-motion: reduce) { .yds-tabs__indicator { transition: none; } }

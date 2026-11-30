@@ -1,0 +1,17 @@
+/* Superfícies flutuantes (tooltip, popover, menu) compartilham entrada e saída. */
+.yds-floating { z-index: 900; outline: 0; }
+.yds-tooltip {
+  max-width: 240px;
+  padding: var(--yds-space-4) var(--yds-space-8);
+  border-radius: var(--yds-radius-sm);
+  background: var(--yds-color-text-primary);
+  color: var(--yds-color-bg-surface);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-label);
+  line-height: 1.4;
+  transform-origin: var(--transform-origin);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.yds-tooltip[data-starting-style], .yds-tooltip[data-ending-style] { opacity: 0; transform: scale(0.96); }
+.yds-tooltip[data-instant] { transition: none; }
+@media (prefers-reduced-motion: reduce) { .yds-tooltip { transition: opacity 120ms ease; transform: none; } }

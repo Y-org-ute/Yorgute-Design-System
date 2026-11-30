@@ -19,6 +19,7 @@ import "@yorgute/ds/styles.css";
 
 - `npm run build`: compila pra `dist/` (ESM + tipos) e junta o CSS
 - `npm test`: build + testes de renderização (node:test)
+- `npm run play` (na raiz): playground interativo
 - `npm run preview`: gera `preview/index.html` com todas as cenas nos 5 sotaques
 
 ## Componentes
@@ -33,6 +34,8 @@ import "@yorgute/ds/styles.css";
 | Tag, Chip, StatusLabel | lote 2 |
 | Avatar, AvatarGroup, Image | lote 2 |
 | Skeleton, EmptyState, Truncate | lote 2 |
+| Tabs, Accordion, Breadcrumbs, Pagination | lote 3 · [migração](../../docs/migracao/navegar.md) |
+| Menu, Popover, Tooltip, Drawer (lateral e sheet) | lote 3, sobre o Base UI |
 | MadeWithYorgute | selo de crédito, opcional |
 
 Cada componente tem: `Nome.tsx`, `nome.css` (só tokens `--yds-*`), `Nome.vitrine.tsx` (cenas) e teste em `test/`.

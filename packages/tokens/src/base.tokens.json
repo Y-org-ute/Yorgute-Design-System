@@ -205,5 +205,39 @@
       },
       "$description": "Ícone padrão dentro de controles (valor do app)."
     }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "floating": {
+      "$description": "Painéis flutuantes (popover, menu, gaveta). Leve, sem a sombra sólida antiga.",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.14,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
   }
 }

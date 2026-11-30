@@ -11,3 +11,5 @@ export const InfoIcon = () => (<svg {...base}><circle cx="12" cy="12" r="9" /><p
 export const SuccessIcon = () => (<svg {...base}><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>);
 export const DangerIcon = () => (<svg {...base}><path d="M12 3.5 21 19H3L12 3.5Z" /><path d="M12 10v4M12 16.5h.01" /></svg>);
 export const XIcon = () => (<svg {...base}><path d="M6 6l12 12M18 6 6 18" /></svg>);
+export const ChevronLeftIcon = () => (<svg {...base}><path d="M15 6l-6 6 6 6" /></svg>);
+export const ChevronRightIcon = () => (<svg {...base}><path d="M9 6l6 6-6 6" /></svg>);

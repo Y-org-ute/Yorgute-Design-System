@@ -12,7 +12,8 @@
   "scripts": {
     "tokens": "node packages/tokens/scripts/build.mjs",
     "test": "npm run tokens && npm test -w @yorgute/ds",
-    "preview": "npm run tokens && npm run preview -w @yorgute/ds"
+    "preview": "npm run tokens && npm run preview -w @yorgute/ds",
+    "play": "npm run dev -w @yorgute/vitrine"
   },
   "engines": {
     "node": ">=20"

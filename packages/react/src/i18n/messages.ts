@@ -21,6 +21,13 @@ export type YdsMessages = {
   showLess: string;
   /** Avatares escondidos no grupo. */
   moreAvatars: (count: number) => string;
+  /** Rótulo da lista completa de pessoas do AvatarGroup. */
+  people: string;
+  breadcrumbs: string;
+  pagination: string;
+  previous: string;
+  next: string;
+  page: (n: number) => string;
 };
 
 export const messages: Record<YdsLocale, YdsMessages> = {
@@ -36,6 +43,12 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     showMore: "Ver mais",
     showLess: "Ver menos",
     moreAvatars: (count) => (count === 1 ? "e mais 1 pessoa" : `e mais ${count} pessoas`),
+    people: "Pessoas",
+    breadcrumbs: "Você está aqui",
+    pagination: "Paginação",
+    previous: "Anterior",
+    next: "Próxima",
+    page: (n) => `Página ${n}`,
   },
   en: {
     loading: "Loading",
@@ -49,6 +62,12 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     showMore: "Show more",
     showLess: "Show less",
     moreAvatars: (count) => (count === 1 ? "and 1 more person" : `and ${count} more people`),
+    people: "People",
+    breadcrumbs: "Breadcrumb",
+    pagination: "Pagination",
+    previous: "Previous",
+    next: "Next",
+    page: (n) => `Page ${n}`,
   },
   es: {
     loading: "Cargando",
@@ -62,5 +81,11 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     showMore: "Ver más",
     showLess: "Ver menos",
     moreAvatars: (count) => (count === 1 ? "y 1 persona más" : `y ${count} personas más`),
+    people: "Personas",
+    breadcrumbs: "Estás aquí",
+    pagination: "Paginación",
+    previous: "Anterior",
+    next: "Siguiente",
+    page: (n) => `Página ${n}`,
   },
 };

@@ -16,7 +16,7 @@ Trazer do pacote antigo (`packages/yorgute-ds` do repo Yorgute-Design-System) pr
 - [x] **Button** (piloto, junta Button + ButtonLink)
 - [x] **Lote 1 · formulários:** Field, Link, TextInput, Textarea, Checkbox, Radio, Switch, Select
 - [x] **Lote 2 · mostrar coisas:** Alert, Banner, Toast, Tag, Chip, Avatar, Avatar group, Skeleton, Empty state, Status label, Image, Truncate
-- [ ] **Lote 3 · navegar e sobrepor:** Tabs, Menu, Popover, Tooltip, Drawer / Sheet, Accordion, Breadcrumbs, Pagination
+- [x] **Lote 3 · navegar e sobrepor:** Tabs, Menu, Popover, Tooltip, Drawer / Sheet, Accordion, Breadcrumbs, Pagination
 - [ ] **Lote 4 · estrutura e o resto:** App shell, Header, Split layout, Table, OTP input, File upload, Date picker, Combobox, Segmented control, Scroll area, List, Navigation, Heading, Prose, Hero / Cover, Icon, Error summary
 
 Juntar ou renomear: Button + ButtonLink, CheckboxControl + CheckboxOption, RadioControl + RadioOption, Menu + Dropdown, Autocomplete → Combobox, SwitchToggle → Switch, Hyperlink → Link, FormInputText → TextInput.

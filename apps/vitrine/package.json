@@ -1,0 +1,13 @@
+{
+  "name": "@yorgute/vitrine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Playground do Yorgute DS (semente da Vitrine): todos os componentes interativos, com troca de sotaque e idioma.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

@@ -27,6 +27,15 @@
 <html data-sotaque="saudade">
 ```
 
+## Testar os componentes
+
+```bash
+npm install
+npm run play      # playground interativo em localhost:4321, recarrega sozinho
+npm test          # tokens + testes de renderização e acessibilidade
+npm run preview   # página estática com todas as cenas nos 5 sotaques lado a lado
+```
+
 ## Tokens
 
 Os tokens seguem o formato [DTCG 2025.10](https://www.designtokens.org), o padrão aberto do W3C Design Tokens Community Group.

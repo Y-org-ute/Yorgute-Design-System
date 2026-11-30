@@ -1,0 +1,21 @@
+/* Casca da Vitrine (só tokens do DS). */
+body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-text-primary); font-family: var(--yds-font-family-text); }
+.v-header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--yds-space-16); padding: var(--yds-space-12) var(--yds-space-24); background: var(--yds-color-bg-surface); border-bottom: var(--yds-stroke-thin) solid var(--yds-color-border-default); }
+.v-brand { display: grid; }
+.v-brand strong { font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); }
+.v-brand span { font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); }
+.v-controls { display: flex; gap: var(--yds-space-12); }
+.v-controls .yds-field { min-width: 160px; gap: var(--yds-space-4); }
+.v-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.v-nav { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; padding: var(--yds-space-16); border-right: var(--yds-stroke-thin) solid var(--yds-color-border-default); }
+.v-nav__group { display: grid; margin-bottom: var(--yds-space-16); }
+.v-nav__title { margin: 0 0 var(--yds-space-4); font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-secondary); }
+.v-nav a { padding: var(--yds-space-4) var(--yds-space-8); border-radius: var(--yds-radius-sm); color: var(--yds-color-text-primary); text-decoration: none; font-size: var(--yds-font-size-control); }
+.v-nav a:hover { background: var(--yds-color-bg-hover); }
+.v-main { display: grid; gap: var(--yds-space-24); padding: var(--yds-space-24); }
+.v-scene { scroll-margin-top: 110px; }
+.v-scene h2 { margin: 0 0 var(--yds-space-8); font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); }
+.v-scene h2 span { color: var(--yds-color-text-secondary); font-weight: var(--yds-font-weight-regular); }
+.v-stage { display: flex; flex-wrap: wrap; gap: var(--yds-space-12); align-items: center; padding: var(--yds-space-24); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-lg); background: var(--yds-color-bg-surface); }
+.v-footer { padding: var(--yds-space-16) 0; }
+@media (max-width: 760px) { .v-layout { grid-template-columns: 1fr; } .v-nav { display: none; } .v-header { position: static; } }

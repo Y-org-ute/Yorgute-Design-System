@@ -32,6 +32,12 @@ function css(t) {
   switch (t.type) {
     case "color": return v.alpha !== undefined && v.alpha < 1 ? v.hex + hex2(v.alpha) : v.hex;
     case "dimension": case "duration": return `${v.value}${v.unit}`;
+    case "shadow": {
+      const c = v.color;
+      const color = `rgb(${c.components.map((x) => Math.round(x * 255)).join(" ")} / ${c.alpha ?? 1})`;
+      const d = (x) => `${x.value}${x.unit}`;
+      return `${d(v.offsetX)} ${d(v.offsetY)} ${d(v.blur)} ${d(v.spread)} ${color}`;
+    }
     case "fontFamily": return (Array.isArray(v) ? v : [v]).map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(", ");
     default: return String(v);
   }

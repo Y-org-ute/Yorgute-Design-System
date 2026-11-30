@@ -1,11 +1,16 @@
-# Vitrine
+# Vitrine · playground
 
-O "Storybook" do Yorgute DS, feito com o próprio DS (Next.js). Cada componente tem um arquivo `nome.vitrine.tsx` com as cenas, e a Vitrine gera os controles a partir dos tipos do TypeScript.
+O "Storybook" do Yorgute DS, feito com o próprio DS. Hoje é o playground pra testar os componentes de verdade; depois vira o site de docs.
 
-Em cada cena:
+```bash
+npm run play
+```
 
-- troca de sotaque e de tamanho de tela
-- checagem de acessibilidade
-- Copiar código · Copiar como prompt · Abrir no Figma
+Abre em `http://localhost:4321` (troque a porta com `PORT=5000 npm run play`).
 
-O site de docs atual (`web/` do Yorgute-Design-System) é o ponto de partida.
+- **Tudo interativo:** menus, gavetas, toasts e abas funcionam com mouse, teclado e toque.
+- **Sotaque e idioma** no topo, sem recarregar. A escolha fica salva no navegador.
+- **Recarrega sozinho** quando um componente, um CSS ou um token muda.
+- **Acha as cenas sozinho:** todo arquivo `Nome.vitrine.tsx` dentro de `packages/react/src/components/` aparece aqui. Criou um novo? Reinicie o `npm run play`.
+
+Por baixo: esbuild lendo os fontes direto (sem build do pacote), então o que você vê é o código atual.

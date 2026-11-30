@@ -10,3 +10,8 @@
 .yds-avatar-group--lg .yds-avatar-group__more { --yds-avatar-size: var(--yds-space-40); }
 .yds-avatar-group__more { --yds-avatar-bg: var(--yds-color-bg-hover); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-label); }
 .yds-avatar-group__label { font-size: var(--yds-font-size-control); color: var(--yds-color-text-secondary); }
+.yds-avatar-group__button { padding: var(--yds-space-4); margin: calc(var(--yds-space-4) * -1); border: 0; border-radius: var(--yds-radius-full); background: transparent; cursor: pointer; min-height: var(--yds-size-touch); align-items: center; }
+.yds-avatar-group__button:hover { background: var(--yds-color-bg-hover); }
+.yds-avatar-group__button:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); }
+.yds-avatar-group__list { display: grid; gap: var(--yds-space-8); margin: 0; padding: 0; list-style: none; min-width: 200px; }
+.yds-avatar-group__list > li { display: flex; align-items: center; gap: var(--yds-space-8); font-size: var(--yds-font-size-control); }

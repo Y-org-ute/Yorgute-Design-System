@@ -30,7 +30,7 @@
 .yds-toast--danger .yds-alert__icon { color: var(--yds-color-feedback-danger-fg); }
 .yds-toast__content { display: flex; align-items: flex-start; gap: var(--yds-space-12); padding: var(--yds-space-12) var(--yds-space-16); }
 .yds-toast__body { flex: 1; min-width: 0; display: grid; gap: var(--yds-space-4); line-height: 1.45; }
-.yds-toast__title { margin: 0; font-weight: var(--yds-font-weight-bold); }
+.yds-toast__title { margin: 0; font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); line-height: 1.4; }
 .yds-toast__text { margin: 0; color: var(--yds-color-text-secondary); }
 .yds-toast__action {
   justify-self: start;
