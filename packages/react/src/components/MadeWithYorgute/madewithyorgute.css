@@ -1,0 +1,32 @@
+/* Selo "Feito com Yorgute DS" · só tokens --yds-*. */
+.yds-made-with {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yds-space-8);
+  min-height: var(--yds-size-touch);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-label);
+  color: var(--yds-color-text-secondary);
+  text-decoration: none;
+}
+.yds-made-with__name { color: var(--yds-color-text-primary); font-weight: var(--yds-font-weight-bold); }
+.yds-made-with__dot {
+  width: var(--yds-space-8);
+  height: var(--yds-space-8);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-color-accent-strong);
+  flex-shrink: 0;
+}
+.yds-made-with:hover .yds-made-with__name { text-decoration: underline; }
+.yds-made-with:focus-visible {
+  outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary);
+  outline-offset: var(--yds-stroke-regular);
+  border-radius: var(--yds-radius-sm);
+}
+.yds-made-with--filled {
+  min-height: var(--yds-size-control-md);
+  padding: 0 var(--yds-space-12);
+  border: var(--yds-stroke-thin) solid var(--yds-color-border-default);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-color-bg-surface);
+}

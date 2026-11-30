@@ -1,4 +1,4 @@
-// Gera preview/button.html: todas as cenas do Button nos 5 sotaques, com o CSS real.
+// Gera preview/index.html: todas as cenas do Button nos 5 sotaques, com o CSS real.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,7 +6,12 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { scenes } = await import(join(root, ".vitrine-build/components/Button/Button.vitrine.js"));
+const comps = ["Button", "MadeWithYorgute"];
+const scenes = [];
+for (const c of comps) {
+  const mod = await import(join(root, `.vitrine-build/components/${c}/${c}.vitrine.js`));
+  scenes.push(...mod.scenes.map((s) => ({ ...s, name: `${c} · ${s.name}` })));
+}
 const tokens = readFileSync(join(root, "../tokens/dist/tokens.css"), "utf8");
 const styles = readFileSync(join(root, "dist/styles.css"), "utf8");
 const sotaques = ["yorgute", "nebulosa", "saudade", "limpo", "madrugada"];
@@ -16,7 +21,7 @@ const col = (s) => `<section data-sotaque="${s}" class="sot"><h2>${s}</h2>${scen
   .join("")}</section>`;
 
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Button · Yorgute DS</title>
+<title>Vitrine · Yorgute DS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Figtree:wght@400;700&display=swap">
 <style>${tokens}\n${styles}
 body{margin:0;font-family:var(--yds-font-family-text);background:#eee}
@@ -27,5 +32,5 @@ body{margin:0;font-family:var(--yds-font-family-text);background:#eee}
 .row{display:flex;flex-wrap:wrap;gap:var(--yds-space-12);align-items:center}
 </style></head><body><div class="grid">${sotaques.map(col).join("")}</div></body></html>`;
 mkdirSync(join(root, "preview"), { recursive: true });
-writeFileSync(join(root, "preview/button.html"), html);
-console.log("✓ preview/button.html");
+writeFileSync(join(root, "preview/index.html"), html);
+console.log("✓ preview/index.html");

@@ -54,3 +54,15 @@ test("desabilitado de verdade usa o atributo disabled", () => {
   const out = html(h(Button, { disabled: true }, "Salvar"));
   assert.match(out, / disabled=""/);
 });
+
+import { MadeWithYorgute } from "../dist/index.js";
+
+test("selo: link pro repo, abre em nova aba, texto do idioma", () => {
+  const out = html(h(MadeWithYorgute));
+  assert.match(out, /href="https:\/\/github.com\/Y-org-ute\/Yorgute-Design-System"/);
+  assert.match(out, /target="_blank"/);
+  assert.match(out, /Feito com <strong class="yds-made-with__name">Yorgute DS<\/strong>/);
+  const en = html(h(YdsProvider, { locale: "en" }, h(MadeWithYorgute, { variant: "filled" })));
+  assert.match(en, /yds-made-with--filled/);
+  assert.match(en, /Made with/);
+});

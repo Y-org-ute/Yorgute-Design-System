@@ -66,6 +66,24 @@ docs/         decisões (ADRs) e guias
 
 Leia o [CONTRIBUTING](./CONTRIBUTING.md). Agentes de IA: leiam o [AGENTS.md](./AGENTS.md) primeiro.
 
+## Dar crédito (opcional)
+
+A licença MIT não obriga, mas se o Yorgute DS ajudou o seu projeto, coloque o selo no rodapé. É o jeito mais simples de ajudar o DS a crescer.
+
+**React:**
+
+```tsx
+import { MadeWithYorgute } from "@yorgute/ds";
+
+<footer>
+  <MadeWithYorgute />
+</footer>
+```
+
+**HTML puro** (qualquer site, com ou sem o DS): copie o trecho de [`snippets/feito-com-yorgute.html`](./snippets/feito-com-yorgute.html).
+
+O texto segue o idioma (Feito com / Made with / Hecho con) e há a variante `filled`, com fundo.
+
 ## Licença
 
 Código sob [MIT](./LICENSE). A marca Yorgute não entra na licença: veja [MARCA.md](./MARCA.md).
