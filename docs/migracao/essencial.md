@@ -26,6 +26,6 @@ Recomendação oficial: Phosphor (`@phosphor-icons/react`) dentro de `<Icon>`. V
 
 Dialog abre com o foco no fechar, Tab circula só dentro, Esc fecha e devolve o foco; AlertDialog começa no Cancelar, ignora clique fora, mostra carregando no confirmar e fecha com o aviso; Menu aberto dentro de um ThemeProvider Madrugada sai no sotaque Madrugada; ícones Phosphor nos tamanhos dos tokens; nenhum erro no console.
 
-## Achado de contraste
+## Contraste
 
-Spinner e barra de progresso usam a cor do texto: o roxo principal não passa 3:1 (mínimo pra elemento gráfico) no Yorgute (1,6:1) nem na Nebulosa (2:1). O placar de contraste agora mede também a borda de campo e mostra que, no Saudade, ela tem 1,45:1.
+Spinner e ProgressBar usam o papel novo `primary.mark`, que passa 3:1 em todos os sotaques. Os achados desta leva (borda do Saudade, hover dos botões) foram corrigidos: veja a [decisão 0007](../decisoes/0007-contraste-garantido.md).

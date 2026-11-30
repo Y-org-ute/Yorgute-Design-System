@@ -4,7 +4,7 @@
 .yds-progress__value { color: var(--yds-color-text-secondary); font-variant-numeric: tabular-nums; }
 .yds-progress__track { position: relative; height: var(--yds-space-8); overflow: hidden; border-radius: var(--yds-radius-full); background: var(--yds-color-bg-hover); box-shadow: inset 0 0 0 var(--yds-stroke-thin) var(--yds-color-border-default); }
 .yds-progress__indicator { height: 100%; border-radius: inherit; background: var(--yds-progress-fill); transition: width 300ms ease; }
-.yds-progress--primary { --yds-progress-fill: var(--yds-color-text-primary); }
+.yds-progress--primary { --yds-progress-fill: var(--yds-color-primary-mark); }
 .yds-progress--success { --yds-progress-fill: var(--yds-color-feedback-success-fg); }
 .yds-progress--danger { --yds-progress-fill: var(--yds-color-feedback-danger-fg); }
 .yds-progress[data-indeterminate] .yds-progress__indicator { position: absolute; width: 40% !important; animation: yds-progress-slide 1.2s ease-in-out infinite; }

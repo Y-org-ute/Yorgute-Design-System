@@ -10,3 +10,4 @@ Cada decisão de arquitetura ou de nome fica registrada aqui, com o porquê. Num
 | 0004 | Cores de feedback dos sotaques Yorgute e Saudade | aceita: opção 2 |
 | 0005 | Base de comportamento acessível (Base UI) | aceita |
 | 0006 | Ícones: Phosphor como biblioteca recomendada | aceita |
+| 0007 | Contraste garantido no build (150 pares, papel `primary.mark`) | aceita |

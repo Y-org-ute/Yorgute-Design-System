@@ -26,7 +26,7 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 ## v1.0 · essencial (14) ✓
 
 - [x] Dialog, Alert dialog, Badge, Card, Field, Fieldset, Progress bar, Search input, Separator, Skip link, Spinner, Stack / layout, Theme provider, Visually hidden
-- [ ] Decidir o token de marca gráfica (3:1) e a borda de campo do Saudade (ver `docs/migracao/essencial.md`)
+- [x] Contraste garantido no build: 150 pares, papel `primary.mark`, Saudade e hovers corrigidos (decisão 0007)
 
 ## v1.1 · completo (15)
 

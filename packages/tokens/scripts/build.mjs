@@ -47,20 +47,42 @@ const varName = (path) => `--${PREFIX}-${path.join("-")}`;
 // Contraste WCAG 2.x
 const lum = ([r, g, b]) => [r, g, b].map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-const PAIRS = [
+// Pares que existem de verdade na tela (mapeados nos componentes). `mix(a, %, b)` imita o color-mix do CSS.
+// Texto precisa de 4,5:1 (WCAG 1.4.3). Elemento gráfico e borda de controle, 3:1 (WCAG 1.4.11).
+const mix = (a, pct, b) => ({ mix: [a, pct, b] });
+const TEXT_PAIRS = [
   ["texto principal / superfície", "color.text.primary", "color.bg.surface"],
-  ["texto secundário / superfície", "color.text.secondary", "color.bg.surface"],
   ["texto principal / fundo", "color.text.primary", "color.bg.base"],
-  ["texto no botão principal", "color.primary.on", "color.primary.default"],
-  ["texto no botão de destaque", "color.accent.on", "color.accent.default"],
-  ["sucesso", "color.feedback.success.fg", "color.feedback.success.bg"],
-  ["perigo", "color.feedback.danger.fg", "color.feedback.danger.bg"],
-  ["informação", "color.feedback.info.fg", "color.feedback.info.bg"],
+  ["texto principal / hover", "color.text.primary", "color.bg.hover"],
+  ["texto secundário / superfície", "color.text.secondary", "color.bg.surface"],
+  ["texto secundário / fundo", "color.text.secondary", "color.bg.base"],
+  ["texto secundário / hover", "color.text.secondary", "color.bg.hover"],
+  ["texto / destaque suave (principal)", "color.text.primary", "color.primary.soft"],
+  ["texto / destaque suave (amarelinho)", "color.text.primary", "color.accent.soft"],
+  ["botão principal", "color.primary.on", "color.primary.default"],
+  ["botão principal no hover", "color.primary.on", "color.primary.strong"],
+  ["botão de destaque", "color.accent.on", "color.accent.default"],
+  ["botão de destaque no hover", "color.accent.on", "color.accent.strong"],
+  ["sucesso / fundo de sucesso", "color.feedback.success.fg", "color.feedback.success.bg"],
+  ["perigo / fundo de perigo", "color.feedback.danger.fg", "color.feedback.danger.bg"],
+  ["informação / fundo de informação", "color.feedback.info.fg", "color.feedback.info.bg"],
+  ["sucesso no hover", "color.feedback.success.fg", mix("color.feedback.success.accent", 20, "color.feedback.success.bg")],
+  ["perigo no hover", "color.feedback.danger.fg", mix("color.feedback.danger.accent", 20, "color.feedback.danger.bg")],
+  ["mensagem de sucesso / superfície", "color.feedback.success.fg", "color.bg.surface"],
+  ["mensagem de erro / superfície", "color.feedback.danger.fg", "color.bg.surface"],
+  ["informação / superfície", "color.feedback.info.fg", "color.bg.surface"],
+  ["avatar cor 1", "color.text.primary", mix("color.primary.strong", 40, "color.bg.surface")],
+  ["avatar cor 2", "color.text.primary", mix("color.accent.strong", 35, "color.bg.surface")],
+  ["avatar cor 3", "color.text.primary", mix("color.feedback.success.accent", 40, "color.bg.surface")],
+  ["avatar cor 4", "color.text.primary", mix("color.feedback.danger.accent", 40, "color.bg.surface")],
+  ["avatar cor 5", "color.text.primary", mix("color.feedback.info.accent", 40, "color.bg.surface")],
 ];
-
-// Elementos que não são texto (borda de campo, ícone, foco) precisam de 3:1 (WCAG 1.4.11).
 const GRAPHIC_PAIRS = [
   ["borda de campo / superfície", "color.border.field", "color.bg.surface"],
+  ["borda de campo / fundo", "color.border.field", "color.bg.base"],
+  ["marca gráfica / superfície", "color.primary.mark", "color.bg.surface"],
+  ["marca gráfica / fundo", "color.primary.mark", "color.bg.base"],
+  ["marca gráfica / trilho", "color.primary.mark", "color.bg.hover"],
 ];
 
 const base = flatten(read(join(pkg, "src", "base.tokens.json")));
@@ -93,25 +115,40 @@ writeFileSync(join(dist, "tokens.css"), out);
 const json = { prefix: PREFIX, default: DEFAULT, base: Object.fromEntries(base.map((t) => [t.path.join("."), css(t)])), sotaques: Object.fromEntries(sotaques.map((s) => [s.name, { colorScheme: s.scheme, description: s.desc, tokens: Object.fromEntries(s.tokens.map((t) => [t.path.join("."), css(t)])) }])) };
 writeFileSync(join(dist, "tokens.json"), JSON.stringify(json, null, 2));
 
-let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. Texto: AA = 4,5:1 (3:1 vale só pra texto grande). Elemento gráfico (borda de campo): 3:1.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
+let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. São os pares que aparecem de verdade nos componentes. Texto: 4,5:1 (WCAG 1.4.3). Elemento gráfico e borda de controle: 3:1 (WCAG 1.4.11). Se algum par falhar, o build falha.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
 let below = 0;
 let belowGraphic = 0;
+const failures = [];
 for (const s of sotaques) {
   // Cor com transparência é composta sobre a superfície antes de medir.
-  const raw = (k) => s.tokens.find((t) => t.path.join(".") === k).value;
+  const raw = (k) => {
+    const t = s.tokens.find((x) => x.path.join(".") === k);
+    if (!t) throw new Error(`O sotaque ${s.name} não tem o papel ${k}`);
+    return t.value;
+  };
   const surface = raw("color.bg.surface").components;
-  const get = (k) => { const v = raw(k); const a = v.alpha ?? 1; return v.components.map((c, i) => c * a + surface[i] * (1 - a)); };
-  for (const [label, fg, bg] of PAIRS) {
+  const solid = (k) => { const v = raw(k); const a = v.alpha ?? 1; return v.components.map((c, i) => c * a + surface[i] * (1 - a)); };
+  const get = (x) => {
+    if (typeof x === "string") return solid(x);
+    const [a, pct, b] = x.mix; const ca = solid(a), cb = solid(b);
+    return ca.map((c, i) => c * (pct / 100) + cb[i] * (1 - pct / 100));
+  };
+  for (const [label, fg, bg] of TEXT_PAIRS) {
     const r = ratio(get(fg), get(bg));
-    const res = r >= 4.5 ? "passa AA" : r >= 3 ? "só texto grande" : "não passa";
-    if (r < 4.5) below++;
-    md += `| ${s.name} | ${label} | ${r.toFixed(2).replace(".", ",")}:1 | ${res} |\n`;
+    if (r < 4.5) { below++; failures.push(`${s.name} · ${label} · ${r.toFixed(2)}:1`); }
+    md += `| ${s.name} | ${label} | ${r.toFixed(2).replace(".", ",")}:1 | ${r >= 4.5 ? "passa AA" : "não passa"} |\n`;
   }
   for (const [label, fg, bg] of GRAPHIC_PAIRS) {
     const r = ratio(get(fg), get(bg));
-    if (r < 3) belowGraphic++;
+    if (r < 3) { belowGraphic++; failures.push(`${s.name} · ${label} · ${r.toFixed(2)}:1 (gráfico)`); }
     md += `| ${s.name} | ${label} | ${r.toFixed(2).replace(".", ",")}:1 | ${r >= 3 ? "passa (gráfico)" : "não passa (gráfico)"} |\n`;
   }
 }
 writeFileSync(join(dist, "contraste.md"), md);
-console.log(`✓ ${base.length} tokens base · ${sotaques.length} sotaques × ${ref.tokens.length} papéis de cor · ${below} pares de texto abaixo de AA · ${belowGraphic} elementos gráficos abaixo de 3:1 (ver dist/contraste.md)`);
+const pairs = sotaques.length * (TEXT_PAIRS.length + GRAPHIC_PAIRS.length);
+if (failures.length) {
+  console.error(`✗ ${failures.length} de ${pairs} pares de contraste não passam:\n  ` + failures.join("\n  "));
+  if (!process.env.YDS_ALLOW_CONTRAST_FAILURES) process.exit(1);
+} else {
+  console.log(`✓ ${base.length} tokens base · ${sotaques.length} sotaques × ${ref.tokens.length} papéis de cor · ${pairs} pares de contraste, todos passam (ver dist/contraste.md)`);
+}

@@ -10,7 +10,7 @@
 - **Sotaques, não só temas.** O mesmo componente fala com o jeito da sua marca. Troca com um atributo, sem recarregar.
 - **Kit social.** Componentes que só uma rede social de verdade precisa: barra de reações, identidade de pessoa, caderninho, linha do tempo, compositor com @menção e #hashtag.
 - **Feito pra IA ler.** `llms.txt`, servidor MCP, skills prontas e regras em `AGENTS.md`. A IA usa o componente certo em vez de inventar.
-- **Contraste conferido no build.** Todo sotaque gera um placar de contraste WCAG. Nada vai pro ar sem você saber o que passa e o que não passa.
+- **Contraste garantido no build.** 150 pares medidos (todos os que aparecem na tela, de texto no hover a borda de campo). Se um falhar, o build falha: sotaque sem contraste não vai pro ar.
 
 ## Sotaques
 

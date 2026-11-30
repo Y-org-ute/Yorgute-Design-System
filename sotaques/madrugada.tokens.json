@@ -172,6 +172,18 @@
           "hex": "#121316"
         }
       },
+      "mark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0.7569,
+            0.9647
+          ],
+          "hex": "#dbc1f6"
+        },
+        "$description": "Marca gráfica da cor principal (spinner, barra de progresso, seleção). Passa 3:1 no fundo, na superfície e no hover."
+      },
       "$description": "A cor principal da marca: ações principais (botão principal, seleção). No Yorgute é o roxo/lilás."
     },
     "accent": {
@@ -191,11 +203,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9608,
-            0.9608,
-            0.9608
+            1.0,
+            1.0,
+            1.0
           ],
-          "hex": "#f5f5f5"
+          "hex": "#ffffff",
+          "alpha": 0.1608
         }
       },
       "soft": {
@@ -239,11 +252,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.3725,
-              0.7647,
-              0.6118
+              0.3882,
+              0.7686,
+              0.6196
             ],
-            "hex": "#5fc39c"
+            "hex": "#63c49e"
           },
           "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
         },
@@ -276,11 +289,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.902,
-              0.4196,
-              0.5412
+              0.9255,
+              0.5569,
+              0.651
             ],
-            "hex": "#e66b8a"
+            "hex": "#ec8ea6"
           },
           "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
         },

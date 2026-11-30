@@ -88,12 +88,12 @@
 }
 .yds-button--danger {
   --yds-button-bg: var(--yds-color-feedback-danger-bg);
-  --yds-button-bg-hover: color-mix(in srgb, var(--yds-color-feedback-danger-accent) 35%, var(--yds-color-feedback-danger-bg));
+  --yds-button-bg-hover: color-mix(in srgb, var(--yds-color-feedback-danger-accent) 20%, var(--yds-color-feedback-danger-bg));
   --yds-button-fg: var(--yds-color-feedback-danger-fg);
 }
 .yds-button--success {
   --yds-button-bg: var(--yds-color-feedback-success-bg);
-  --yds-button-bg-hover: color-mix(in srgb, var(--yds-color-feedback-success-accent) 35%, var(--yds-color-feedback-success-bg));
+  --yds-button-bg-hover: color-mix(in srgb, var(--yds-color-feedback-success-accent) 20%, var(--yds-color-feedback-success-bg));
   --yds-button-fg: var(--yds-color-feedback-success-fg);
 }
 .yds-button--ghost {

@@ -172,6 +172,18 @@
           "hex": "#ffffff"
         }
       },
+      "mark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4275,
+            0.2784,
+            0.7529
+          ],
+          "hex": "#6d47c0"
+        },
+        "$description": "Marca gráfica da cor principal (spinner, barra de progresso, seleção). Passa 3:1 no fundo, na superfície e no hover."
+      },
       "$description": "A cor principal da marca: ações principais (botão principal, seleção). No Yorgute é o roxo/lilás."
     },
     "accent": {
@@ -191,11 +203,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1294,
-            0.1294,
-            0.1294
+            0.0706,
+            0.0745,
+            0.0863
           ],
-          "hex": "#212121"
+          "hex": "#121316",
+          "alpha": 0.1608
         }
       },
       "soft": {
@@ -239,11 +252,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.0431,
-              0.4471,
-              0.2902
+              0.0392,
+              0.4118,
+              0.2667
             ],
-            "hex": "#0b724a"
+            "hex": "#0a6944"
           },
           "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
         },
@@ -276,11 +289,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6588,
-              0.1882,
-              0.3059
+              0.6275,
+              0.1804,
+              0.2902
             ],
-            "hex": "#a8304e"
+            "hex": "#a02e4a"
           },
           "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
         },
@@ -313,11 +326,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.1843,
-              0.4314,
-              0.6275
+              0.1804,
+              0.4196,
+              0.6118
             ],
-            "hex": "#2f6ea0"
+            "hex": "#2e6b9c"
           },
           "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
         },

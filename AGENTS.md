@@ -18,7 +18,7 @@ Regras pra qualquer agente de IA (Claude, Cursor, Copilot…) que for usar ou co
 - **Texto de interface vem de `locale`**, nunca fixo no componente.
 - **Ícone é Phosphor (`@phosphor-icons/react`) dentro de `<Icon>`**. Nunca SVG solto sem tamanho; ícone sozinho com significado leva `label`.
 - **Nunca substitua uma versão de componente apagando a outra.** A que perde vira variante `legacy`.
-- Mudou token? Rode `npm run tokens` e confira `packages/tokens/dist/contraste.md`.
+- Mudou token? Rode `npm run tokens`: ele falha se algum dos 150 pares de contraste cair (texto 4,5:1, gráfico 3:1). Elemento gráfico com a cor da marca usa `--yds-color-primary-mark`, nunca `primary-default`.
 
 ## Voz da microcopy (pt-BR)
 
