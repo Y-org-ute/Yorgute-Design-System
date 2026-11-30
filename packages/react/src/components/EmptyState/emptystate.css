@@ -1,0 +1,9 @@
+/* EmptyState · centralizado, leve. */
+.yds-empty { display: grid; justify-items: center; gap: var(--yds-space-8); padding: var(--yds-space-40) var(--yds-space-24); text-align: center; font-family: var(--yds-font-family-text); color: var(--yds-color-text-primary); }
+.yds-empty--sm { padding: var(--yds-space-24) var(--yds-space-16); }
+.yds-empty__media { margin-bottom: var(--yds-space-8); color: var(--yds-color-text-secondary); }
+.yds-empty__media > svg { width: calc(var(--yds-space-24) * 2); height: calc(var(--yds-space-24) * 2); }
+.yds-empty__title { margin: 0; font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-bold); line-height: 1.25; text-wrap: balance; }
+.yds-empty--sm .yds-empty__title { font-size: var(--yds-font-size-text); }
+.yds-empty__text { margin: 0; max-width: 42ch; font-size: var(--yds-font-size-text); line-height: 1.5; color: var(--yds-color-text-secondary); text-wrap: pretty; }
+.yds-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--yds-space-8); margin-top: var(--yds-space-8); }

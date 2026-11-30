@@ -13,6 +13,14 @@ export type YdsMessages = {
   opensInNewTab: string;
   /** Contador de caracteres: (usados, máximo). */
   characterCount: (used: number, max: number) => string;
+  /** Botão de fechar (alerta, aviso, toast). */
+  close: string;
+  /** Botão de remover um chip. */
+  remove: (label: string) => string;
+  showMore: string;
+  showLess: string;
+  /** Avatares escondidos no grupo. */
+  moreAvatars: (count: number) => string;
 };
 
 export const messages: Record<YdsLocale, YdsMessages> = {
@@ -23,6 +31,11 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     clear: "Limpar",
     opensInNewTab: "abre em outra aba",
     characterCount: (used, max) => `${used} de ${max} caracteres`,
+    close: "Fechar",
+    remove: (label) => `Remover ${label}`,
+    showMore: "Ver mais",
+    showLess: "Ver menos",
+    moreAvatars: (count) => (count === 1 ? "e mais 1 pessoa" : `e mais ${count} pessoas`),
   },
   en: {
     loading: "Loading",
@@ -31,6 +44,11 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     clear: "Clear",
     opensInNewTab: "opens in a new tab",
     characterCount: (used, max) => `${used} of ${max} characters`,
+    close: "Close",
+    remove: (label) => `Remove ${label}`,
+    showMore: "Show more",
+    showLess: "Show less",
+    moreAvatars: (count) => (count === 1 ? "and 1 more person" : `and ${count} more people`),
   },
   es: {
     loading: "Cargando",
@@ -39,5 +57,10 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     clear: "Borrar",
     opensInNewTab: "se abre en otra pestaña",
     characterCount: (used, max) => `${used} de ${max} caracteres`,
+    close: "Cerrar",
+    remove: (label) => `Quitar ${label}`,
+    showMore: "Ver más",
+    showLess: "Ver menos",
+    moreAvatars: (count) => (count === 1 ? "y 1 persona más" : `y ${count} personas más`),
   },
 };

@@ -1,0 +1,12 @@
+/* AvatarGroup · sobreposição com contorno da cor do fundo. */
+.yds-avatar-group { display: inline-flex; align-items: center; gap: var(--yds-space-8); font-family: var(--yds-font-family-text); }
+.yds-avatar-group__faces { display: inline-flex; }
+.yds-avatar-group__avatar, .yds-avatar-group__more {
+  box-shadow: 0 0 0 var(--yds-stroke-regular) var(--yds-color-bg-surface);
+}
+.yds-avatar-group__faces > * + * { margin-inline-start: calc(var(--yds-space-4) * -1); }
+.yds-avatar-group--sm .yds-avatar-group__more { --yds-avatar-size: var(--yds-space-24); }
+.yds-avatar-group--md .yds-avatar-group__more { --yds-avatar-size: var(--yds-space-32); }
+.yds-avatar-group--lg .yds-avatar-group__more { --yds-avatar-size: var(--yds-space-40); }
+.yds-avatar-group__more { --yds-avatar-bg: var(--yds-color-bg-hover); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-label); }
+.yds-avatar-group__label { font-size: var(--yds-font-size-control); color: var(--yds-color-text-secondary); }

@@ -29,6 +29,10 @@ import "@yorgute/ds/styles.css";
 | Field, TextInput, Textarea, Select | lote 1 · [migração](../../docs/migracao/formularios.md) |
 | Checkbox, RadioGroup + Radio, Switch | lote 1 · [migração](../../docs/migracao/formularios.md) |
 | Link | lote 1 |
+| Alert, Banner, ToastProvider + useToast | lote 2 · [migração](../../docs/migracao/mostrar.md) |
+| Tag, Chip, StatusLabel | lote 2 |
+| Avatar, AvatarGroup, Image | lote 2 |
+| Skeleton, EmptyState, Truncate | lote 2 |
 | MadeWithYorgute | selo de crédito, opcional |
 
 Cada componente tem: `Nome.tsx`, `nome.css` (só tokens `--yds-*`), `Nome.vitrine.tsx` (cenas) e teste em `test/`.

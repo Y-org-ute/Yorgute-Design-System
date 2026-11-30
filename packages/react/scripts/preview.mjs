@@ -6,7 +6,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const comps = ["Button", "Field", "Checkbox", "MadeWithYorgute"];
+const comps = ["Button", "Field", "Checkbox", "Alert", "Tag", "EmptyState", "MadeWithYorgute"];
 const scenes = [];
 for (const c of comps) {
   const mod = await import(join(root, `.vitrine-build/components/${c}/${c}.vitrine.js`));
@@ -27,8 +27,8 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><met
 body{margin:0;font-family:var(--yds-font-family-text);background:#eee}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0}
 .sot{background:var(--yds-color-bg-base);color:var(--yds-color-text-primary);padding:var(--yds-space-24) var(--yds-space-16)}
-.sot h2{font:700 20px var(--yds-font-family-display);margin:0 0 var(--yds-space-16);text-transform:capitalize}
-.scene{margin-bottom:var(--yds-space-20)}.scene h3{font:400 13px var(--yds-font-family-text);color:var(--yds-color-text-secondary);margin:0 0 var(--yds-space-8)}
+.sot>h2{font:700 20px var(--yds-font-family-display);margin:0 0 var(--yds-space-16);text-transform:capitalize}
+.scene{margin-bottom:var(--yds-space-20)}.scene>h3{font:400 13px var(--yds-font-family-text);color:var(--yds-color-text-secondary);margin:0 0 var(--yds-space-8)}
 .row{display:flex;flex-wrap:wrap;gap:var(--yds-space-12);align-items:center}
 </style></head><body><div class="grid">${sotaques.map(col).join("")}</div></body></html>`;
 mkdirSync(join(root, "preview"), { recursive: true });

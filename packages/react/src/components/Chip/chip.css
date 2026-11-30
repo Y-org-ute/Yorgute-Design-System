@@ -1,0 +1,63 @@
+/* Chip · pílula que liga e desliga. */
+.yds-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yds-space-4);
+  min-height: var(--yds-size-control-md);
+  padding: 0 var(--yds-space-12);
+  border: var(--yds-stroke-thin) solid var(--yds-color-border-default);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-color-bg-surface);
+  color: var(--yds-color-text-primary);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-control);
+  font-weight: var(--yds-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.yds-chip::after, .yds-chip__main::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, var(--yds-size-touch));
+  height: max(100%, var(--yds-size-touch));
+  transform: translate(-50%, -50%);
+}
+.yds-chip:hover, .yds-chip--removable:has(.yds-chip__main:hover) { background: var(--yds-color-bg-hover); }
+.yds-chip--selected, .yds-chip--selected:hover {
+  background: var(--yds-color-primary-default);
+  border-color: var(--yds-color-text-primary);
+  color: var(--yds-color-primary-on);
+}
+.yds-chip:focus-visible, .yds-chip__main:focus-visible, .yds-chip__remove:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); }
+.yds-chip--removable { padding: 0; gap: 0; cursor: default; }
+.yds-chip__main {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yds-space-4);
+  align-self: stretch;
+  padding: 0 var(--yds-space-4) 0 var(--yds-space-12);
+  border: 0;
+  border-radius: var(--yds-radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.yds-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  width: var(--yds-size-control-md);
+  align-self: stretch;
+  padding: var(--yds-space-8);
+  border: 0;
+  border-radius: var(--yds-radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.yds-chip__remove:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.yds-chip__remove > svg, .yds-chip__icon > svg { width: 100%; height: 100%; }
+.yds-chip__icon { display: inline-grid; width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); }

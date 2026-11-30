@@ -1,0 +1,6 @@
+/* Image · só raio, sem borda nem sombra (regra do Yorgute). Altura segue a proporção real. */
+.yds-image { display: block; max-width: 100%; height: auto; border-radius: var(--yds-radius-md); }
+.yds-image--cover { object-fit: cover; }
+.yds-image--contain { object-fit: contain; }
+.yds-image--empty { width: 100%; background: var(--yds-color-bg-hover); min-height: var(--yds-space-40); }
+.yds-image--fallback { display: grid; place-items: center; overflow: hidden; }

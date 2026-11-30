@@ -1,0 +1,33 @@
+/* Avatar · tamanhos do app (24, 32, 40, 96). Fundo das iniciais vem de 5 papéis do sotaque. */
+.yds-avatar {
+  --yds-avatar-size: var(--yds-space-32);
+  --yds-avatar-bg: color-mix(in srgb, var(--yds-color-primary-strong) 40%, var(--yds-color-bg-surface));
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--yds-avatar-size);
+  height: var(--yds-avatar-size);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-avatar-bg);
+  color: var(--yds-color-text-primary);
+  overflow: hidden;
+  font-family: var(--yds-font-family-display);
+  font-weight: var(--yds-font-weight-bold);
+  font-size: calc(var(--yds-avatar-size) * 0.4);
+  line-height: 1;
+  user-select: none;
+}
+.yds-avatar--sm { --yds-avatar-size: var(--yds-space-24); }
+.yds-avatar--md { --yds-avatar-size: var(--yds-space-32); }
+.yds-avatar--lg { --yds-avatar-size: var(--yds-space-40); }
+.yds-avatar--xl { --yds-avatar-size: calc(var(--yds-space-24) * 4); }
+.yds-avatar--square { border-radius: var(--yds-radius-md); }
+.yds-avatar--square.yds-avatar--xl { border-radius: var(--yds-radius-lg); }
+.yds-avatar__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Fundo das iniciais: a cor do papel misturada com a superfície, pra ter sempre contraste com o texto e com o fundo da página. */
+.yds-avatar--c0 { --yds-avatar-bg: color-mix(in srgb, var(--yds-color-primary-strong) 40%, var(--yds-color-bg-surface)); }
+.yds-avatar--c1 { --yds-avatar-bg: color-mix(in srgb, var(--yds-color-accent-strong) 35%, var(--yds-color-bg-surface)); }
+.yds-avatar--c2 { --yds-avatar-bg: color-mix(in srgb, var(--yds-color-feedback-success-accent) 40%, var(--yds-color-bg-surface)); }
+.yds-avatar--c3 { --yds-avatar-bg: color-mix(in srgb, var(--yds-color-feedback-danger-accent) 40%, var(--yds-color-bg-surface)); }
+.yds-avatar--c4 { --yds-avatar-bg: color-mix(in srgb, var(--yds-color-feedback-info-accent) 40%, var(--yds-color-bg-surface)); }

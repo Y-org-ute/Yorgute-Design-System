@@ -1,0 +1,26 @@
+/* Banner · bloco largo com título, texto, ações e mídia opcional. */
+.yds-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--yds-space-16);
+  align-items: center;
+  padding: var(--yds-space-24);
+  border: var(--yds-stroke-thin) solid var(--yds-color-border-default);
+  border-radius: var(--yds-radius-lg);
+  background: var(--yds-color-primary-soft);
+  color: var(--yds-color-text-primary);
+  font-family: var(--yds-font-family-text);
+  overflow: hidden;
+}
+.yds-banner--accent { background: var(--yds-color-accent-soft); }
+.yds-banner--neutral { background: var(--yds-color-bg-surface); }
+@media (min-width: 640px) { .yds-banner--with-media { grid-template-columns: minmax(0, 1fr) auto; } }
+.yds-banner__body { display: grid; gap: var(--yds-space-8); justify-items: start; }
+.yds-banner__title { margin: 0; font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-bold); line-height: 1.2; }
+.yds-banner__text { font-size: var(--yds-font-size-text); color: var(--yds-color-text-secondary); line-height: 1.5; }
+.yds-banner__text > * { margin: 0; }
+.yds-banner__actions { display: flex; flex-wrap: wrap; gap: var(--yds-space-8); margin-top: var(--yds-space-8); }
+.yds-banner__media { justify-self: center; max-width: 100%; }
+.yds-banner__media > img, .yds-banner__media > svg { display: block; max-width: 100%; height: auto; }
+.yds-banner__close { position: absolute; top: var(--yds-space-12); right: var(--yds-space-12); margin: 0; color: var(--yds-color-text-primary); }

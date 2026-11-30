@@ -1,0 +1,24 @@
+/* StatusLabel · pílula com borda fina; a bolinha usa a cor de enfeite do status. */
+.yds-status {
+  --yds-status-bg: var(--yds-color-bg-surface);
+  --yds-status-fg: var(--yds-color-text-secondary);
+  --yds-status-dot: var(--yds-color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yds-space-4);
+  min-height: calc(var(--yds-size-icon-md) + var(--yds-space-4));
+  padding: 0 var(--yds-space-8);
+  border: var(--yds-stroke-thin) solid var(--yds-color-border-default);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-status-bg);
+  color: var(--yds-status-fg);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-label);
+  font-weight: var(--yds-font-weight-bold);
+  white-space: nowrap;
+}
+.yds-status--info { --yds-status-bg: var(--yds-color-feedback-info-bg); --yds-status-fg: var(--yds-color-feedback-info-fg); --yds-status-dot: var(--yds-color-feedback-info-fg); border-color: transparent; }
+.yds-status--success { --yds-status-bg: var(--yds-color-feedback-success-bg); --yds-status-fg: var(--yds-color-feedback-success-fg); --yds-status-dot: var(--yds-color-feedback-success-fg); border-color: transparent; }
+.yds-status--danger { --yds-status-bg: var(--yds-color-feedback-danger-bg); --yds-status-fg: var(--yds-color-feedback-danger-fg); --yds-status-dot: var(--yds-color-feedback-danger-fg); border-color: transparent; }
+.yds-status--highlight { --yds-status-bg: var(--yds-color-accent-soft); --yds-status-fg: var(--yds-color-text-primary); --yds-status-dot: var(--yds-color-accent-strong); border-color: transparent; }
+.yds-status__dot { width: var(--yds-space-8); height: var(--yds-space-8); border-radius: var(--yds-radius-full); background: var(--yds-status-dot); }

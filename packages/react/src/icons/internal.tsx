@@ -7,3 +7,7 @@ export const ChevronDownIcon = () => (<svg {...base}><path d="M6 9l6 6 6-6" /></
 export const ExternalIcon = () => (<svg {...base}><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" /></svg>);
 /** A borracha: limpa o campo (regra do Yorgute). */
 export const EraserIcon = () => (<svg {...base}><path d="M8.5 19.5 4 15a1.5 1.5 0 0 1 0-2.1L13 4a1.5 1.5 0 0 1 2.1 0L20 8.9a1.5 1.5 0 0 1 0 2.1l-8.5 8.5ZM9 9l6 6M8.5 19.5H20" /></svg>);
+export const InfoIcon = () => (<svg {...base}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>);
+export const SuccessIcon = () => (<svg {...base}><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 4.5-5" /></svg>);
+export const DangerIcon = () => (<svg {...base}><path d="M12 3.5 21 19H3L12 3.5Z" /><path d="M12 10v4M12 16.5h.01" /></svg>);
+export const XIcon = () => (<svg {...base}><path d="M6 6l12 12M18 6 6 18" /></svg>);

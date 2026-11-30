@@ -12,10 +12,10 @@
 }
 
 /* Todo componente mede borda e espaçamento por dentro, sem depender do CSS de quem usa. */
-:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with, .yds-link),
-:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with) *,
-:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with) *::before,
-:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with) *::after,
-:where(.yds-button)::after {
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with, .yds-link, .yds-alert, .yds-banner, .yds-toast, .yds-tag, .yds-chip, .yds-avatar, .yds-avatar-group, .yds-skeleton, .yds-empty, .yds-status, .yds-image, .yds-truncate),
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with, .yds-alert, .yds-banner, .yds-toast, .yds-chip, .yds-avatar-group, .yds-empty, .yds-truncate) *,
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with, .yds-alert, .yds-banner, .yds-toast, .yds-chip, .yds-avatar-group, .yds-empty, .yds-truncate) *::before,
+:where(.yds-button, .yds-control, .yds-choice, .yds-field, .yds-radio-group, .yds-made-with, .yds-alert, .yds-banner, .yds-toast, .yds-chip, .yds-avatar-group, .yds-empty, .yds-truncate) *::after,
+:where(.yds-button, button.yds-chip, .yds-chip__main)::after {
   box-sizing: border-box;
 }

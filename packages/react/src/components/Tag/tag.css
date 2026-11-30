@@ -1,0 +1,33 @@
+/* Tag · sem borda, só fundo (regra do Yorgute pras categorias). */
+.yds-tag {
+  --yds-tag-bg: var(--yds-color-bg-hover);
+  --yds-tag-fg: var(--yds-color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--yds-space-4);
+  max-width: 100%;
+  min-height: calc(var(--yds-size-icon-md) + var(--yds-space-4));
+  padding: 0 var(--yds-space-8);
+  border-radius: var(--yds-radius-full);
+  background: var(--yds-tag-bg);
+  color: var(--yds-tag-fg);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-label);
+  font-weight: var(--yds-font-weight-bold);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.yds-tag--primary { --yds-tag-bg: var(--yds-color-primary-default); --yds-tag-fg: var(--yds-color-primary-on); }
+.yds-tag--accent { --yds-tag-bg: var(--yds-color-accent-default); --yds-tag-fg: var(--yds-color-accent-on); }
+.yds-tag--info { --yds-tag-bg: var(--yds-color-feedback-info-bg); --yds-tag-fg: var(--yds-color-feedback-info-fg); }
+.yds-tag--success { --yds-tag-bg: var(--yds-color-feedback-success-bg); --yds-tag-fg: var(--yds-color-feedback-success-fg); }
+.yds-tag--danger { --yds-tag-bg: var(--yds-color-feedback-danger-bg); --yds-tag-fg: var(--yds-color-feedback-danger-fg); }
+.yds-tag--square { border-radius: var(--yds-radius-sm); }
+.yds-tag--flag {
+  border-radius: var(--yds-radius-sm) 0 0 var(--yds-radius-sm);
+  padding-inline-end: calc(var(--yds-space-8) + var(--yds-space-8));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--yds-space-8)) 50%, 100% 100%, 0 100%);
+}
+.yds-tag__icon { display: inline-grid; width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); }
+.yds-tag__icon > svg { width: 100%; height: 100%; }
+.yds-tag__label { overflow: hidden; text-overflow: ellipsis; }

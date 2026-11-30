@@ -1,0 +1,25 @@
+/* Truncate · line-clamp + botão de abrir. */
+.yds-truncate { display: grid; justify-items: start; gap: var(--yds-space-4); min-width: 0; }
+.yds-truncate__text { margin: 0; overflow-wrap: anywhere; }
+.yds-truncate__text--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--yds-truncate-lines, 3);
+  line-clamp: var(--yds-truncate-lines, 3);
+  overflow: hidden;
+}
+.yds-truncate__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--yds-color-text-primary);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-control);
+  font-weight: var(--yds-font-weight-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--yds-color-primary-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  min-height: var(--yds-size-control-md);
+}
+.yds-truncate__toggle:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); border-radius: var(--yds-radius-sm); }

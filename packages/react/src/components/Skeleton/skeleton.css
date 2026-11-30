@@ -1,0 +1,16 @@
+/* Skeleton · brilho que passa devagar; parado pra quem pede menos movimento. */
+.yds-skeleton {
+  display: block;
+  background: var(--yds-color-bg-hover);
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--yds-color-bg-surface) 60%, transparent), transparent);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: yds-shimmer 1.4s ease-in-out infinite;
+}
+.yds-skeleton--text { height: 0.9em; width: 100%; border-radius: var(--yds-radius-sm); margin-block: 0.3em; }
+.yds-skeleton--last { width: 60%; }
+.yds-skeleton--rect { width: 100%; height: calc(var(--yds-space-40) * 3); border-radius: var(--yds-radius-md); }
+.yds-skeleton--circle { width: var(--yds-space-40); height: var(--yds-space-40); border-radius: var(--yds-radius-full); }
+.yds-skeleton-lines { display: block; }
+@keyframes yds-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .yds-skeleton { animation: none; background-image: none; } }

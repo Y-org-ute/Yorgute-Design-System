@@ -1,0 +1,42 @@
+/* Alert · fundo do status, texto e ícone no fg (AA), faixa lateral na cor de enfeite (accent). */
+.yds-alert {
+  --yds-alert-bg: var(--yds-color-feedback-info-bg);
+  --yds-alert-fg: var(--yds-color-feedback-info-fg);
+  --yds-alert-accent: var(--yds-color-feedback-info-accent);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--yds-space-12);
+  padding: var(--yds-space-12) var(--yds-space-16);
+  border-inline-start: var(--yds-space-4) solid var(--yds-alert-accent);
+  border-radius: var(--yds-radius-md);
+  background: var(--yds-alert-bg);
+  color: var(--yds-alert-fg);
+  font-family: var(--yds-font-family-text);
+  font-size: var(--yds-font-size-control);
+  line-height: 1.45;
+}
+.yds-alert--success { --yds-alert-bg: var(--yds-color-feedback-success-bg); --yds-alert-fg: var(--yds-color-feedback-success-fg); --yds-alert-accent: var(--yds-color-feedback-success-accent); }
+.yds-alert--danger { --yds-alert-bg: var(--yds-color-feedback-danger-bg); --yds-alert-fg: var(--yds-color-feedback-danger-fg); --yds-alert-accent: var(--yds-color-feedback-danger-accent); }
+.yds-alert--neutral { --yds-alert-bg: var(--yds-color-bg-surface); --yds-alert-fg: var(--yds-color-text-primary); --yds-alert-accent: var(--yds-color-border-strong); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-inline-start-width: var(--yds-space-4); }
+.yds-alert__icon { flex-shrink: 0; width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); margin-top: 1px; }
+.yds-alert__icon > svg, .yds-alert__close > svg { width: 100%; height: 100%; }
+.yds-alert__body { flex: 1; min-width: 0; display: grid; gap: var(--yds-space-4); }
+.yds-alert__title { margin: 0; font-weight: var(--yds-font-weight-bold); }
+.yds-alert__text > :first-child { margin-top: 0; }
+.yds-alert__text > :last-child { margin-bottom: 0; }
+.yds-alert__close {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: var(--yds-size-control-md);
+  height: var(--yds-size-control-md);
+  margin: calc(var(--yds-space-4) * -1) calc(var(--yds-space-8) * -1) 0 0;
+  padding: var(--yds-space-8);
+  border: 0;
+  border-radius: var(--yds-radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.yds-alert__close:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.yds-alert__close:focus-visible { outline: var(--yds-stroke-regular) solid currentColor; }
