@@ -230,7 +230,20 @@
               0.8118
             ],
             "hex": "#2fe6cf"
-          }
+          },
+          "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1843,
+              0.902,
+              0.8118
+            ],
+            "hex": "#2fe6cf"
+          },
+          "$description": "Só enfeite (borda, barra, fundo de destaque). Não use em texto nem em ícone."
         }
       },
       "danger": {
@@ -254,7 +267,20 @@
               0.5608
             ],
             "hex": "#ef8c8f"
-          }
+          },
+          "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9373,
+              0.549,
+              0.5608
+            ],
+            "hex": "#ef8c8f"
+          },
+          "$description": "Só enfeite (borda, barra, fundo de destaque). Não use em texto nem em ícone."
         }
       },
       "info": {
@@ -278,7 +304,20 @@
               0.7843
             ],
             "hex": "#7f9bc8"
-          }
+          },
+          "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.498,
+              0.6078,
+              0.7843
+            ],
+            "hex": "#7f9bc8"
+          },
+          "$description": "Só enfeite (borda, barra, fundo de destaque). Não use em texto nem em ícone."
         }
       },
       "disabled": {

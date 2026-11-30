@@ -1,6 +1,6 @@
 # Sotaques
 
-Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org): os mesmos 25 papéis de cor, com valores diferentes. O build falha se um sotaque tiver papel a mais ou a menos.
+Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org): os mesmos 28 papéis de cor, com valores diferentes. O build falha se um sotaque tiver papel a mais ou a menos.
 
 | Papel | Pra quê |
 |---|---|
@@ -9,7 +9,8 @@ Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org):
 | `border.default/strong/field` | bordas comuns, fortes e de campo |
 | `primary.default/strong/soft/on` | a cor principal da marca; `on` é o texto em cima dela |
 | `accent.default/strong/soft` | a cor de apoio |
-| `feedback.{success,danger,info,disabled}.{bg,fg}` | estados |
+| `feedback.{success,danger,info,disabled}.{bg,fg}` | estados; `fg` é texto e ícone |
+| `feedback.{success,danger,info}.accent` | a cor clara do estado, só de enfeite |
 
 ## Criar o sotaque da sua marca
 

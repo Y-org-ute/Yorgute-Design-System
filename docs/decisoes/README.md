@@ -7,5 +7,5 @@ Cada decisão de arquitetura ou de nome fica registrada aqui, com o porquê. Num
 | 0001 | Nome público: Yorgute DS | aceita |
 | 0002 | Licença MIT e marca Yorgute fora dela | aceita |
 | 0003 | Tokens em DTCG 2025.10 e temas como sotaques | aceita |
-| 0004 | Cores de feedback dos sotaques Yorgute e Saudade | em aberto |
-| 0005 | Base de comportamento acessível (Base UI) | proposta |
+| 0004 | Cores de feedback dos sotaques Yorgute e Saudade | aceita: opção 2 |
+| 0005 | Base de comportamento acessível (Base UI) | aceita |

@@ -223,12 +223,25 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.1843,
-              0.6275,
-              0.4549
+              0.0431,
+              0.4471,
+              0.2902
             ],
-            "hex": "#2fa074"
-          }
+            "hex": "#0b724a"
+          },
+          "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3725,
+              0.7647,
+              0.6118
+            ],
+            "hex": "#5fc39c"
+          },
+          "$description": "Só enfeite (borda, barra, fundo de destaque). Não use em texto nem em ícone."
         }
       },
       "danger": {
@@ -247,12 +260,25 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
+              0.6588,
+              0.1882,
+              0.3059
+            ],
+            "hex": "#a8304e"
+          },
+          "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
               0.9373,
               0.549,
               0.5608
             ],
             "hex": "#ef8c8f"
-          }
+          },
+          "$description": "Só enfeite (borda, barra, fundo de destaque). Não use em texto nem em ícone."
         }
       },
       "info": {
@@ -271,12 +297,25 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
+              0.1843,
+              0.4314,
+              0.6275
+            ],
+            "hex": "#2f6ea0"
+          },
+          "$description": "Texto e ícone sobre feedback.*.bg. Passa AA."
+        },
+        "accent": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
               0.498,
               0.6078,
               0.7843
             ],
             "hex": "#7f9bc8"
-          }
+          },
+          "$description": "Só enfeite (borda, barra, fundo de destaque). Não use em texto nem em ícone."
         }
       },
       "disabled": {
