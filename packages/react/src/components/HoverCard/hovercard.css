@@ -1,0 +1,2 @@
+.yds-hovercard { width: min(320px, calc(100vw - var(--yds-space-16))); padding: var(--yds-space-16); }
+.yds-hovercard[data-starting-style], .yds-hovercard[data-ending-style] { opacity: 0; transform: translateY(var(--yds-space-4)); }

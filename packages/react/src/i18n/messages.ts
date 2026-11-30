@@ -41,6 +41,27 @@ export type YdsMessages = {
   cancel: string;
   search: string;
   progress: string;
+  showPassword: string;
+  hidePassword: string;
+  capsLock: string;
+  increase: string;
+  decrease: string;
+  charactersLeft: (n: number) => string;
+  charactersOver: (n: number) => string;
+  day: string;
+  month: string;
+  year: string;
+  step: (i: number, n: number) => string;
+  stepDone: string;
+  stepCurrent: string;
+  ratingLabel: (value: string, max: number) => string;
+  star: (n: number) => string;
+  carousel: string;
+  slide: (i: number, n: number) => string;
+  previousSlide: string;
+  nextSlide: string;
+  commandPlaceholder: string;
+  commandPalette: string;
 };
 
 export const messages: Record<YdsLocale, YdsMessages> = {
@@ -75,6 +96,27 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     cancel: "Cancelar",
     search: "Buscar",
     progress: "Progresso",
+    showPassword: "Mostrar senha",
+    hidePassword: "Esconder senha",
+    capsLock: "Caps Lock ligado",
+    increase: "Aumentar",
+    decrease: "Diminuir",
+    charactersLeft: (n) => (n === 1 ? "Falta 1 caractere" : `Faltam ${n} caracteres`),
+    charactersOver: (n) => (n === 1 ? "1 caractere a mais" : `${n} caracteres a mais`),
+    day: "Dia",
+    month: "Mês",
+    year: "Ano",
+    step: (i, n) => `Passo ${i} de ${n}`,
+    stepDone: "concluído",
+    stepCurrent: "atual",
+    ratingLabel: (v, max) => `${v} de ${max} estrelas`,
+    star: (n) => (n === 1 ? "1 estrela" : `${n} estrelas`),
+    carousel: "Carrossel",
+    slide: (i, n) => `${i} de ${n}`,
+    previousSlide: "Anterior",
+    nextSlide: "Próximo",
+    commandPlaceholder: "Busque uma ação ou página",
+    commandPalette: "Paleta de comandos",
   },
   en: {
     loading: "Loading",
@@ -107,6 +149,27 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     cancel: "Cancel",
     search: "Search",
     progress: "Progress",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
+    capsLock: "Caps Lock is on",
+    increase: "Increase",
+    decrease: "Decrease",
+    charactersLeft: (n) => (n === 1 ? "1 character left" : `${n} characters left`),
+    charactersOver: (n) => (n === 1 ? "1 character too many" : `${n} characters too many`),
+    day: "Day",
+    month: "Month",
+    year: "Year",
+    step: (i, n) => `Step ${i} of ${n}`,
+    stepDone: "completed",
+    stepCurrent: "current",
+    ratingLabel: (v, max) => `${v} out of ${max} stars`,
+    star: (n) => (n === 1 ? "1 star" : `${n} stars`),
+    carousel: "Carousel",
+    slide: (i, n) => `${i} of ${n}`,
+    previousSlide: "Previous",
+    nextSlide: "Next",
+    commandPlaceholder: "Search for an action or page",
+    commandPalette: "Command palette",
   },
   es: {
     loading: "Cargando",
@@ -139,5 +202,26 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     cancel: "Cancelar",
     search: "Buscar",
     progress: "Progreso",
+    showPassword: "Mostrar contraseña",
+    hidePassword: "Ocultar contraseña",
+    capsLock: "Bloq Mayús activado",
+    increase: "Aumentar",
+    decrease: "Disminuir",
+    charactersLeft: (n) => (n === 1 ? "Queda 1 carácter" : `Quedan ${n} caracteres`),
+    charactersOver: (n) => (n === 1 ? "1 carácter de más" : `${n} caracteres de más`),
+    day: "Día",
+    month: "Mes",
+    year: "Año",
+    step: (i, n) => `Paso ${i} de ${n}`,
+    stepDone: "completado",
+    stepCurrent: "actual",
+    ratingLabel: (v, max) => `${v} de ${max} estrellas`,
+    star: (n) => (n === 1 ? "1 estrella" : `${n} estrellas`),
+    carousel: "Carrusel",
+    slide: (i, n) => `${i} de ${n}`,
+    previousSlide: "Anterior",
+    nextSlide: "Siguiente",
+    commandPlaceholder: "Busca una acción o página",
+    commandPalette: "Paleta de comandos",
   },
 };

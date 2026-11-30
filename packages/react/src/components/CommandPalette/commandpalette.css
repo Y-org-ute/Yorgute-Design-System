@@ -1,0 +1,16 @@
+.yds-command__viewport { align-items: start; padding-top: min(15vh, var(--yds-space-40) * 3); }
+.yds-command { max-width: 600px; padding: 0; gap: 0; overflow: hidden; }
+.yds-command__search { display: flex; align-items: center; gap: var(--yds-space-12); padding: 0 var(--yds-space-16); border-bottom: var(--yds-stroke-thin) solid var(--yds-color-border-default); }
+.yds-command__icon { display: inline-grid; width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); color: var(--yds-color-text-secondary); }
+.yds-command__icon > svg { width: 100%; height: 100%; }
+.yds-command__input { flex: 1; min-width: 0; height: calc(var(--yds-size-touch) + var(--yds-space-12)); padding: 0; border: 0; outline: 0; background: transparent; color: var(--yds-color-text-primary); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-input); }
+.yds-command__input::placeholder { color: var(--yds-color-text-secondary); opacity: 1; }
+.yds-command__list { max-height: min(420px, 60dvh); overflow-y: auto; overscroll-behavior: contain; padding: var(--yds-space-8); }
+.yds-command__group + .yds-command__group { margin-top: var(--yds-space-8); }
+.yds-command__group-label { margin: 0; padding: var(--yds-space-8) var(--yds-space-12) var(--yds-space-4); font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-secondary); }
+.yds-command__item { display: flex; align-items: center; gap: var(--yds-space-12); min-height: var(--yds-size-touch); padding: 0 var(--yds-space-12); border-radius: var(--yds-radius-md); font-size: var(--yds-font-size-control); cursor: pointer; }
+.yds-command__item[aria-selected="true"] { background: var(--yds-color-primary-soft); box-shadow: inset var(--yds-space-4) 0 0 var(--yds-color-primary-mark); }
+.yds-command__item-icon { display: inline-grid; flex-shrink: 0; width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); color: var(--yds-color-text-secondary); }
+.yds-command__item-icon > svg { width: 100%; height: 100%; }
+.yds-command__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yds-command__empty { margin: 0; padding: var(--yds-space-24) var(--yds-space-12); text-align: center; color: var(--yds-color-text-secondary); font-size: var(--yds-font-size-control); }

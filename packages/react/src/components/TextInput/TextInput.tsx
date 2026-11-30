@@ -9,6 +9,8 @@ export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size">
   startIcon?: ReactNode;
   /** Ícone ou conteúdo no fim do campo. */
   endIcon?: ReactNode;
+  /** Botão no fim do campo (ex.: mostrar senha). Diferente do endIcon, continua acessível ao teclado e ao leitor de tela. */
+  endAction?: ReactNode;
   /** Mostra a borracha pra apagar quando há texto. Padrão: true. */
   clearable?: boolean;
   onClear?: () => void;
@@ -18,7 +20,7 @@ export type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size">
 };
 
 /** Campo de texto de uma linha. Dentro de um Field, herda rótulo, ajuda e erro. */
-export function TextInput({ startIcon, endIcon, clearable = true, onClear, blurOnEscape = true, className, ref, onChange, onKeyDown, type = "text", ...props }: TextInputProps) {
+export function TextInput({ startIcon, endIcon, endAction, clearable = true, onClear, blurOnEscape = true, className, ref, onChange, onKeyDown, type = "text", ...props }: TextInputProps) {
   const { messages } = useYds();
   const control = useFieldControlProps(props);
   const inner = useRef<HTMLInputElement>(null);
@@ -53,6 +55,7 @@ export function TextInput({ startIcon, endIcon, clearable = true, onClear, blurO
         </button>
       ) : null}
       {endIcon ? <span className="yds-control__icon" aria-hidden="true">{endIcon}</span> : null}
+      {endAction ? <span className="yds-control__action">{endAction}</span> : null}
     </div>
   );
 }

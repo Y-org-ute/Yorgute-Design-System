@@ -17,3 +17,7 @@ export const UploadIcon = () => (<svg {...base}><path d="M12 15V4M7 9l5-5 5 5M5 
 export const CalendarIcon = () => (<svg {...base}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>);
 export const ClockIcon = () => (<svg {...base}><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>);
 export const SearchIcon = () => (<svg {...base}><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>);
+export const EyeIcon = () => (<svg {...base}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></svg>);
+export const EyeOffIcon = () => (<svg {...base}><path d="M4 4l16 16M10 6.1A9.6 9.6 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a17 17 0 0 1-3 3.8M6.5 7.4C4 9.2 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>);
+export const PlusIcon = () => (<svg {...base}><path d="M12 5v14M5 12h14" /></svg>);
+export const StarIcon = ({ filled = false }: { filled?: boolean }) => (<svg {...base} fill={filled ? "currentColor" : "none"}><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z" /></svg>);

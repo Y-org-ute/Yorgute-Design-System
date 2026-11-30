@@ -1,0 +1,3 @@
+.yds-count { margin: 0; font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); font-variant-numeric: tabular-nums; }
+.yds-count--near { color: var(--yds-color-text-primary); font-weight: var(--yds-font-weight-bold); }
+.yds-count--over { color: var(--yds-color-feedback-danger-fg); }

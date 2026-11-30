@@ -2,6 +2,7 @@
 .yds-control {
   position: relative;
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: var(--yds-space-4);
   min-height: var(--yds-size-touch);
@@ -28,6 +29,7 @@
 .yds-control__input {
   flex: 1;
   min-width: 0;
+  width: 100%;
   height: var(--yds-size-touch);
   padding: 0;
   border: 0;
@@ -65,3 +67,4 @@
 }
 .yds-control__clear:hover { background: var(--yds-color-bg-hover); color: var(--yds-color-text-primary); }
 .yds-control__clear:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); }
+.yds-control__action { display: inline-flex; align-items: center; flex-shrink: 0; margin-inline-end: calc(var(--yds-space-12) * -1); }

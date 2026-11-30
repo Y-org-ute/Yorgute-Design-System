@@ -2,10 +2,10 @@
 
 > Design system brasileiro, aberto e pronto pra IA. React + tokens DTCG. pt-BR primeiro. Temas se chamam sotaques e trocam com o atributo data-sotaque na raiz.
 
-Estado: versão 0. Tokens, sotaques e 61 componentes funcionam (onda Base e v1.0).
-Componentes (@yorgute/ds): Accordion, Alert, AlertDialog, AppShell, Avatar, AvatarGroup, Badge, Banner, BottomNav, Breadcrumbs, Button, Card, Checkbox, Chip, Combobox, Cover, DatePicker, Dialog, Drawer, EmptyState, ErrorSummary, Field, Fieldset, FileUpload, Header, Heading, Icon, Image, Link, List, MadeWithYorgute, Menu, NavList, OTPInput, Pagination, Popover, ProgressBar, Prose, Radio, ScrollArea, SearchInput, SegmentedControl, Select, Separator, Skeleton, SkipLink, Spinner, SplitLayout, Stack, StatusLabel, Switch, Table, Tabs, Tag, TextInput, Textarea, ThemeProvider, Toast, Tooltip, Truncate, VisuallyHidden.
+Estado: versão 0. Tokens, sotaques e 76 componentes funcionam (onda Base, v1.0 e v1.1).
+Componentes (@yorgute/ds): Accordion, Alert, AlertDialog, AppShell, Avatar, AvatarGroup, Badge, Banner, BottomNav, Breadcrumbs, Button, ButtonGroup, Card, Carousel, CharacterCount, Checkbox, Chip, Combobox, CommandPalette, ContextMenu, Cover, DateInput, DatePicker, Dialog, Drawer, EmptyState, ErrorSummary, Field, Fieldset, FileUpload, Footer, Header, Heading, HoverCard, Icon, Image, Kbd, Link, List, MadeWithYorgute, Menu, NavList, NumberInput, OTPInput, Pagination, PasswordInput, Popover, ProgressBar, Prose, Radio, Rating, ScrollArea, SearchInput, SegmentedControl, Select, Separator, Skeleton, SkipLink, Slider, Spinner, SplitLayout, Stack, StatusLabel, Stepper, Switch, Table, Tabs, Tag, TextInput, Textarea, ThemeProvider, Toast, ToggleGroup, Tooltip, Truncate, VisuallyHidden.
 Ícones: use Phosphor (@phosphor-icons/react) dentro do componente Icon: <Icon><HeartIcon /></Icon>; ícone sozinho com significado leva label.
-Guias de migração do pacote antigo: docs/migracao/ (button, formularios, mostrar, navegar, estrutura, essencial).
+Guias de migração do pacote antigo: docs/migracao/ (button, formularios, mostrar, navegar, estrutura, essencial, completo).
 
 ## Comece por aqui
 

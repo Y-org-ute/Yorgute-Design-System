@@ -1,0 +1,4 @@
+.yds-kbd { display: inline-grid; place-items: center; min-width: calc(var(--yds-space-20) + var(--yds-space-4)); height: calc(var(--yds-space-20) + var(--yds-space-4)); padding: 0 var(--yds-space-4); border: var(--yds-stroke-thin) solid var(--yds-color-border-field); border-bottom-width: var(--yds-stroke-regular); border-radius: var(--yds-radius-sm); background: var(--yds-color-bg-surface); color: var(--yds-color-text-primary); font-family: var(--yds-font-family-text); font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-medium); line-height: 1; white-space: nowrap; vertical-align: middle; }
+.yds-kbd-combo { display: inline-flex; align-items: center; gap: var(--yds-space-4); font: inherit; }
+.yds-kbd-combo__part { display: inline-flex; align-items: center; gap: var(--yds-space-4); }
+.yds-kbd-combo__plus { color: var(--yds-color-text-secondary); font-size: var(--yds-font-size-label); }

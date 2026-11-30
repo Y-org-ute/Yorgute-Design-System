@@ -28,9 +28,9 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 - [x] Dialog, Alert dialog, Badge, Card, Field, Fieldset, Progress bar, Search input, Separator, Skip link, Spinner, Stack / layout, Theme provider, Visually hidden
 - [x] Contraste garantido no build: 150 pares, papel `primary.mark`, Saudade e hovers corrigidos (decisão 0007)
 
-## v1.1 · completo (15)
+## v1.1 · completo (15) ✓
 
-Button group, Carousel, Character count, Command palette, Context menu, Date input, Footer, Hover card, Kbd, Number input, Password input, Rating, Slider, Stepper, Toggle group.
+- [x] Button group, Carousel, Character count, Command palette, Context menu, Date input, Footer, Hover card, Kbd, Number input, Password input, Rating, Slider, Stepper, Toggle group (ver `docs/migracao/completo.md`)
 
 ## v1.2 · kit social (12)
 

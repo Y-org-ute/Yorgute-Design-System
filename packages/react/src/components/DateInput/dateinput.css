@@ -1,0 +1,8 @@
+.yds-date-input { display: grid; gap: var(--yds-space-8); margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--yds-font-family-text); color: var(--yds-color-text-primary); }
+.yds-date-input > legend { padding: 0; margin-bottom: var(--yds-space-4); }
+.yds-date-input__fields { display: flex; flex-wrap: wrap; gap: var(--yds-space-12); }
+.yds-date-input__item { display: grid; gap: var(--yds-space-4); }
+.yds-date-input__item--d, .yds-date-input__item--m { width: calc(var(--yds-space-40) * 1.6); }
+.yds-date-input__item--y { width: calc(var(--yds-space-40) * 2.2); }
+.yds-date-input__label { font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); }
+.yds-date-input__input { font-variant-numeric: tabular-nums; }

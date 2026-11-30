@@ -1,0 +1,8 @@
+.yds-number { display: inline-grid; min-width: 0; }
+.yds-number__group { padding-inline: var(--yds-space-4); }
+.yds-number__input { text-align: center; font-variant-numeric: tabular-nums; }
+.yds-number__step { display: inline-grid; place-items: center; flex-shrink: 0; width: var(--yds-size-touch); height: calc(var(--yds-size-touch) - var(--yds-space-8)); padding: 0; border: 0; border-radius: var(--yds-radius-sm); background: transparent; color: inherit; cursor: pointer; }
+.yds-number__step > svg { width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
+.yds-number__step:hover:not([data-disabled]) { background: var(--yds-color-bg-hover); }
+.yds-number__step:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: calc(var(--yds-stroke-regular) * -1); }
+.yds-number__step[data-disabled] { color: var(--yds-color-feedback-disabled-fg); cursor: not-allowed; }

@@ -1,0 +1,9 @@
+.yds-button-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--yds-space-8); }
+.yds-button-group--full { display: flex; }
+.yds-button-group--full > * { flex: 1; }
+.yds-button-group--attached { gap: 0; flex-wrap: nowrap; }
+.yds-button-group--attached > .yds-button { border-radius: 0; }
+.yds-button-group--attached > .yds-button:first-child { border-start-start-radius: var(--yds-radius-full); border-end-start-radius: var(--yds-radius-full); }
+.yds-button-group--attached > .yds-button:last-child { border-start-end-radius: var(--yds-radius-full); border-end-end-radius: var(--yds-radius-full); }
+.yds-button-group--attached > .yds-button + .yds-button { margin-inline-start: calc(var(--yds-stroke-thin) * -1); }
+.yds-button-group--attached > .yds-button:focus-visible { position: relative; z-index: 1; }
