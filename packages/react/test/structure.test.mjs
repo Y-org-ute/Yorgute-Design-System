@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
-  AppShell, Header, SplitLayout, Table, List, ListItem, Heading, Prose, Icon, Cover,
+  AppShell, Footer, Header, SplitLayout, Table, List, ListItem, Heading, Prose, Icon, Cover,
   OTPInput, FileUpload, DatePicker, Combobox, SegmentedControl, ScrollArea, NavList, BottomNav, ErrorSummary,
   Field, YdsProvider,
 } from "../dist/index.js";
@@ -16,6 +16,12 @@ test("AppShell: link de pular pro conteúdo aponta pro main com id", () => {
   assert.match(out, /<main[^>]*id="conteudo"[^>]*tabindex="-1"|<main[^>]*tabindex="-1"[^>]*id="conteudo"/);
   assert.match(out, /<header/);
   assert.match(out, /<aside/);
+});
+
+test("AppShell: footer fica fora do grid, depois do miolo", () => {
+  const out = html(h(AppShell, { footer: h(Footer, { brand: "Yorgute DS" }) }, "miolo"));
+  assert.match(out, /<\/div><footer class="yds-footer"/, "o footer vem depois do corpo (grid), não dentro do main");
+  assert.doesNotMatch(out, /<main[^>]*>[^]*<footer[^]*<\/main>/);
 });
 
 test("SplitLayout: largura da lateral vira variável", () => {

@@ -1,12 +1,16 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  YdsProvider, ToastProvider, TooltipProvider, AppShell, Header, NavList, Select, Button, Kbd, Drawer, Footer, CommandPalette, Icon, Link, EmptyState,
+  YdsProvider, ToastProvider, TooltipProvider, AppShell, Header, NavList, Button, Drawer, Footer, CommandPalette, Link, EmptyState,
+  SearchInput, ScrollArea, Accordion, AccordionItem, Menu, MenuItem, MenuGroup, Breadcrumbs, Icon, Kbd,
   type YdsLocale, type Command,
 } from "../../../packages/react/src/index.js";
-import { MagnifyingGlassIcon, ListIcon, HouseIcon, SquaresFourIcon, SwatchesIcon, PaletteIcon, FlaskIcon, GithubLogoIcon } from "@phosphor-icons/react";
+import {
+  ListIcon, HouseIcon, SquaresFourIcon, SwatchesIcon, PaletteIcon, FlaskIcon, GithubLogoIcon, TranslateIcon, CheckIcon, ArrowUpIcon,
+  CursorClickIcon, TextboxIcon, BellIcon, ImageIcon, CompassIcon, StackIcon, LayoutIcon, UsersThreeIcon, MagnifyingGlassIcon,
+} from "@phosphor-icons/react";
 import { DOCS, REPO, useRoute, read, save, firstSentence, startViewTransition } from "./lib/site.js";
-import { CATEGORIES, FORMERLY } from "./lib/categories.js";
+import { CATEGORIES, FORMERLY, categoryOf } from "./lib/categories.js";
 import { Home } from "./pages/Home.js";
 import { Index } from "./pages/Index.js";
 import { ComponentPage } from "./pages/ComponentPage.js";
@@ -21,7 +25,7 @@ const BUILTIN = [
   { value: "madrugada", label: "Madrugada" },
   { value: "nebulosa", label: "Nebulosa" },
 ];
-const IDIOMAS = [
+const IDIOMAS: { value: YdsLocale; label: string }[] = [
   { value: "pt-BR", label: "Português" },
   { value: "en", label: "English" },
   { value: "es", label: "Español" },
@@ -33,12 +37,110 @@ const PAGES = [
   { href: "#tema", label: "Crie seu tema", icon: <PaletteIcon /> },
   { href: "#playground", label: "Playground", icon: <FlaskIcon /> },
 ];
+/* um ícone por categoria, no mesmo estilo dos de cima */
+const CAT_ICON: Record<string, ReactNode> = {
+  acoes: <CursorClickIcon />, formularios: <TextboxIcon />, feedback: <BellIcon />, conteudo: <ImageIcon />,
+  navegacao: <CompassIcon />, sobreposicao: <StackIcon />, estrutura: <LayoutIcon />, social: <UsersThreeIcon />,
+};
+const NPM = "https://www.npmjs.com/package/@yorgute/ds";
 
 function applyCustom(name: string, css: string) {
   let tag = document.getElementById("yds-custom-tema");
   if (!tag) { tag = document.createElement("style"); tag.id = "yds-custom-tema"; document.head.appendChild(tag); }
   tag.textContent = css;
   save("yds-custom", JSON.stringify({ name, css }));
+}
+
+/* busca sem acento e sem caixa, pelo nome e pelos nomes antigos */
+const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const matches = (name: string, q: string) => {
+  const n = norm(q.trim());
+  return !n || norm(name).includes(n) || (FORMERLY[name] ?? []).some((f) => norm(f).includes(n));
+};
+
+/* A sidebar do hub antigo: caixa fixa, busca no topo e as categorias que abrem e fecham. */
+function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNavigate?: () => void; onOpenPalette: () => void }) {
+  const current = route.startsWith("c-") ? DOCS.find((d) => `c-${d.slug}` === route) : undefined;
+  const currentCat = current ? categoryOf(current.name)?.id : undefined;
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState<string[]>(() => (currentCat ? [currentCat] : []));
+  useEffect(() => { if (currentCat) setOpen((o) => (o.includes(currentCat) ? o : [...o, currentCat])); }, [currentCat]);
+
+  const link = (name: string) => {
+    const d = DOCS.find((x) => x.name === name)!;
+    return { href: `#c-${d.slug}`, label: name, current: current?.name === name };
+  };
+  const results = query.trim() ? CATEGORIES.flatMap((c) => c.items.filter((n) => matches(n, query))) : [];
+
+  return (
+    <div className="v-side" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) onNavigate?.(); }}>
+      <div className="v-side__search" role="search">
+        <SearchInput
+          aria-label="Buscar componente"
+          placeholder="Buscar"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onSearch={() => { if (results[0]) { location.hash = link(results[0]).href; setQuery(""); onNavigate?.(); } }}
+        />
+        <button type="button" className="v-side__palette" onClick={onOpenPalette} aria-keyshortcuts="Meta+K Control+K">
+          <span className="yds-visually-hidden">Abrir a busca completa</span>
+          <Kbd keys={["⌘", "K"]} />
+        </button>
+      </div>
+      <ScrollArea className="v-side__scroll" label="Navegação da Vitrine">
+        <div className="v-side__inner">
+          {query.trim() ? (
+            results.length ? (
+              <NavList label="Resultados da busca" title={`${results.length} ${results.length === 1 ? "resultado" : "resultados"}`} items={results.map(link)} />
+            ) : (
+              <p className="v-side__empty">Nada com “{query}”. Tente o nome antigo do componente ou abra a busca completa.</p>
+            )
+          ) : (
+            <>
+              <NavList label="Páginas da Vitrine" title="Comece" items={PAGES.map((p) => ({ ...p, current: `#${route || "inicio"}` === p.href }))} />
+              <div className="v-side__group">
+                <p className="v-side__title" id="v-side-comp">Componentes</p>
+                <Accordion className="v-side__cats" multiple value={open} onValueChange={(v) => setOpen(v as string[])} aria-labelledby="v-side-comp">
+                  {CATEGORIES.map((c) => (
+                    <AccordionItem
+                      key={c.id}
+                      value={c.id}
+                      headingLevel={2}
+                      title={<span className="v-side__cat"><Icon>{CAT_ICON[c.id]}</Icon>{c.title}<span className="v-side__count">{c.items.length}</span></span>}
+                    >
+                      <NavList label={c.title} items={c.items.map(link)} />
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </>
+          )}
+        </div>
+      </ScrollArea>
+    </div>
+  );
+}
+
+/* A barra que gruda no topo do miolo quando o título da página sobe: trilha e voltar ao topo. */
+function SubBar({ trail }: { trail: { label: string; href?: string }[] }) {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const h1 = document.getElementById("v-h1");
+    if (!h1 || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: "-80px 0px 0px 0px" });
+    io.observe(h1);
+    return () => io.disconnect();
+  });
+  return (
+    <div className="v-subbar" data-stuck={stuck || undefined} aria-hidden={!stuck} inert={!stuck}>
+      <div className="v-subbar__bar">
+        <Breadcrumbs items={trail} />
+        <Button variant="ghost" startIcon={<ArrowUpIcon />} onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("v-h1")?.focus({ preventScroll: true }); }}>
+          Topo
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 function App() {
@@ -48,19 +150,28 @@ function App() {
   const [custom, setCustom] = useState<{ name: string; css: string } | null>(() => { try { return JSON.parse(read("yds-custom", "null")); } catch { return null; } });
   const [palette, setPalette] = useState(false);
   const [menu, setMenu] = useState(false);
+  const headerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { if (custom) applyCustom(custom.name, custom.css); }, [custom]);
   useEffect(() => { document.documentElement.dataset.tema = tema; save("yds-tema", tema); }, [tema]);
   useEffect(() => { document.documentElement.lang = locale; save("yds-locale", locale); }, [locale]);
+  /* a altura do header vira variável: a sidebar e a barra do miolo grudam logo abaixo dele */
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty("--v-header-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const page = route.startsWith("c-") ? DOCS.find((d) => `c-${d.slug}` === route) : undefined;
+  const pageLabel = page ? page.name : PAGES.find((p) => p.href === `#${route || "inicio"}`)?.label;
   useEffect(() => {
     setMenu(false);
-    const title = page ? page.name : PAGES.find((p) => p.href === `#${route}`)?.label;
-    document.title = `${title ? `${title} · ` : ""}Yorgute DS`;
+    document.title = `${pageLabel ? `${pageLabel} · ` : ""}Yorgute DS`;
     window.scrollTo({ top: 0 });
     requestAnimationFrame(() => document.getElementById("v-h1")?.focus({ preventScroll: true }));
-  }, [route, page]);
+  }, [route, pageLabel]);
 
   const commands: Command[] = useMemo(() => [
     ...PAGES.map((p) => ({ id: p.href, label: p.label, group: "Páginas", icon: p.icon, onSelect: () => { location.hash = p.href; } })),
@@ -71,14 +182,12 @@ function App() {
   ], []);
 
   const temas = custom ? [...BUILTIN, { value: custom.name, label: `${custom.name} (seu)` }] : BUILTIN;
-  const nav = (
-    <div className="v-side">
-      <NavList label="Páginas" items={PAGES.map((p) => ({ ...p, current: `#${route || "inicio"}` === p.href }))} />
-      {CATEGORIES.map((c) => (
-        <NavList key={c.id} label={c.title} title={c.title} items={c.items.map((n) => { const d = DOCS.find((x) => x.name === n)!; return { href: `#c-${d.slug}`, label: n, current: page?.name === n }; })} />
-      ))}
-    </div>
-  );
+  const temaLabel = temas.find((t) => t.value === tema)?.label ?? tema;
+  const idiomaLabel = IDIOMAS.find((i) => i.value === locale)?.label ?? locale;
+  const cat = page ? categoryOf(page.name) : undefined;
+  const trail = page
+    ? [{ label: "Componentes", href: "#componentes" }, { label: cat?.title ?? "" , href: "#componentes" }, { label: page.name }]
+    : [{ label: "Vitrine", href: "#inicio" }, { label: pageLabel ?? "Página" }];
 
   let content;
   if (!route || route === "inicio") content = <Home tema={tema} setTema={setTema} />;
@@ -89,6 +198,8 @@ function App() {
   else if (page) content = <ComponentPage key={page.name} page={page} />;
   else content = <EmptyState title="Essa página não existe" description="Pode ter mudado de nome." actions={<Button href="#componentes">Ver os componentes</Button>} />;
 
+  const sidebar = <Sidebar route={route} onOpenPalette={() => setPalette(true)} />;
+
   return (
     <YdsProvider locale={locale}>
       <TooltipProvider>
@@ -97,36 +208,81 @@ function App() {
             mainId="conteudo"
             className="v-shell"
             header={
-              <Header
-                logo={<a href="#inicio" className="v-logo"><strong>Yorgute DS</strong><span>Vitrine</span></a>}
-                actions={
-                  <div className="v-actions">
-                    <Button variant="neutral" className="v-search" onClick={() => setPalette(true)} startIcon={<MagnifyingGlassIcon />} aria-keyshortcuts="Meta+K Control+K">
-                      <span className="v-search__label">Buscar</span> <Kbd keys={["⌘", "K"]} />
-                    </Button>
-                    <Select aria-label="Tema" value={tema} onChange={(e) => { const v = e.target.value; startViewTransition(() => setTema(v)); }} options={temas} />
-                    <Select aria-label="Idioma dos componentes" value={locale} onChange={(e) => setLocale(e.target.value as YdsLocale)} options={IDIOMAS} />
-                    <Button variant="ghost" href={REPO} aria-label="Repositório no GitHub" startIcon={<GithubLogoIcon />} className="v-gh" />
-                    <Button variant="ghost" className="v-menu-btn" aria-label="Abrir o menu" startIcon={<ListIcon />} onClick={() => setMenu(true)} />
-                  </div>
-                }
+              <div ref={headerRef} className="v-header">
+                <Header
+                  logo={
+                    <span className="v-logo-row">
+                      <Button variant="ghost" className="v-menu-btn" aria-label="Abrir o menu" startIcon={<ListIcon />} onClick={() => setMenu(true)} />
+                      <a href="#inicio" className="v-logo"><strong>Yorgute DS</strong><span>Vitrine</span></a>
+                    </span>
+                  }
+                  actions={
+                    <div className="v-actions">
+                      <Button variant="ghost" className="v-search-btn" aria-label="Buscar" startIcon={<MagnifyingGlassIcon />} onClick={() => setPalette(true)} aria-keyshortcuts="Meta+K Control+K" />
+                      <Menu
+                        align="end"
+                        trigger={<Button variant="neutral" className="v-pick" startIcon={<PaletteIcon />} aria-label={`Tema: ${temaLabel}`}><span className="v-pick__label">{temaLabel}</span></Button>}
+                      >
+                        <MenuGroup label="Tema">
+                          {temas.map((t) => (
+                            <MenuItem key={t.value} icon={<span className="v-swatch" data-tema={t.value} aria-hidden="true" />} onClick={() => startViewTransition(() => setTema(t.value))}>
+                              {t.label}{t.value === tema ? <span className="v-check"><Icon label="atual"><CheckIcon /></Icon></span> : null}
+                            </MenuItem>
+                          ))}
+                        </MenuGroup>
+                      </Menu>
+                      <Menu
+                        align="end"
+                        trigger={<Button variant="neutral" className="v-pick" startIcon={<TranslateIcon />} aria-label={`Idioma dos componentes: ${idiomaLabel}`}><span className="v-pick__label">{idiomaLabel}</span></Button>}
+                      >
+                        <MenuGroup label="Idioma dos componentes">
+                          {IDIOMAS.map((i) => (
+                            <MenuItem key={i.value} onClick={() => setLocale(i.value)}>
+                              {i.label}{i.value === locale ? <span className="v-check"><Icon label="atual"><CheckIcon /></Icon></span> : null}
+                            </MenuItem>
+                          ))}
+                        </MenuGroup>
+                      </Menu>
+                      <Button variant="ghost" href={REPO} aria-label="Código no GitHub" startIcon={<GithubLogoIcon />} className="v-gh" />
+                    </div>
+                  }
+                />
+              </div>
+            }
+            nav={sidebar}
+            footer={
+              <Footer
+                className="v-footer"
+                brand={<><strong className="v-footer__logo">Yorgute DS</strong><span>O design system do Yorgute, aberto pra qualquer produto. Brasileiro, pt-BR primeiro e pronto pra IA.</span><code className="v-footer__cmd">npm i @yorgute/ds</code></>}
+                columns={[
+                  { title: "Comece", links: PAGES.map((p) => ({ label: p.label, href: p.href })) },
+                  { title: "O pacote", links: [
+                    { label: "@yorgute/ds no npm", href: NPM },
+                    { label: "@yorgute/tokens no npm", href: "https://www.npmjs.com/package/@yorgute/tokens" },
+                    { label: "Código no GitHub", href: REPO },
+                    { label: "Novidades", href: `${REPO}/blob/main/packages/react/CHANGELOG.md` },
+                    { label: "Roadmap", href: `${REPO}/blob/main/ROADMAP.md` },
+                    { label: "Como contribuir", href: `${REPO}/blob/main/CONTRIBUTING.md` },
+                  ] },
+                  { title: "Yorgute", links: [
+                    { label: "yorgute.com", href: "https://yorgute.com" },
+                    { label: "A Nat no Yorgute", href: "https://yorgute.com/@nat" },
+                    { label: "O case do Yorgute", href: "https://kawe.ski/projetos/yorgute/" },
+                    { label: "As versões do DS", href: "https://kawe.ski/projetos/yorgute/sistema/" },
+                    { label: "kawe.ski", href: "https://kawe.ski" },
+                  ] },
+                ]}
+                bottom={<>Licença MIT · feito por <Link href="https://kawe.ski">Natasha Kaweski</Link> em Belo Horizonte · ícones <Link href="https://phosphoricons.com">Phosphor</Link> · comportamento <Link href="https://base-ui.com">Base UI</Link></>}
+                madeWith
               />
             }
-            nav={nav}
           >
+            <SubBar trail={trail} />
             {content}
-            <Footer
-              className="v-footer"
-              brand={<><strong>Yorgute DS</strong><span>O design system do Yorgute, aberto pra qualquer produto. MIT.</span></>}
-              columns={[
-                { title: "Vitrine", links: PAGES.map((p) => ({ label: p.label, href: p.href })) },
-                { title: "Projeto", links: [{ label: "GitHub", href: REPO }, { label: "Yorgute", href: "https://yorgute.com" }] },
-              ]}
-              bottom={<>Ícones: <Link href="https://phosphoricons.com" external>Phosphor</Link> · Comportamento: <Link href="https://base-ui.com" external>Base UI</Link></>}
-              madeWith
-            />
           </AppShell>
-          <Drawer open={menu} onOpenChange={setMenu} side="left" title="Menu">{nav}</Drawer>
+          <Drawer open={menu} onOpenChange={setMenu} side="left" title="Menu">
+            <Sidebar route={route} onNavigate={() => setMenu(false)} onOpenPalette={() => { setMenu(false); setPalette(true); }} />
+          </Drawer>
           <CommandPalette commands={commands} open={palette} onOpenChange={setPalette} placeholder="Buscar componente ou página" />
         </ToastProvider>
       </TooltipProvider>
