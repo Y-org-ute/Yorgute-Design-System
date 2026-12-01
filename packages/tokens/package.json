@@ -1,14 +1,46 @@
 {
   "name": "@yorgute/tokens",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Tokens do Yorgute DS em DTCG 2025.10, com CSS e JSON gerados.",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "css-variables",
+    "yorgute",
+    "acessibilidade"
+  ],
   "license": "MIT",
+  "author": "Natasha Kaweski",
+  "homepage": "https://github.com/Y-org-ute/Yorgute-Design-System#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Y-org-ute/Yorgute-Design-System.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/Y-org-ute/Yorgute-Design-System/issues"
+  },
   "type": "module",
-  "files": ["src", "dist"],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./dtcg/*": "./dist/dtcg/*",
+    "./package.json": "./package.json"
   },
-  "scripts": { "build": "node scripts/build.mjs" }
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

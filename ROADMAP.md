@@ -6,8 +6,8 @@ Saiu do benchmark de 30/11/2026, que cruzou os 75 componentes do pacote `@yorgut
 
 - [x] Repo, licença, marca, regras pra IA
 - [x] Tokens em DTCG 2025.10 e os 5 sotaques, com placar de contraste
-- [ ] CI rodando o build dos tokens
-- [ ] Decidir as cores de feedback dos sotaques Yorgute e Saudade (ver `docs/decisoes/0004`)
+- [x] CI rodando o build dos tokens e os testes
+- [x] Decidir as cores de feedback dos sotaques Yorgute e Saudade (ver `docs/decisoes/0004`)
 
 ## Onda Base · padronizar os 46 que já existem
 
@@ -22,6 +22,12 @@ Trazer do pacote antigo (`packages/yorgute-ds` do repo Yorgute-Design-System) pr
 Juntar ou renomear: Button + ButtonLink, CheckboxControl + CheckboxOption, RadioControl + RadioOption, Menu + Dropdown, Autocomplete → Combobox, SwitchToggle → Switch, Hyperlink → Link, FormInputText → TextInput.
 
 Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable (vão pra Vitrine); BrandLogo, LegalOverlay, PageIntro, SpaceCoverHeader, PublicPageShell e os cards de atividade (vão pro app de exemplo).
+
+## Publicação
+
+- [x] `@yorgute/tokens` e `@yorgute/ds` prontos pro npm: Changesets, changelog, fluxo de publicação no GitHub e teste de instalação num projeto limpo
+- [ ] 0.1.0 publicada no npm (ver `docs/publicar.md`)
+- [ ] Publicação confiável (trusted publishing) no npm, sem token, depois da primeira versão
 
 ## Vitrine
 

@@ -24,6 +24,10 @@ npm run tokens
 - [ ] Textos de interface vindo do `locale`
 - [ ] Página no Figma com as props iguais às do código
 
+## Changeset
+
+Se a mudança chega em quem usa o pacote (componente, prop, token, CSS), rode `npx changeset` e mande o arquivo junto no PR. Uma linha em português, escrita pra quem usa. Doc, teste e Vitrine não precisam.
+
 ## Commits
 
 Mensagens em português, no formato `tipo: o que mudou` (`feat`, `fix`, `docs`, `chore`, `tokens`).

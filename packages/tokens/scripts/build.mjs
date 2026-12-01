@@ -2,7 +2,7 @@
 // Entrada: packages/tokens/src/base.tokens.json + sotaques/*.tokens.json
 // Saída:   packages/tokens/dist/tokens.css, tokens.json e contraste.md
 // Sem dependências: roda com `node packages/tokens/scripts/build.mjs`.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -81,6 +81,10 @@ writeFileSync(join(dist, "tokens.css"), out);
 
 const json = { prefix: PREFIX, default: DEFAULT, base: Object.fromEntries(base.map((t) => [t.path.join("."), css(t)])), sotaques: Object.fromEntries(sotaques.map((s) => [s.name, { colorScheme: s.scheme, description: s.desc, tokens: Object.fromEntries(s.tokens.map((t) => [t.path.join("."), css(t)])) }])) };
 writeFileSync(join(dist, "tokens.json"), JSON.stringify(json, null, 2));
+// Fontes DTCG publicadas junto, pra quem quiser gerar pra outra plataforma.
+mkdirSync(join(dist, "dtcg"), { recursive: true });
+copyFileSync(join(pkg, "src", "base.tokens.json"), join(dist, "dtcg", "base.tokens.json"));
+for (const f of readdirSync(sotDir).filter((f) => f.endsWith(".tokens.json"))) copyFileSync(join(sotDir, f), join(dist, "dtcg", f));
 
 let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. São os pares que aparecem de verdade nos componentes. Texto: 4,5:1 (WCAG 1.4.3). Elemento gráfico e borda de controle: 3:1 (WCAG 1.4.11). Se algum par falhar, o build falha.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
 let below = 0;

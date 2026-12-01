@@ -14,9 +14,16 @@
     "test": "npm run tokens && npm test -w @yorgute/ds",
     "preview": "npm run tokens && npm run preview -w @yorgute/ds",
     "play": "npm run dev -w @yorgute/vitrine",
-    "vitrine:build": "npm run build -w @yorgute/vitrine"
+    "vitrine:build": "npm run build -w @yorgute/vitrine",
+    "build": "npm run tokens && npm run build -w @yorgute/ds",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only --no-audit --no-fund",
+    "release": "npm run build && changeset publish"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1"
   }
 }
