@@ -28,7 +28,7 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 - [x] `@yorgute/tokens` e `@yorgute/ds` prontos pro npm: Changesets, changelog, fluxo de publicação no GitHub e teste de instalação num projeto limpo
 - [x] 0.1.0 publicada no npm em 30/11/2026: [`@yorgute/ds`](https://www.npmjs.com/package/@yorgute/ds) e [`@yorgute/tokens`](https://www.npmjs.com/package/@yorgute/tokens)
 - [x] Publicação confiável (trusted publishing) com fila: o GitHub põe na fila do npm e a Natasha aprova com 2FA
-- [ ] 0.2.0 pela fila: "sotaque" vira "tema" (decisão 0008). É a primeira versão que passa pela fila e valida a publicação confiável no npm (a configuração vence se nada passar por ela em 48 horas)
+- [x] 0.2.0 publicada pela fila em 01/12/2026: "sotaque" vira "tema" (decisão 0008), moldura nova da Vitrine e o Spinner uzumaki. Primeira versão pela publicação confiável
 
 ## Vitrine
 
@@ -37,7 +37,7 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 - [x] axe-core ao vivo em cada exemplo; 0 problemas WCAG 2.2 AA nos 89 exemplos e nos 5 temas
 - [x] Busca ⌘K (inclusive por nome antigo) e Copiar pra IA
 - [ ] Conteúdo "quando usar / quando não usar" escrito à mão pra cada componente
-- [ ] No ar em [ds.yorgute.com](https://ds.yorgute.com) (Vercel; o domínio já existe e o `vercel.json` já está no repo)
+- [x] No ar em [ds.yorgute.com](https://ds.yorgute.com), publicada pela Vercel a cada merge na `main`
 
 ## v1.0 · essencial (13) ✓
 
@@ -58,7 +58,7 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 - [ ] `llms-full.txt` e o servidor MCP do DS (`mcp/`)
 - [ ] CLI: `npx yorgute-ds add` e `npx yorgute-ds tema --cor`, que gera um tema pelo terminal com o placar de contraste (`packages/cli`)
 - [ ] Pacote só de CSS, pra quem não usa React (`packages/css`), e o de ícones (`packages/icons`)
-- [ ] Figma Code Connect: cada componente do Figma (Uai DS) apontando pro código daqui
+- [ ] Figma Code Connect: cada componente do Figma apontando pro código daqui
 - [ ] O app do Yorgute usando o pacote novo, o que leva pro app as correções de contraste dos temas
 
 ## Depois
