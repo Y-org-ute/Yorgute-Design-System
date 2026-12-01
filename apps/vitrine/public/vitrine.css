@@ -9,14 +9,15 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 /* Casca: a estrutura do hub antigo (header em faixa, sidebar em caixa, barra no topo do miolo, footer de ponta a ponta) */
 .v-shell .yds-shell__body { max-width: 1440px; padding-inline: var(--yds-space-24); }
 
-/* Header: faixa de ponta a ponta, na cor de destaque do tema (amarelo no Yorgute), sempre opaca */
+/* Header: faixa de ponta a ponta na cor primária do tema; no Yorgute, o amarelo da marca */
 .v-header { position: sticky; top: 0; z-index: 40; }
 .v-header .yds-header {
   position: static;
-  background: linear-gradient(var(--yds-color-accent-strong), var(--yds-color-accent-strong)), var(--yds-color-bg-surface);
-  color: var(--yds-color-accent-on);
+  background: var(--yds-color-primary-default);
+  color: var(--yds-color-primary-on);
   border-bottom: var(--yds-stroke-regular) solid var(--yds-color-border-default);
 }
+[data-tema="yorgute"] .v-header .yds-header { background: var(--yds-color-accent-strong); color: var(--yds-color-accent-on); }
 .v-shell .yds-header__inner { max-width: 1440px; padding-inline: var(--yds-space-24); }
 .v-logo-row { display: inline-flex; align-items: center; gap: var(--yds-space-8); }
 .v-logo { display: grid; color: inherit; text-decoration: none; line-height: 1.1; border-radius: var(--yds-radius-sm); }
@@ -25,11 +26,15 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-logo:focus-visible { outline: var(--yds-stroke-regular) solid currentColor; outline-offset: var(--yds-space-4); }
 .v-actions { display: flex; align-items: center; gap: var(--yds-space-8); }
 .v-pick .yds-button__label, .v-pick__label { white-space: nowrap; }
-.v-swatch { display: inline-block; width: var(--yds-space-16); height: var(--yds-space-16); border-radius: var(--yds-radius-full); border: var(--yds-stroke-thin) solid var(--yds-color-border-strong); background: linear-gradient(135deg, var(--yds-color-bg-base) 50%, var(--yds-color-primary-mark) 50%); }
+/* a amostra é mais larga que a caixa de ícone do menu */
+.yds-menu__icon:has(> .v-swatch) { width: auto; }
+/* amostra do tema no menu: fundo, primária e destaque lado a lado */
+.yds-menu .v-swatch { width: var(--yds-space-32); height: var(--yds-space-16); border-radius: var(--yds-radius-sm); box-shadow: inset 0 0 0 var(--yds-stroke-thin) var(--yds-color-border-strong); background: linear-gradient(90deg, var(--yds-color-bg-base) 0 33.4%, var(--yds-color-primary-default) 33.4% 66.7%, var(--yds-color-accent-strong) 66.7%); }
 .v-menu-btn, .v-search-btn { display: none; }
 /* botões só de ícone no header seguem a cor do texto da faixa, em qualquer tema */
 .v-header .yds-button--ghost { color: inherit; }
-.v-check { margin-inline-start: auto; padding-inline-start: var(--yds-space-16); display: inline-flex; }
+.yds-menu__label:has(> .v-check) { flex: 1; display: flex; align-items: center; }
+.v-check { margin-inline-start: auto; padding-inline-start: var(--yds-space-16); display: inline-flex; line-height: 0; }
 
 /* Sidebar: caixa fixa entre o header e o fim da tela; só a lista rola (ScrollArea) */
 .yds-shell__nav { top: calc(var(--v-header-h, 64px) + var(--yds-space-16)) !important; }
@@ -47,6 +52,12 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-side__palette { display: inline-flex; align-items: center; min-height: var(--yds-size-touch); padding: 0 var(--yds-space-4); border: 0; border-radius: var(--yds-radius-sm); background: transparent; color: inherit; cursor: pointer; }
 .v-side__palette:hover { background: var(--yds-color-bg-hover); }
 .v-side__palette:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); }
+/* com mouse, a busca do menu fica na altura dos outros controles (32px); no toque mantém 44px */
+@media (pointer: fine) {
+  .v-side__search .yds-control { min-height: var(--yds-size-control-md); }
+  .v-side__search .yds-control__input { height: var(--yds-size-control-md); }
+  .v-side__palette { min-height: var(--yds-size-control-md); }
+}
 .v-side__scroll { --yds-scroll-max: 100%; height: 100%; }
 .v-side__inner { display: grid; gap: var(--yds-space-16); padding: var(--yds-space-12) var(--yds-space-12) var(--yds-space-24); }
 .v-side .yds-navlist__link { min-height: var(--yds-space-32); }
@@ -64,19 +75,20 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .yds-drawer .v-side__scroll { height: auto; }
 
 /* Barra que gruda no topo do miolo quando o título sobe (como no hub antigo) */
-.v-subbar { position: sticky; top: var(--v-header-h, 64px); z-index: 30; height: 0; }
-.v-subbar__bar {
+/* Barra da trilha: sempre colada embaixo do header, no topo do miolo */
+.v-subbar {
+  position: sticky; top: var(--v-header-h, 64px); z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: var(--yds-space-16);
-  padding: var(--yds-space-8) var(--yds-space-8) var(--yds-space-8) var(--yds-space-16);
+  min-height: calc(var(--yds-size-control-md) + var(--yds-space-16));
+  margin-block: calc(var(--yds-space-24) * -1) var(--yds-space-24);
+  padding: var(--yds-space-4) var(--yds-space-8) var(--yds-space-4) var(--yds-space-16);
   border: var(--yds-stroke-regular) solid var(--yds-color-border-default); border-top: 0;
   border-radius: 0 0 var(--yds-radius-lg) var(--yds-radius-lg);
-  background: linear-gradient(var(--yds-color-primary-default), var(--yds-color-primary-default)), var(--yds-color-bg-surface);
+  background: linear-gradient(var(--yds-color-bg-hover), var(--yds-color-bg-hover)), var(--yds-color-bg-surface);
   color: var(--yds-color-text-primary);
-  transform: translateY(-120%); opacity: 0; transition: transform 0.2s ease, opacity 0.2s ease;
 }
-.v-subbar[data-stuck] .v-subbar__bar { transform: translateY(0); opacity: 1; }
 .v-subbar .yds-breadcrumbs { min-width: 0; overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { .v-subbar__bar { transition: none; } }
+.v-subbar__top[hidden] { display: none; }
 
 /* Footer: de ponta a ponta, como o do kawe.ski */
 .v-footer { margin-top: var(--yds-space-40); }

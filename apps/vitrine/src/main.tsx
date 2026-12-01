@@ -106,7 +106,7 @@ function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNaviga
                       key={c.id}
                       value={c.id}
                       headingLevel={2}
-                      title={<span className="v-side__cat"><Icon>{CAT_ICON[c.id]}</Icon>{c.title}<span className="v-side__count">{c.items.length}</span></span>}
+                      title={<span className="v-side__cat"><Icon size="sm">{CAT_ICON[c.id]}</Icon>{c.title}<span className="v-side__count">{c.items.length}</span></span>}
                     >
                       <NavList label={c.title} items={c.items.map(link)} />
                     </AccordionItem>
@@ -123,22 +123,22 @@ function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNaviga
 
 /* A barra que gruda no topo do miolo quando o título da página sobe: trilha e voltar ao topo. */
 function SubBar({ trail }: { trail: { label: string; href?: string }[] }) {
-  const [stuck, setStuck] = useState(false);
+  // A barra fica sempre colada embaixo do header; o "Topo" só aparece depois de rolar.
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const h1 = document.getElementById("v-h1");
-    if (!h1 || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: "-80px 0px 0px 0px" });
-    io.observe(h1);
-    return () => io.disconnect();
-  });
+    let raf = 0;
+    const check = () => { raf = 0; setScrolled(window.scrollY > 240); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
   return (
-    <div className="v-subbar" data-stuck={stuck || undefined} aria-hidden={!stuck} inert={!stuck}>
-      <div className="v-subbar__bar">
-        <Breadcrumbs items={trail} />
-        <Button variant="ghost" startIcon={<ArrowUpIcon />} onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("v-h1")?.focus({ preventScroll: true }); }}>
-          Topo
-        </Button>
-      </div>
+    <div className="v-subbar" data-scrolled={scrolled || undefined}>
+      <Breadcrumbs items={trail} />
+      <Button variant="ghost" className="v-subbar__top" hidden={!scrolled} startIcon={<ArrowUpIcon />} onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("v-h1")?.focus({ preventScroll: true }); }}>
+        Topo
+      </Button>
     </div>
   );
 }
@@ -226,7 +226,7 @@ function App() {
                         <MenuGroup label="Tema">
                           {temas.map((t) => (
                             <MenuItem key={t.value} icon={<span className="v-swatch" data-tema={t.value} aria-hidden="true" />} onClick={() => startViewTransition(() => setTema(t.value))}>
-                              {t.label}{t.value === tema ? <span className="v-check"><Icon label="atual"><CheckIcon /></Icon></span> : null}
+                              {t.label}{t.value === tema ? <span className="v-check"><Icon size="sm" label="atual"><CheckIcon /></Icon></span> : null}
                             </MenuItem>
                           ))}
                         </MenuGroup>
@@ -238,7 +238,7 @@ function App() {
                         <MenuGroup label="Idioma dos componentes">
                           {IDIOMAS.map((i) => (
                             <MenuItem key={i.value} onClick={() => setLocale(i.value)}>
-                              {i.label}{i.value === locale ? <span className="v-check"><Icon label="atual"><CheckIcon /></Icon></span> : null}
+                              {i.label}{i.value === locale ? <span className="v-check"><Icon size="sm" label="atual"><CheckIcon /></Icon></span> : null}
                             </MenuItem>
                           ))}
                         </MenuGroup>
