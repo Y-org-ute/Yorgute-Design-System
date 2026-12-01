@@ -6,7 +6,7 @@ import docsData from "../../.cache/docs.json";
 export type PropDoc = { name: string; type: string; optional: boolean; default: string | null; description: string };
 export type CompDoc = { name: string; description: string; props: PropDoc[]; inherited: Record<string, number> };
 export type ExampleDoc = { id: string; title: string; description: string; code: string; module: string };
-export type PageDoc = { baseUI: boolean; name: string; slug: string; description: string; components: CompDoc[]; tokens: string[]; examples: ExampleDoc[] };
+export type PageDoc = { baseUI: boolean; messages: string[]; intl: boolean; name: string; slug: string; description: string; components: CompDoc[]; tokens: string[]; examples: ExampleDoc[] };
 export const DOCS = docsData as PageDoc[];
 export const REPO = "https://github.com/Y-org-ute/Yorgute-Design-System";
 

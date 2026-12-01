@@ -1,6 +1,7 @@
 import { createElement, useEffect, useRef, useState } from "react";
 import {
   Breadcrumbs, Heading, Tag, Table, Stack, SegmentedControl, ThemeProvider, StatusLabel, Spinner, Link, Button, Card, Icon,
+  YdsProvider, useYds, messages as MENSAGENS, type YdsLocale, type YdsMessages,
 } from "../../../../packages/react/src/index.js";
 import { ArrowLeftIcon, ArrowRightIcon, CameraIcon, GithubLogoIcon, PhosphorLogoIcon, SparkleIcon } from "@phosphor-icons/react";
 import { FOTOS_POR_PAGINA, PHOSPHOR, UNSPLASH, creditoFoto } from "../lib/creditos.js";
@@ -11,6 +12,32 @@ import { checkA11y } from "../lib/axe.js";
 import { useToast } from "../../../../packages/react/src/index.js";
 
 const TEMAS = ["página", "limpo", "madrugada", "yorgute", "nebulosa", "saudade"];
+const IDIOMAS = [
+  { value: "página", label: "Da página" },
+  { value: "pt-BR", label: "PT" },
+  { value: "en", label: "EN" },
+  { value: "es", label: "ES" },
+];
+
+// Valores de exemplo pros textos que recebem parâmetro; o resto recebe (1, 5): "Página 1", "Passo 1 de 5".
+const AMOSTRA: Record<string, unknown[]> = { remove: ["Música"], removeFile: ["foto.jpg"], fileTooBig: ["foto.jpg", "5 MB"], ratingLabel: ["4", 5], contrast: ["4,5"], contrastFail: ["4,5"] };
+function amostra(m: YdsMessages, key: string): string | null {
+  const v = (m as Record<string, unknown>)[key];
+  if (typeof v === "string") return v;
+  if (typeof v === "function") return String(v(...(AMOSTRA[key] ?? [1, 5])));
+  if (v && typeof v === "object") return Object.values(v).join(" · ");
+  return null;
+}
+
+/** A linha que diz o que a troca de idioma muda neste componente. */
+function OQueMuda({ page, locale }: { page: PageDoc; locale: YdsLocale }) {
+  const textos = page.messages.map((k) => amostra(MENSAGENS[locale], k)).filter((t): t is string => !!t);
+  const mostra = textos.slice(0, 4);
+  const partes: React.ReactNode[] = [];
+  if (textos.length) partes.push(<>os textos que o {page.name} escreve sozinho ({mostra.map((t, i) => <span key={i}>{i ? " · " : ""}<q>{t}</q></span>)}{textos.length > mostra.length ? ` e mais ${textos.length - mostra.length}` : ""})</>);
+  if (page.intl) partes.push(<>o formato de números e datas</>);
+  return <p className="v-example__idioma">Idioma muda {partes.map((p, i) => <span key={i}>{i ? " e " : ""}{p}</span>)}. O texto do exemplo continua em português.</p>;
+}
 
 function A11yCheck({ target, deps }: { target: React.RefObject<HTMLDivElement | null>; deps: unknown[] }) {
   const [state, setState] = useState<{ status: "idle" | "running" | "done" | "error"; version?: string; violations?: { id: string; help: string; count: number }[] }>({ status: "idle" });
@@ -40,8 +67,12 @@ function A11yCheck({ target, deps }: { target: React.RefObject<HTMLDivElement | 
   );
 }
 
-function Example({ ex }: { ex: ExampleDoc }) {
+function Example({ ex, page }: { ex: ExampleDoc; page: PageDoc }) {
   const [tema, setTema] = useState("página");
+  const [idioma, setIdioma] = useState("página");
+  const { locale: daPagina } = useYds();
+  const locale = (idioma === "página" ? daPagina : idioma) as YdsLocale;
+  const temIdioma = page.messages.length > 0 || page.intl;
   const stage = useRef<HTMLDivElement>(null);
   const Comp = examples[ex.module]?.[ex.id] as (() => React.ReactElement) | undefined;
   const id = `ex-${ex.id.toLowerCase()}`;
@@ -51,14 +82,20 @@ function Example({ ex }: { ex: ExampleDoc }) {
         <Heading level={3} size="sm" id={id}>{ex.title}</Heading>
         {ex.description ? <p className="v-muted"><Rich text={ex.description} /></p> : null}
       </div>
-      <ThemeProvider tema={tema === "página" ? undefined : tema} className="v-example__stage">
-        {/* Link de exemplo é de mentira: o clique não sai da página (e não cai num "#recados" que não existe) */}
-        <div ref={stage} className="v-example__inner" onClickCapture={(e) => { if ((e.target as Element).closest?.("a[href]")) e.preventDefault(); }}>{Comp ? createElement(Comp) : null}</div>
-      </ThemeProvider>
+      <YdsProvider locale={locale}>
+        <ThemeProvider tema={tema === "página" ? undefined : tema} className="v-example__stage">
+          {/* Link de exemplo é de mentira: o clique não sai da página (e não cai num "#recados" que não existe) */}
+          <div ref={stage} lang={locale} className="v-example__inner" onClickCapture={(e) => { if ((e.target as Element).closest?.("a[href]")) e.preventDefault(); }}>{Comp ? createElement(Comp) : null}</div>
+        </ThemeProvider>
+      </YdsProvider>
       <div className="v-example__tools">
-        <SegmentedControl label={`Tema do exemplo ${ex.title}`} value={tema} onValueChange={setTema} options={TEMAS.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />
-        <A11yCheck target={stage} deps={[ex.id, tema]} />
+        <div className="v-example__pickers">
+          <SegmentedControl label={`Tema do exemplo ${ex.title}`} value={tema} onValueChange={setTema} options={TEMAS.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />
+          {temIdioma ? <SegmentedControl label={`Idioma do exemplo ${ex.title}`} value={idioma} onValueChange={setIdioma} options={IDIOMAS} /> : null}
+        </div>
+        <A11yCheck target={stage} deps={[ex.id, tema, locale]} />
       </div>
+      {temIdioma ? <OQueMuda page={page} locale={locale} /> : null}
       <Code code={ex.code} label="Código do exemplo" />
     </section>
   );
@@ -135,7 +172,7 @@ export function ComponentPage({ page }: { page: PageDoc }) {
       <Code code={`import { ${page.components.map((c) => c.name).join(", ")} } from "@yorgute/ds";`} label="Importar" />
 
       <Heading level={2}>Exemplos</Heading>
-      {page.examples.map((ex) => <Example key={ex.id} ex={ex} />)}
+      {page.examples.map((ex) => <Example key={ex.id} ex={ex} page={page} />)}
 
       <Heading level={2}>Props</Heading>
       {page.components.map((c) => (

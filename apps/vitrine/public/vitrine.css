@@ -157,6 +157,9 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-example__inner .yds-bottomnav { display: block; position: static; }
 .v-example__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--yds-space-12); }
 .v-example__tools .yds-segmented__face { min-height: var(--yds-space-32); padding: 0 var(--yds-space-12); font-size: var(--yds-font-size-label); }
+.v-example__pickers { display: flex; flex-wrap: wrap; align-items: center; gap: var(--yds-space-8); }
+.v-example__idioma { margin: 0; font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); }
+.v-example__idioma q { color: var(--yds-color-text-primary); font-weight: var(--yds-font-weight-bold); }
 .v-a11y { display: inline-flex; align-items: center; gap: var(--yds-space-8); font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); }
 .v-a11y--fail { display: grid; }
 .v-a11y--fail ul { margin: 0; padding-inline-start: var(--yds-space-20); color: var(--yds-color-text-primary); }

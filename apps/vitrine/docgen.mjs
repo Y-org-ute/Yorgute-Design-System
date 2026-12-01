@@ -126,8 +126,12 @@ for (const d of readdirSync(comps).sort()) {
   const css = existsSync(cssFile) ? readFileSync(cssFile, "utf8") : "";
   const tokens = [...new Set([...css.matchAll(/var\((--yds-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((t) => !/^--yds-(alert|avatar|button|status|tag|toast|split|scroll|masonry|stack|marquee|progress|carousel|notebook|rating)-/.test(t)).sort();
   const mainComp = list.find((c) => c.name === d) ?? list[0];
-  const baseUI = all.some((f) => /from "@base-ui\/react/.test(readFileSync(f, "utf8")));
-  pages.push({ baseUI, name: d, slug: d.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase(), description: mainComp?.description ?? "", components: list, tokens, examples: examples[d] ?? [] });
+  const src = all.map((f) => readFileSync(f, "utf8")).join("\n");
+  const baseUI = /from "@base-ui\/react/.test(src);
+  // Idioma: os textos que o componente tira do YdsProvider e se ele formata número ou data pelo locale.
+  const messages = [...new Set([...src.matchAll(/\bmessages\.(\w+)/g)].map((m) => m[1]))];
+  const intl = /useYds\(\)/.test(src) && /Intl\.|toLocale/.test(src);
+  pages.push({ baseUI, messages, intl, name: d, slug: d.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase(), description: mainComp?.description ?? "", components: list, tokens, examples: examples[d] ?? [] });
 }
 
 writeFileSync(join(cache, "docs.json"), JSON.stringify(pages, null, 1));
