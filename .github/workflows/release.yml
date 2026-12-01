@@ -28,7 +28,7 @@ jobs:
       # Com changeset pendente: abre ou atualiza o PR "chore: versionar pacotes".
       - name: PR de versão
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           version: npm run version-packages
           title: "chore: versionar pacotes"
