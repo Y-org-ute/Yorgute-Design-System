@@ -37,10 +37,6 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-logo:focus-visible { outline: var(--yds-stroke-regular) solid currentColor; outline-offset: var(--yds-space-4); }
 .v-actions { display: flex; align-items: center; gap: var(--yds-space-8); }
 .v-pick .yds-button__label, .v-pick__label { white-space: nowrap; }
-/* a amostra é mais larga que a caixa de ícone do menu */
-.yds-menu__icon:has(> .v-swatch) { width: auto; }
-/* amostra do tema no menu: fundo, primária e destaque lado a lado */
-.yds-menu .v-swatch { width: var(--yds-space-32); height: var(--yds-space-16); border-radius: var(--yds-radius-sm); box-shadow: inset 0 0 0 var(--yds-stroke-thin) var(--yds-color-border-strong); background: linear-gradient(90deg, var(--yds-color-bg-base) 0 33.4%, var(--yds-color-primary-default) 33.4% 66.7%, var(--yds-color-accent-strong) 66.7%); }
 .v-menu-btn { display: none; }
 /* botões só de ícone no header seguem a cor do texto da faixa, em qualquer tema */
 .v-header .yds-button--ghost { color: inherit; }
@@ -93,8 +89,6 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-prefs__temas { display: flex; width: 100%; }
 .v-prefs__temas .yds-toggle { flex: 1 1 calc(50% - var(--yds-space-4)); justify-content: flex-start; }
 .v-prefs .yds-segmented { width: 100%; }
-.v-prefs .yds-toggle__icon:has(> .v-swatch) { width: auto; }
-.v-prefs .v-swatch { width: var(--yds-space-32); height: var(--yds-space-16); border-radius: var(--yds-radius-sm); box-shadow: inset 0 0 0 var(--yds-stroke-thin) var(--yds-color-border-strong); background: linear-gradient(90deg, var(--yds-color-bg-base) 0 33.4%, var(--yds-color-primary-default) 33.4% 66.7%, var(--yds-color-accent-strong) 66.7%); }
 .v-prefs > .yds-button { justify-self: start; }
 
 /* Barra que gruda no topo do miolo quando o título sobe (como no hub antigo) */
@@ -191,16 +185,22 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-showcase__side { transform: rotate(0.8deg); margin-inline: var(--yds-space-16) var(--yds-space-8); }
 @media (max-width: 600px) { .v-showcase__post, .v-showcase__side { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .v-showcase__post, .v-showcase__side { transform: none; } }
+/* As 3 bolinhas de cada tema (fundo, cor principal e destaque), iguais no Início, no menu do header e no menu do celular.
+   Cada uma tem um contorno fino por dentro, pra cor de fundo e os destaques translúcidos (Limpo, Madrugada) aparecerem.
+   O corte entre elas usa a superfície de onde estão (--v-dots-cut), não a do tema da amostra. */
+.yds-menu, .v-prefs, .v-tema-chip { --v-dots-cut: var(--yds-color-bg-surface); }
+.yds-menu__item[data-highlighted] { --v-dots-cut: var(--yds-color-primary-default); }
+.v-dots { display: inline-flex; flex-shrink: 0; }
+.v-dots i { width: var(--yds-space-20); height: var(--yds-space-20); margin-inline-start: calc(var(--yds-space-8) * -1); border-radius: var(--yds-radius-full); border: var(--yds-stroke-regular) solid var(--v-dots-cut, var(--yds-color-bg-surface)); box-shadow: inset 0 0 0 var(--yds-stroke-thin) var(--yds-color-text-secondary); }
+.v-dots i:first-child { margin: 0; background: var(--yds-color-bg-base); }
+.v-dots i:nth-child(2) { background: var(--yds-color-primary-mark); }
+.v-dots i:nth-child(3) { background: linear-gradient(var(--yds-color-accent-strong), var(--yds-color-accent-strong)), var(--yds-color-bg-surface); }
+.yds-menu__icon:has(> .v-dots), .yds-toggle__icon:has(> .v-dots) { width: auto; height: auto; }
 .v-temas { display: grid; gap: var(--yds-space-8); }
 .v-temas__list { display: flex; flex-wrap: wrap; gap: var(--yds-space-8); }
 .v-tema-chip { display: inline-flex; align-items: center; gap: var(--yds-space-8); min-height: var(--yds-size-touch); padding: 0 var(--yds-space-16) 0 var(--yds-space-8); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-full); background: var(--yds-color-bg-surface); color: var(--yds-color-text-primary); font: inherit; font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); cursor: pointer; }
 .v-tema-chip[aria-pressed="true"] { box-shadow: 0 0 0 var(--yds-stroke-regular) var(--yds-color-primary-mark); }
 .v-tema-chip:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); }
-.v-tema-chip__dots { display: inline-flex; }
-.v-tema-chip__dots i { width: var(--yds-space-20); height: var(--yds-space-20); margin-inline-start: calc(var(--yds-space-8) * -1); border-radius: var(--yds-radius-full); border: var(--yds-stroke-regular) solid var(--yds-color-bg-surface); }
-.v-tema-chip__dots i:first-child { margin: 0; background: var(--yds-color-bg-base); }
-.v-tema-chip__dots i:nth-child(2) { background: var(--yds-color-primary-mark); }
-.v-tema-chip__dots i:nth-child(3) { background: var(--yds-color-accent-default); }
 .v-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--yds-space-12); }
 .v-stat { display: grid; gap: var(--yds-space-4); padding: var(--yds-space-16); border-top: var(--yds-stroke-regular) solid var(--yds-color-text-primary); }
 .v-stat strong { font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-lg); font-weight: var(--yds-font-weight-heavy); line-height: 1; }

@@ -67,7 +67,7 @@ export function Home({ tema, setTema }: { tema: string; setTema: (s: string) => 
             <div className="v-temas__list">
               {TEMAS.map((s) => (
                 <button key={s.id} type="button" className="v-tema-chip" aria-pressed={tema === s.id} onClick={() => startViewTransition(() => setTema(s.id))} data-tema={s.id}>
-                  <span className="v-tema-chip__dots" aria-hidden="true"><i /><i /><i /></span>
+                  <span className="v-dots" aria-hidden="true"><i /><i /><i /></span>
                   <span>{s.label}</span>
                 </button>
               ))}

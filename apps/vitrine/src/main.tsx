@@ -16,7 +16,6 @@ import { Index } from "./pages/Index.js";
 import { ComponentPage } from "./pages/ComponentPage.js";
 import { Fundamentos } from "./pages/Fundamentos.js";
 import { Tema } from "./pages/Tema.js";
-import { Playground } from "./pages/Playground.js";
 
 const BUILTIN = [
   { value: "yorgute", label: "Yorgute" },
@@ -205,7 +204,15 @@ function App() {
   else if (route === "componentes") content = <Index />;
   else if (route === "fundamentos") content = <Fundamentos />;
   else if (route === "tema") content = <Tema onApply={(name, css) => { setCustom({ name, css }); applyCustom(name, css); setTema(name); }} />;
-  else if (route === "playground") content = <Playground />;
+  else if (route === "playground") content = (
+    <EmptyState
+      size="md"
+      media={<Icon size="lg"><FlaskIcon weight="duotone" /></Icon>}
+      title="Playground em breve"
+      description="Aqui vai dar pra montar uma tela com os componentes e mexer nas props ao vivo. Enquanto isso, cada página de componente tem exemplos pra testar nos 5 temas e copiar."
+      actions={<Button href="#componentes">Ver os componentes</Button>}
+    />
+  );
   else if (page) content = <ComponentPage key={page.name} page={page} />;
   else content = <EmptyState title="Essa página não existe" description="Pode ter mudado de nome." actions={<Button href="#componentes">Ver os componentes</Button>} />;
 
@@ -232,7 +239,7 @@ function App() {
                       >
                         <MenuGroup label="Tema">
                           {temas.map((t) => (
-                            <MenuItem key={t.value} icon={<span className="v-swatch" data-tema={t.value} aria-hidden="true" />} onClick={() => startViewTransition(() => setTema(t.value))}>
+                            <MenuItem key={t.value} icon={<span className="v-dots" data-tema={t.value} aria-hidden="true"><i /><i /><i /></span>} onClick={() => startViewTransition(() => setTema(t.value))}>
                               {t.label}{t.value === tema ? <span className="v-check"><Icon size="sm" label="atual"><CheckIcon /></Icon></span> : null}
                             </MenuItem>
                           ))}
@@ -300,7 +307,7 @@ function App() {
                     <p className="v-side__title" id="v-prefs-tema">Tema</p>
                     <ToggleGroup aria-label="Tema" className="v-prefs__temas" value={[tema]} onValueChange={(v) => { if (v[0]) { const t = v[0]; startViewTransition(() => setTema(t)); } }}>
                       {temas.map((t) => (
-                        <Toggle key={t.value} value={t.value} icon={<span className="v-swatch" data-tema={t.value} aria-hidden="true" />}>{t.label}</Toggle>
+                        <Toggle key={t.value} value={t.value} icon={<span className="v-dots" data-tema={t.value} aria-hidden="true"><i /><i /><i /></span>}>{t.label}</Toggle>
                       ))}
                     </ToggleGroup>
                   </div>

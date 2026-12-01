@@ -14,7 +14,8 @@
   user-select: none;
   outline: 0;
 }
-.yds-menu__item[data-highlighted] { background: var(--yds-color-bg-hover); }
+/* Item em foco/hover na cor principal do tema: o bg-hover é translúcido demais no Limpo e no Madrugada pra marcar onde a pessoa está */
+.yds-menu__item[data-highlighted] { background: var(--yds-color-primary-default); color: var(--yds-color-primary-on); }
 .yds-menu__item:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: calc(var(--yds-stroke-regular) * -1); }
 .yds-menu__item[data-disabled] { color: var(--yds-color-feedback-disabled-fg); cursor: not-allowed; }
 .yds-menu__item--danger { color: var(--yds-color-feedback-danger-fg); }

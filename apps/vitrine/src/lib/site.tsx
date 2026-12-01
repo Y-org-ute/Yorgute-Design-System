@@ -31,8 +31,27 @@ export function Rich({ text }: { text: string }) {
   return <>{parts.map((p, i) => (p.startsWith("`") && p.endsWith("`") ? <code key={i} className="v-code-inline">{p.slice(1, -1)}</code> : p))}</>;
 }
 
+/**
+ * Copia pro clipboard. A API moderna só existe em contexto seguro (https ou localhost);
+ * em http://[::]:4600, no navegador do VS Code ou num iframe ela falha. Aí cai no jeito antigo,
+ * com um textarea escondido e o comando de copiar, que funciona nesses lugares.
+ */
 export async function copy(text: string) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch { /* tenta o jeito antigo */ }
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.cssText = "position:fixed;inset-block-start:0;inset-inline-start:0;opacity:0;pointer-events:none";
+  const active = document.activeElement as HTMLElement | null;
+  document.body.append(area);
+  area.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  area.remove();
+  active?.focus?.({ preventScroll: true });
+  return ok;
 }
 
 export function CopyButton({ text, label = "Copiar", variant = "ghost" }: { text: string; label?: string; variant?: "ghost" | "neutral" }) {
