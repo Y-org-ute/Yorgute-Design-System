@@ -2,4 +2,6 @@
 .yds-fieldset__legend { padding: 0; margin-bottom: var(--yds-space-4); font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-bold); }
 .yds-fieldset__description { margin: 0; font-size: var(--yds-font-size-control); color: var(--yds-color-text-secondary); }
 .yds-fieldset__fields { display: grid; gap: var(--yds-space-8); padding-top: var(--yds-space-8); }
+/* Campo com rótulo (Field) precisa de mais respiro que uma lista de checkboxes, senão o rótulo de baixo gruda no campo de cima */
+.yds-fieldset__fields:has(> .yds-field, > * > .yds-field) { gap: var(--yds-space-16); }
 .yds-fieldset:disabled { color: var(--yds-color-feedback-disabled-fg); }

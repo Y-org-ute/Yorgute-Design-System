@@ -1,4 +1,4 @@
-.yds-split { container-type: inline-size; }
+.yds-split { container-type: inline-size; inline-size: 100%; } /* container-type tira a largura própria: sem isso some dentro de flex */
 .yds-split__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--yds-space-24); }
 @container (min-width: 760px) {
   .yds-split--end .yds-split__inner { grid-template-columns: minmax(0, 1fr) var(--yds-split-aside); }

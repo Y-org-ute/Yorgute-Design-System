@@ -83,7 +83,8 @@
 }
 .yds-button--neutral {
   --yds-button-bg: var(--yds-color-bg-surface);
-  --yds-button-bg-hover: var(--yds-color-bg-hover);
+  /* hover por cima da superfície: no Limpo e no Madrugada o bg-hover é translúcido e, sobre um fundo colorido, o botão sumia */
+  --yds-button-bg-hover: linear-gradient(var(--yds-color-bg-hover), var(--yds-color-bg-hover)), var(--yds-color-bg-surface);
   --yds-button-fg: var(--yds-color-text-primary);
 }
 .yds-button--danger {

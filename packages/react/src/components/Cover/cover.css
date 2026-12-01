@@ -12,7 +12,7 @@
 .yds-cover__subtitle { margin: 0; font-size: var(--yds-font-size-control); color: var(--yds-color-text-secondary); }
 .yds-cover__actions { display: flex; flex-wrap: wrap; gap: var(--yds-space-8); }
 /* Coluna estreita: avatar e título numa linha, ações embaixo ocupando a largura. */
-.yds-cover { container-type: inline-size; }
+.yds-cover { container-type: inline-size; inline-size: 100%; } /* com container-type, a capa não tem largura própria: sem isso some dentro de flex */
 @container (max-width: 520px) {
   .yds-cover__bar { padding: var(--yds-space-16); }
   .yds-cover__actions { flex-basis: 100%; }

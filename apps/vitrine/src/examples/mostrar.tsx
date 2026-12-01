@@ -2,7 +2,10 @@ import {
   Alert, Banner, useToast, Tag, Avatar, AvatarGroup, Skeleton, EmptyState, StatusLabel, Image, Truncate, Badge, Card, ProgressBar, Spinner,
   Table, List, ListItem, Heading, Prose, Icon, Cover, Button, Stack, Switch,
 } from "../../../../packages/react/src/index.js";
-import { BellSimpleIcon, HeartIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import {
+  BellSimpleIcon, BookmarkSimpleIcon, CameraIcon, ChatCircleIcon, GearIcon, HeartIcon, HouseIcon, MagnifyingGlassIcon, PaperPlaneTiltIcon,
+  PencilSimpleIcon, PlusIcon, ShareNetworkIcon, SignOutIcon, TrashIcon, UsersThreeIcon, WavesIcon,
+} from "@phosphor-icons/react";
 
 /** Avisos por tipo */
 export function Alert_basico() {
@@ -39,12 +42,14 @@ export function Tag_basico() {
   );
 }
 
-/** Foto ou iniciais */
+/** Foto ou iniciais
+Sem foto, ou se ela falhar, aparecem as iniciais numa das 5 cores. */
 export function Avatar_basico() {
   return (
     <Stack direction="horizontal" gap={12} align="center">
-      <Avatar name="Ana Souza" size="sm" />
-      <Avatar name="Bia Lima" />
+      <Avatar name="Ana Souza" size="sm" src="https://images.unsplash.com/photo-1621130668430-e7794ba3d9dd?w=96&q=80&auto=format&fit=crop" />
+      <Avatar name="Bia Lima" src="https://images.unsplash.com/photo-1565793244233-3d09028aad47?w=96&q=80&auto=format&fit=crop" />
+      <Avatar name="Duda" size="lg" src="https://images.unsplash.com/photo-1542596594-b47fea509622?w=128&q=80&auto=format&fit=crop" />
       <Avatar name="Caio Reis" size="lg" />
       <Avatar name="Surf BH" size="xl" shape="square" />
     </Stack>
@@ -53,7 +58,14 @@ export function Avatar_basico() {
 
 /** Quem curtiu */
 export function AvatarGroup_basico() {
-  const people = ["Ana Souza", "Bia Lima", "Caio Reis", "Duda", "Edu Costa", "Fê Alves"].map((name) => ({ name }));
+  const people = [
+    { name: "Ana Souza", src: "https://images.unsplash.com/photo-1621130668430-e7794ba3d9dd?w=96&q=80&auto=format&fit=crop" },
+    { name: "Bia Lima", src: "https://images.unsplash.com/photo-1565793244233-3d09028aad47?w=96&q=80&auto=format&fit=crop" },
+    { name: "Caio Reis" },
+    { name: "Duda", src: "https://images.unsplash.com/photo-1542596594-b47fea509622?w=96&q=80&auto=format&fit=crop" },
+    { name: "Edu Costa" },
+    { name: "Fê Alves" },
+  ];
   return <AvatarGroup people={people} max={4} expandable label="curtiram seu post" />;
 }
 
@@ -84,6 +96,12 @@ export function StatusLabel_basico() {
   );
 }
 
+/** Foto na proporção dela
+Com width e height reais, o espaço fica reservado antes de carregar. */
+export function Image_basico() {
+  return <Image src="https://images.unsplash.com/photo-1564369499298-342280a99c44?w=720&q=80&auto=format&fit=crop" alt="Ipê rosa florido na frente do Edifício Niemeyer, em Belo Horizonte" width={720} height={480} style={{ maxWidth: 360, borderRadius: 12 }} />;
+}
+
 /** Imagem que não quebra
 Se a imagem falhar, mostra o reserva. */
 export function Image_fallback() {
@@ -92,7 +110,15 @@ export function Image_fallback() {
 
 /** Texto longo com "ver mais" */
 export function Truncate_basico() {
-  return <Truncate lines={2} expandable>Sábado tem aula aberta na Lagoa. Quem nunca surfou pode vir: tem prancha de sobra, roupa de borracha emprestada e muita paciência. A gente se encontra às 8h no quiosque azul e sai junto pra água.</Truncate>;
+  return (
+    <div style={{ maxWidth: 420 }}>
+      <Truncate lines={2} expandable>
+        Sábado tem aula aberta na Lagoa. Quem nunca surfou pode vir: tem prancha de sobra, roupa de borracha emprestada e muita paciência.
+        A gente se encontra às 8h no quiosque azul, faz um aquecimento na areia e sai junto pra água. Depois tem café com pão de queijo
+        pra quem ficar, e a Bia leva a câmera pra quem quiser foto pegando onda.
+      </Truncate>
+    </div>
+  );
 }
 
 /** Contador no ícone */
@@ -111,7 +137,7 @@ O link é o título: o leitor de tela lê só o título. */
 export function Card_basico() {
   return (
     <div style={{ maxWidth: 300 }}>
-      <Card eyebrow="Esportes · 128 membros" title="Surf BH" href="#surf" footer={<><Tag>BH</Tag><Button variant="accent">Participar</Button></>}>
+      <Card eyebrow="Esportes · 128 membros" title="Surf BH" href="#surf" media={<img src="https://images.unsplash.com/photo-1718978618987-e51a1e21e262?w=600&q=80&auto=format&fit=crop" alt="" width={600} height={400} style={{ display: "block", width: "100%", height: "auto" }} />} footer={<><Tag>BH</Tag><Button variant="accent">Participar</Button></>}>
         Quem surfa (ou sonha em surfar) em Minas.
       </Card>
     </div>
@@ -194,7 +220,54 @@ export function Icon_basico() {
   );
 }
 
+/** Os 6 pesos do Phosphor
+Use regular no dia a dia; fill pra estado ligado (curtido, salvo); duotone em ilustração e destaque. */
+export function Icon_pesos() {
+  const pesos = ["thin", "light", "regular", "bold", "fill", "duotone"] as const;
+  return (
+    <Stack direction="horizontal" gap={24} wrap>
+      {pesos.map((w) => (
+        <Stack key={w} gap={8} align="center" style={{ minWidth: 64 }}>
+          <Icon size="lg"><HeartIcon weight={w} /></Icon>
+          <small>{w}</small>
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
+/** Ícones que o Yorgute mais usa
+O nome é o mesmo do phosphoricons.com, com Icon no fim. */
+export function Icon_amostra() {
+  const icones = [
+    ["House", HouseIcon], ["MagnifyingGlass", MagnifyingGlassIcon], ["Bell", BellSimpleIcon], ["ChatCircle", ChatCircleIcon],
+    ["Heart", HeartIcon], ["UsersThree", UsersThreeIcon], ["Camera", CameraIcon], ["PaperPlaneTilt", PaperPlaneTiltIcon],
+    ["BookmarkSimple", BookmarkSimpleIcon], ["ShareNetwork", ShareNetworkIcon], ["PencilSimple", PencilSimpleIcon], ["Trash", TrashIcon],
+    ["Plus", PlusIcon], ["Gear", GearIcon], ["SignOut", SignOutIcon], ["Waves", WavesIcon],
+  ] as const;
+  return (
+    <Stack direction="horizontal" gap={16} wrap>
+      {icones.map(([nome, Comp]) => (
+        <Stack key={nome} gap={8} align="center" style={{ width: 136 }}>
+          <Icon size="lg"><Comp /></Icon>
+          <small>{nome}Icon</small>
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
 /** Capa de espaço */
 export function Cover_basico() {
-  return <Cover title="Surf BH" subtitle="@surfbh · 128 membros" media={<Avatar name="Surf BH" size="lg" />} actions={<Button>Participar</Button>} />;
+  return (
+    <Cover
+      src="https://images.unsplash.com/photo-1737794262048-6fbae5b71e79?w=1600&q=80&auto=format&fit=crop"
+      alt="Surfista pegando uma onda"
+      credit={<>Foto: <a href="https://unsplash.com/@amutiomi?utm_source=yorgute_ds&utm_medium=referral">Miguel A Amutio</a> no <a href="https://unsplash.com/?utm_source=yorgute_ds&utm_medium=referral">Unsplash</a></>}
+      title="Surf BH"
+      subtitle="@surfbh · 128 membros"
+      media={<Avatar name="Surf BH" size="lg" />}
+      actions={<Button>Participar</Button>}
+    />
+  );
 }

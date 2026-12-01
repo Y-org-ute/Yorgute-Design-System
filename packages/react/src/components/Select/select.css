@@ -1,4 +1,7 @@
 /* Select · <select> nativo com a superfície .yds-control. */
-.yds-control__select { appearance: none; cursor: pointer; padding-inline-end: var(--yds-space-24); }
+/* .yds-control__input zera o padding; aqui precisa ganhar dele pra seta não cobrir o texto */
+.yds-control__input.yds-control__select { appearance: none; cursor: pointer; padding-inline-end: var(--yds-space-24); }
+/* sem largura de quem está em volta (ex.: dentro de flex), não encolhe até cortar a opção */
+.yds-control:has(> .yds-control__select) { min-inline-size: min(100%, calc(var(--yds-space-40) * 5)); }
 .yds-control__select:has(option[value=""]:checked) { color: var(--yds-color-text-secondary); }
 .yds-control__chevron { position: absolute; inset-inline-end: var(--yds-space-12); pointer-events: none; }

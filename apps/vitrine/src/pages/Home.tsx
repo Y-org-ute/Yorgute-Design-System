@@ -1,10 +1,17 @@
 import { useState } from "react";
 import {
-  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, Kbd,
+  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, MadeWithYorgute, Link,
 } from "../../../../packages/react/src/index.js";
-import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, CheckCircleIcon, PackageIcon, GitBranchIcon } from "@phosphor-icons/react";
 import { CATEGORIES } from "../lib/categories.js";
-import { DOCS, Code, firstSentence, startViewTransition } from "../lib/site.js";
+import { DOCS, REPO, Code, firstSentence, startViewTransition } from "../lib/site.js";
+
+/** O selo em HTML puro, pra quem não usa o DS: cores fixas de propósito, porque ali não tem token. */
+const SELO_HTML = `<a href="https://ds.yorgute.com" target="_blank" rel="noopener"
+  style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid #151515;border-radius:999px;background:#fff;color:#151515;font:500 13px/1.4 system-ui,sans-serif;text-decoration:none">
+  <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#fbbf0e"></span>
+  Feito com <strong>Yorgute DS</strong>
+</a>`;
 
 const TEMAS = [
   { id: "yorgute", label: "Yorgute", desc: "lilás, amarelo e contorno preto" },
@@ -60,7 +67,7 @@ export function Home({ tema, setTema }: { tema: string; setTema: (s: string) => 
             <div className="v-temas__list">
               {TEMAS.map((s) => (
                 <button key={s.id} type="button" className="v-tema-chip" aria-pressed={tema === s.id} onClick={() => startViewTransition(() => setTema(s.id))} data-tema={s.id}>
-                  <span className="v-tema-chip__dots" aria-hidden="true"><i /><i /><i /></span>
+                  <span className="v-dots" aria-hidden="true"><i /><i /><i /></span>
                   <span>{s.label}</span>
                 </button>
               ))}
@@ -82,7 +89,38 @@ export function Home({ tema, setTema }: { tema: string; setTema: (s: string) => 
           <Code label="Instalar" code={`npm i @yorgute/ds @yorgute/tokens @phosphor-icons/react`} />
           <Code label="Usar" code={`import "@yorgute/tokens/tokens.css";\nimport "@yorgute/ds/styles.css";\nimport { ThemeProvider, Button } from "@yorgute/ds";\n\n<ThemeProvider tema="yorgute" locale="pt-BR" global>\n  <Button>Publicar</Button>\n</ThemeProvider>`} />
         </div>
-        <p className="v-muted">Ainda não está no npm: a versão 0.1.0 sai em breve. Enquanto isso, clone o repositório e rode <Kbd>npm run play</Kbd>.</p>
+        <div className="v-pkgs">
+          <Card as="div" className="v-pkg" eyebrow={<span className="v-pkg__eyebrow"><Icon size="sm"><PackageIcon /></Icon>npm</span>} title="@yorgute/ds" footer={<Link href="https://www.npmjs.com/package/@yorgute/ds">Ver no npm</Link>}>
+            <p className="v-pkg__text">Os 88 componentes em React, com o comportamento do Base UI por baixo e os textos em 3 idiomas.</p>
+            <code className="v-pkg__cmd">npm i @yorgute/ds</code>
+          </Card>
+          <Card as="div" className="v-pkg" eyebrow={<span className="v-pkg__eyebrow"><Icon size="sm"><PackageIcon /></Icon>npm</span>} title="@yorgute/tokens" footer={<Link href="https://www.npmjs.com/package/@yorgute/tokens">Ver no npm</Link>}>
+            <p className="v-pkg__text">Cores, espaços, tipografia e os 5 temas, em CSS e no formato DTCG. Dá pra usar sem React.</p>
+            <code className="v-pkg__cmd">npm i @yorgute/tokens</code>
+          </Card>
+          <Card as="div" className="v-pkg v-pkg--contribua" eyebrow={<span className="v-pkg__eyebrow"><Icon size="sm"><GitBranchIcon /></Icon>Contribua</span>} title="Rode na sua máquina" footer={<Link href={`${REPO}/blob/main/CONTRIBUTING.md`}>Como contribuir</Link>}>
+            <p className="v-pkg__text">Clone o repositório e abra a Vitrine com recarregamento automático. Toda mudança entra por PR.</p>
+            <code className="v-pkg__cmd">git clone {REPO}.git{"\n"}npm ci && npm run play</code>
+          </Card>
+        </div>
+      </section>
+
+      <section className="v-band" aria-labelledby="v-selo">
+        <Heading level={2} id="v-selo">Mostre que usa</Heading>
+        <p className="v-muted v-band__lede">Usou o Yorgute DS? Coloque o selo no rodapé. A licença MIT não obriga, mas é o jeito mais simples de dar crédito e de mais gente chegar no projeto.</p>
+        <div className="v-selo">
+          <Stack direction="horizontal" gap={16} align="center" wrap>
+            <MadeWithYorgute />
+            <MadeWithYorgute variant="filled" />
+          </Stack>
+          <div className="v-start">
+            <Code label="Com o DS (React)" code={`import { MadeWithYorgute } from "@yorgute/ds";
+
+<MadeWithYorgute />
+<MadeWithYorgute variant="filled" />`} />
+            <Code label="Sem o DS (HTML)" code={SELO_HTML} />
+          </div>
+        </div>
       </section>
 
       <section className="v-band">

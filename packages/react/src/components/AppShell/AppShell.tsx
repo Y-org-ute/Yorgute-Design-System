@@ -10,6 +10,8 @@ export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
   aside?: ReactNode;
   /** Barra de baixo no celular (use o BottomNav). Aparece só abaixo de 900px. */
   bottomNav?: ReactNode;
+  /** Rodapé de ponta a ponta, fora do grid (use o Footer). */
+  footer?: ReactNode;
   /** Id do conteúdo principal, alvo do "Pular pro conteúdo". */
   mainId?: string;
   children: ReactNode;
@@ -19,7 +21,7 @@ export type AppShellProps = HTMLAttributes<HTMLDivElement> & {
  * A casca da página: topo, navegação, conteúdo e lateral, no grid 320 · 1fr · 320 do Yorgute
  * (container de até 1280). Já vem com o link "Pular pro conteúdo" pra quem navega por teclado.
  */
-export function AppShell({ header, nav, aside, bottomNav, mainId = "conteudo", className, children, ...rest }: AppShellProps) {
+export function AppShell({ header, nav, aside, bottomNav, footer, mainId = "conteudo", className, children, ...rest }: AppShellProps) {
   return (
     <div {...rest} className={["yds-shell", nav && "yds-shell--nav", aside && "yds-shell--aside", bottomNav && "yds-shell--bottom", className].filter(Boolean).join(" ")}>
       <SkipLink href={`#${mainId}`} />
@@ -29,6 +31,7 @@ export function AppShell({ header, nav, aside, bottomNav, mainId = "conteudo", c
         <main id={mainId} tabIndex={-1} className="yds-shell__main">{children}</main>
         {aside ? <aside className="yds-shell__aside">{aside}</aside> : null}
       </div>
+      {footer}
       {bottomNav ? <div className="yds-shell__bottom">{bottomNav}</div> : null}
     </div>
   );

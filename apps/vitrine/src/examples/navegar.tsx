@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Tabs, TabList, Tab, TabPanel, Accordion, AccordionItem, Breadcrumbs, Pagination, NavList, BottomNav, Stepper, Carousel, ScrollArea, SkipLink,
-  CommandPalette, Button, Kbd, Stack, useToast,
+  CommandPalette, Button, Kbd, Stack, Image, useToast,
 } from "../../../../packages/react/src/index.js";
 import { HouseIcon, ChatCircleIcon, UsersThreeIcon, BellSimpleIcon, GearSixIcon, PlusIcon } from "@phosphor-icons/react";
 
@@ -72,15 +72,18 @@ export function Stepper_basico() {
 }
 
 /** Fila de slides
-Sem rodar sozinho. */
+Sem rodar sozinho: arraste, use as setas ou toque nas bolinhas. */
 export function Carousel_basico() {
-  const cores = ["#7b2ff7", "#ffd23f", "#2f6ea0", "#cb037b"];
+  const fotos = [
+    ["https://images.unsplash.com/photo-1737794262048-6fbae5b71e79?w=800&q=80&auto=format&fit=crop", "Surfista pegando uma onda"],
+    ["https://images.unsplash.com/photo-1718978618987-e51a1e21e262?w=800&q=80&auto=format&fit=crop", "Belo Horizonte com a serra ao fundo"],
+    ["https://images.unsplash.com/photo-1564369499298-342280a99c44?w=800&q=80&auto=format&fit=crop", "Ipê rosa na frente do Edifício Niemeyer"],
+    ["https://images.unsplash.com/photo-1542596594-b47fea509622?w=800&q=80&auto=format&fit=crop", "Duda sorrindo de braços abertos"],
+  ];
   return (
-    <div style={{ width: "100%", maxWidth: 560 }}>
-      <Carousel label="Fotos do encontro" perView={2}>
-        {cores.map((c, i) => <div key={c} role="img" aria-label={`Foto ${i + 1}`} style={{ aspectRatio: "4 / 3", borderRadius: 16, background: c }} />)}
-      </Carousel>
-    </div>
+    <Carousel label="Fotos do encontro" perView={2}>
+      {fotos.map(([src, alt]) => <Image key={src} src={src} alt={alt} fit="cover" style={{ width: "100%", aspectRatio: "4 / 3", borderRadius: 16 }} />)}
+    </Carousel>
   );
 }
 

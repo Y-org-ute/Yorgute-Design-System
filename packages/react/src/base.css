@@ -17,3 +17,9 @@
 :where([class^="yds-"], [class*=" yds-"])::after {
   box-sizing: border-box;
 }
+
+/* Texto suavizado (anti-aliasing em escala de cinza) no macOS, como no app do Yorgute: traço mais fino e limpo, principalmente em fundo escuro. */
+:where([class^="yds-"], [class*=" yds-"]) {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

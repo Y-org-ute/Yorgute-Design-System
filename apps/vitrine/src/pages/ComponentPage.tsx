@@ -2,7 +2,8 @@ import { createElement, useEffect, useRef, useState } from "react";
 import {
   Breadcrumbs, Heading, Tag, Table, Stack, SegmentedControl, ThemeProvider, StatusLabel, Spinner, Link, Button, Card, Icon,
 } from "../../../../packages/react/src/index.js";
-import { ArrowLeftIcon, ArrowRightIcon, GithubLogoIcon, SparkleIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowRightIcon, CameraIcon, GithubLogoIcon, PhosphorLogoIcon, SparkleIcon } from "@phosphor-icons/react";
+import { FOTOS_POR_PAGINA, PHOSPHOR, UNSPLASH, creditoFoto } from "../lib/creditos.js";
 import examples from "../../.cache/examples.js";
 import { DOCS, REPO, Code, Rich, copy, firstSentence, type ExampleDoc, type PageDoc } from "../lib/site.js";
 import { categoryOf, CATEGORIES, FORMERLY } from "../lib/categories.js";
@@ -51,7 +52,8 @@ function Example({ ex }: { ex: ExampleDoc }) {
         {ex.description ? <p className="v-muted"><Rich text={ex.description} /></p> : null}
       </div>
       <ThemeProvider tema={tema === "página" ? undefined : tema} className="v-example__stage">
-        <div ref={stage} className="v-example__inner">{Comp ? createElement(Comp) : null}</div>
+        {/* Link de exemplo é de mentira: o clique não sai da página (e não cai num "#recados" que não existe) */}
+        <div ref={stage} className="v-example__inner" onClickCapture={(e) => { if ((e.target as Element).closest?.("a[href]")) e.preventDefault(); }}>{Comp ? createElement(Comp) : null}</div>
       </ThemeProvider>
       <div className="v-example__tools">
         <SegmentedControl label={`Tema do exemplo ${ex.title}`} value={tema} onValueChange={setTema} options={TEMAS.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />
@@ -76,6 +78,32 @@ function forAI(p: PageDoc) {
   return lines.join("\n");
 }
 
+/** De onde vêm os ícones e as fotos da página: Phosphor e Unsplash, com link. */
+function Creditos({ name }: { name: string }) {
+  if (name === "Icon") {
+    return (
+      <aside className="v-credit" aria-label="Sobre os ícones">
+        <span className="v-credit__mark" aria-hidden="true"><PhosphorLogoIcon weight="duotone" /></span>
+        <p>
+          Os ícones do Yorgute DS são do <a href={PHOSPHOR.site}><strong>Phosphor Icons</strong></a>: mais de 1.500 desenhos em 6 pesos, licença MIT.
+          Instale <code>@phosphor-icons/react</code>, procure o nome em <a href={PHOSPHOR.site}>phosphoricons.com</a> e coloque dentro do <code>Icon</code>. Código em <a href={PHOSPHOR.repo}>github.com/phosphor-icons/react</a>.
+        </p>
+      </aside>
+    );
+  }
+  const fotos = FOTOS_POR_PAGINA[name];
+  if (!fotos) return null;
+  return (
+    <aside className="v-credit" aria-label="Fotos dos exemplos">
+      <span className="v-credit__mark" aria-hidden="true"><CameraIcon weight="duotone" /></span>
+      <p>
+        Fotos dos exemplos do <a href={UNSPLASH}><strong>Unsplash</strong></a>, de uso livre:{" "}
+        {fotos.map((id, i) => <span key={id}>{i ? (i === fotos.length - 1 ? " e " : ", ") : ""}{creditoFoto(id)}</span>)}.
+      </p>
+    </aside>
+  );
+}
+
 export function ComponentPage({ page }: { page: PageDoc }) {
   const toast = useToast();
   const cat = categoryOf(page.name);
@@ -97,6 +125,7 @@ export function ComponentPage({ page }: { page: PageDoc }) {
           {FORMERLY[page.name] ? <Tag>Antes: {FORMERLY[page.name].join(", ")}</Tag> : null}
         </Stack>
         <p className="v-lede"><Rich text={page.description.replace(/\s*\n\s*/g, " ")} /></p>
+        <Creditos name={page.name} />
         <Stack direction="horizontal" gap={8} wrap>
           <Button variant="accent" startIcon={<SparkleIcon />} onClick={async () => { const ok = await copy(forAI(page)); toast.show(ok ? { title: "Copiado pra IA", description: "Cole no Claude, Cursor ou Copilot.", status: "success" } : { title: "Não deu pra copiar", status: "danger" }); }}>Copiar pra IA</Button>
           <Button variant="neutral" href={`${REPO}/tree/main/packages/react/src/components/${page.name}`} startIcon={<GithubLogoIcon />}>Código no GitHub</Button>

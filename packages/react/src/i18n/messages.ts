@@ -24,6 +24,8 @@ export type YdsMessages = {
   /** Rótulo da lista completa de pessoas do AvatarGroup. */
   people: string;
   breadcrumbs: string;
+  /** Botão do DatePicker que abre o seletor do sistema. */
+  openPicker: string;
   pagination: string;
   previous: string;
   next: string;
@@ -60,6 +62,8 @@ export type YdsMessages = {
   slide: (i: number, n: number) => string;
   previousSlide: string;
   nextSlide: string;
+  /** Bolinha do Carousel que leva até um slide. */
+  goToSlide: (i: number) => string;
   commandPlaceholder: string;
   commandPalette: string;
   like: string;
@@ -98,6 +102,7 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     moreAvatars: (count) => (count === 1 ? "e mais 1 pessoa" : `e mais ${count} pessoas`),
     people: "Pessoas",
     breadcrumbs: "Você está aqui",
+    openPicker: "Abrir o seletor",
     pagination: "Paginação",
     previous: "Anterior",
     next: "Próxima",
@@ -134,6 +139,7 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     slide: (i, n) => `${i} de ${n}`,
     previousSlide: "Anterior",
     nextSlide: "Próximo",
+    goToSlide: (i) => `Ir pro slide ${i}`,
     commandPlaceholder: "Busque uma ação ou página",
     commandPalette: "Paleta de comandos",
     like: "Curtir",
@@ -170,6 +176,7 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     moreAvatars: (count) => (count === 1 ? "and 1 more person" : `and ${count} more people`),
     people: "People",
     breadcrumbs: "Breadcrumb",
+    openPicker: "Open picker",
     pagination: "Pagination",
     previous: "Previous",
     next: "Next",
@@ -206,6 +213,7 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     slide: (i, n) => `${i} of ${n}`,
     previousSlide: "Previous",
     nextSlide: "Next",
+    goToSlide: (i) => `Go to slide ${i}`,
     commandPlaceholder: "Search for an action or page",
     commandPalette: "Command palette",
     like: "Like",
@@ -242,6 +250,7 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     moreAvatars: (count) => (count === 1 ? "y 1 persona más" : `y ${count} personas más`),
     people: "Personas",
     breadcrumbs: "Estás aquí",
+    openPicker: "Abrir el selector",
     pagination: "Paginación",
     previous: "Anterior",
     next: "Siguiente",
@@ -278,6 +287,7 @@ export const messages: Record<YdsLocale, YdsMessages> = {
     slide: (i, n) => `${i} de ${n}`,
     previousSlide: "Anterior",
     nextSlide: "Siguiente",
+    goToSlide: (i) => `Ir a la diapositiva ${i}`,
     commandPlaceholder: "Busca una acción o página",
     commandPalette: "Paleta de comandos",
     like: "Me gusta",

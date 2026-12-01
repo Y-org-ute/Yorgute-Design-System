@@ -1,7 +1,8 @@
 .yds-stepper { display: flex; gap: var(--yds-space-8); margin: 0; padding: 0; list-style: none; font-family: var(--yds-font-family-text); color: var(--yds-color-text-primary); counter-reset: none; }
 .yds-stepper--vertical { flex-direction: column; gap: 0; }
 .yds-stepper__step { position: relative; display: flex; align-items: flex-start; gap: var(--yds-space-8); flex: 1; min-width: 0; }
-.yds-stepper--horizontal .yds-stepper__step:not(:last-child)::after { content: ""; flex: 1; align-self: center; min-width: var(--yds-space-16); height: var(--yds-stroke-regular); margin-inline: var(--yds-space-4); border-radius: var(--yds-radius-full); background: var(--yds-color-border-field); }
+/* A linha fica na altura do meio do círculo (e do título), não no meio do passo: a descrição é um adendo e não puxa nada pra baixo */
+.yds-stepper--horizontal .yds-stepper__step:not(:last-child)::after { content: ""; flex: 1; align-self: flex-start; margin-top: calc(var(--yds-space-16) - var(--yds-stroke-regular) / 2); min-width: var(--yds-space-16); height: var(--yds-stroke-regular); margin-inline: var(--yds-space-4); border-radius: var(--yds-radius-full); background: var(--yds-color-border-field); }
 .yds-stepper--horizontal .yds-stepper__step--done:not(:last-child)::after { background: var(--yds-color-primary-mark); }
 .yds-stepper--vertical .yds-stepper__step { padding-bottom: var(--yds-space-20); }
 .yds-stepper--vertical .yds-stepper__step:not(:last-child)::before { content: ""; position: absolute; top: calc(var(--yds-space-32) + var(--yds-space-4)); bottom: var(--yds-space-4); left: calc(var(--yds-space-16) - var(--yds-stroke-regular) / 2); width: var(--yds-stroke-regular); border-radius: var(--yds-radius-full); background: var(--yds-color-border-field); }
@@ -10,9 +11,10 @@
 .yds-stepper__marker > svg { width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); }
 .yds-stepper__step--done .yds-stepper__marker { border-color: var(--yds-color-primary-mark); color: var(--yds-color-text-primary); }
 .yds-stepper__step--current .yds-stepper__marker { border-color: var(--yds-color-text-primary); background: var(--yds-color-primary-soft); color: var(--yds-color-text-primary); box-shadow: 0 0 0 var(--yds-space-4) var(--yds-color-primary-soft); }
-.yds-stepper__text { display: grid; gap: var(--yds-space-4); min-width: 0; padding-top: var(--yds-space-4); }
+/* Título centrado no círculo: linha de 20px dentro de 32px, 6px em cima */
+.yds-stepper__text { display: grid; gap: var(--yds-space-4); min-width: 0; padding-top: calc((var(--yds-space-32) - var(--yds-space-20)) / 2); }
 .yds-stepper--horizontal .yds-stepper__text { flex-shrink: 1; }
-.yds-stepper__label { font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); }
+.yds-stepper__label { font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); line-height: var(--yds-space-20); }
 .yds-stepper__step--next .yds-stepper__label { color: var(--yds-color-text-secondary); font-weight: var(--yds-font-weight-medium); }
 .yds-stepper__description { font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); }
 /* Celular: só o passo atual mostra o texto; os outros escondem só da tela (o leitor de tela continua lendo). */
