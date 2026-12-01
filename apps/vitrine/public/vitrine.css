@@ -1,3 +1,5 @@
+/* A Vitrine toda com texto suavizado, igual aos componentes */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 /* Vitrine do Yorgute DS · só tokens do DS. */
 body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-text-primary); font-family: var(--yds-font-family-text); }
 .v-muted { color: var(--yds-color-text-secondary); }
@@ -29,9 +31,12 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 [data-tema="yorgute"] .v-header .yds-header { background: var(--yds-color-accent-strong); color: var(--yds-color-accent-on); }
 .v-shell .yds-header__inner { max-width: 1440px; padding-inline: var(--yds-space-24); }
 .v-logo-row { display: inline-flex; align-items: center; gap: var(--yds-space-8); }
-.v-logo { display: grid; color: inherit; text-decoration: none; line-height: 1.1; border-radius: var(--yds-radius-sm); }
-.v-logo strong { font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-heavy); }
-.v-logo span { font-size: var(--yds-font-size-label); }
+.v-logo { display: grid; gap: 2px; color: inherit; text-decoration: none; line-height: 1.1; border-radius: var(--yds-radius-sm); }
+.v-logo__line { display: inline-flex; align-items: baseline; gap: var(--yds-space-4); }
+.v-logo strong, .v-footer__logo strong { font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-heavy); }
+.v-logo__sub { font-size: var(--yds-font-size-label); }
+/* O logo do Yorgute vira máscara: pinta com a cor do texto, então acompanha o header de cada tema */
+.v-wordmark { display: inline-block; flex-shrink: 0; height: 20px; aspect-ratio: 442 / 81; background: currentColor; -webkit-mask: url("marca/yorgute.png") center / contain no-repeat; mask: url("marca/yorgute.png") center / contain no-repeat; }
 .v-logo:focus-visible { outline: var(--yds-stroke-regular) solid currentColor; outline-offset: var(--yds-space-4); }
 .v-actions { display: flex; align-items: center; gap: var(--yds-space-8); }
 .v-pick .yds-button__label, .v-pick__label { white-space: nowrap; }
@@ -103,7 +108,7 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 /* Footer: de ponta a ponta, como o do kawe.ski */
 .v-footer { margin-top: var(--yds-space-40); }
 .v-footer .yds-footer__inner { max-width: 1440px; padding-inline: var(--yds-space-24); }
-.v-footer__logo { font-family: var(--yds-font-family-display); font-size: var(--yds-font-size-heading-sm); font-weight: var(--yds-font-weight-heavy); color: var(--yds-color-text-primary); }
+.v-footer__logo { display: inline-flex; align-items: baseline; gap: var(--yds-space-4); color: var(--yds-color-text-primary); }
 .v-footer__cmd { justify-self: start; padding: var(--yds-space-4) var(--yds-space-8); border-radius: var(--yds-radius-sm); background: var(--yds-color-bg-hover); color: var(--yds-color-text-primary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--yds-font-size-label); }
 
 @media (max-width: 899px) {
@@ -111,7 +116,7 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
   .v-gh { display: none; }
 }
 @media (max-width: 600px) {
-  .v-pick__label, .v-logo span { display: none; }
+  .v-pick__label, .v-logo__sub { display: none; }
   .v-pick { gap: 0; padding: 0; width: var(--yds-size-touch); justify-content: center; }
   .v-shell .yds-shell__body, .v-shell .yds-header__inner, .v-footer .yds-footer__inner { padding-inline: var(--yds-space-16); }
 }

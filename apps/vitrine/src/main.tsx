@@ -221,7 +221,7 @@ function App() {
                   logo={
                     <span className="v-logo-row">
                       <Button variant="ghost" className="v-menu-btn" aria-label="Abrir o menu" startIcon={<ListIcon />} onClick={() => setMenu(true)} />
-                      <a href="#inicio" className="v-logo"><strong>Yorgute DS</strong><span>Vitrine</span></a>
+                      <a href="#inicio" className="v-logo"><span className="v-logo__line"><span className="v-wordmark" role="img" aria-label="Yorgute" /><strong>DS</strong></span><span className="v-logo__sub">Vitrine</span></a>
                     </span>
                   }
                   actions={
@@ -261,7 +261,7 @@ function App() {
             footer={
               <Footer
                 className="v-footer"
-                brand={<><strong className="v-footer__logo">Yorgute DS</strong><span>O design system do Yorgute, aberto pra qualquer produto. Brasileiro, pt-BR primeiro e pronto pra IA.</span><code className="v-footer__cmd">npm i @yorgute/ds</code></>}
+                brand={<><span className="v-footer__logo"><span className="v-wordmark" role="img" aria-label="Yorgute" /><strong>DS</strong></span><span>O design system do Yorgute, aberto pra qualquer produto. Brasileiro, pt-BR primeiro e pronto pra IA.</span><code className="v-footer__cmd">npm i @yorgute/ds</code></>}
                 columns={[
                   { title: "Comece", links: PAGES.map((p) => ({ label: p.label, href: p.href })) },
                   { title: "O pacote", links: [
