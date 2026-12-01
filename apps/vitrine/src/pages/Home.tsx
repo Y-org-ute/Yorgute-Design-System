@@ -1,10 +1,10 @@
 import { useState } from "react";
 import {
-  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, Kbd, MadeWithYorgute,
+  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, MadeWithYorgute, Link,
 } from "../../../../packages/react/src/index.js";
-import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, CheckCircleIcon, PackageIcon, GitBranchIcon } from "@phosphor-icons/react";
 import { CATEGORIES } from "../lib/categories.js";
-import { DOCS, Code, firstSentence, startViewTransition } from "../lib/site.js";
+import { DOCS, REPO, Code, firstSentence, startViewTransition } from "../lib/site.js";
 
 /** O selo em HTML puro, pra quem não usa o DS: cores fixas de propósito, porque ali não tem token. */
 const SELO_HTML = `<a href="https://ds.yorgute.com" target="_blank" rel="noopener"
@@ -89,7 +89,20 @@ export function Home({ tema, setTema }: { tema: string; setTema: (s: string) => 
           <Code label="Instalar" code={`npm i @yorgute/ds @yorgute/tokens @phosphor-icons/react`} />
           <Code label="Usar" code={`import "@yorgute/tokens/tokens.css";\nimport "@yorgute/ds/styles.css";\nimport { ThemeProvider, Button } from "@yorgute/ds";\n\n<ThemeProvider tema="yorgute" locale="pt-BR" global>\n  <Button>Publicar</Button>\n</ThemeProvider>`} />
         </div>
-        <p className="v-muted">Os dois pacotes estão no npm: <a href="https://www.npmjs.com/package/@yorgute/ds">@yorgute/ds</a> e <a href="https://www.npmjs.com/package/@yorgute/tokens">@yorgute/tokens</a>. Pra mexer no código, clone o repositório e rode <Kbd>npm run play</Kbd>.</p>
+        <div className="v-pkgs">
+          <Card as="div" className="v-pkg" eyebrow={<span className="v-pkg__eyebrow"><Icon size="sm"><PackageIcon /></Icon>npm</span>} title="@yorgute/ds" footer={<Link href="https://www.npmjs.com/package/@yorgute/ds">Ver no npm</Link>}>
+            <p className="v-pkg__text">Os 88 componentes em React, com o comportamento do Base UI por baixo e os textos em 3 idiomas.</p>
+            <code className="v-pkg__cmd">npm i @yorgute/ds</code>
+          </Card>
+          <Card as="div" className="v-pkg" eyebrow={<span className="v-pkg__eyebrow"><Icon size="sm"><PackageIcon /></Icon>npm</span>} title="@yorgute/tokens" footer={<Link href="https://www.npmjs.com/package/@yorgute/tokens">Ver no npm</Link>}>
+            <p className="v-pkg__text">Cores, espaços, tipografia e os 5 temas, em CSS e no formato DTCG. Dá pra usar sem React.</p>
+            <code className="v-pkg__cmd">npm i @yorgute/tokens</code>
+          </Card>
+          <Card as="div" className="v-pkg v-pkg--contribua" eyebrow={<span className="v-pkg__eyebrow"><Icon size="sm"><GitBranchIcon /></Icon>Contribua</span>} title="Rode na sua máquina" footer={<Link href={`${REPO}/blob/main/CONTRIBUTING.md`}>Como contribuir</Link>}>
+            <p className="v-pkg__text">Clone o repositório e abra a Vitrine com recarregamento automático. Toda mudança entra por PR.</p>
+            <code className="v-pkg__cmd">git clone {REPO}.git{"\n"}npm ci && npm run play</code>
+          </Card>
+        </div>
       </section>
 
       <section className="v-band" aria-labelledby="v-selo">
