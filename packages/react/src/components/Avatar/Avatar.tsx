@@ -15,10 +15,16 @@ export type AvatarProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
 
 const PALETTE = 5;
 
-/** Mesmo nome, mesma cor, sempre. */
+/**
+ * Mesmo nome, mesma cor, sempre. Hash FNV-1a: espalha os nomes por igual nas 5 cores
+ * (o hash antigo, de multiplicar por 31, caía quase sempre na mesma cor).
+ */
 export function avatarColorIndex(name: string) {
-  let hash = 0;
-  for (const ch of name) hash = (hash * 31 + ch.codePointAt(0)!) >>> 0;
+  let hash = 0x811c9dc5;
+  for (const ch of name) {
+    hash ^= ch.codePointAt(0)!;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
   return hash % PALETTE;
 }
 
