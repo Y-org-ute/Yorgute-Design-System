@@ -18,7 +18,7 @@
   text-decoration: none;
   cursor: pointer;
 }
-.yds-pagination__item > svg { width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
+.yds-pagination__item > svg { width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); }
 .yds-pagination__item:hover { background: var(--yds-color-bg-hover); }
 .yds-pagination__item:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-regular); }
 .yds-pagination__item--current, .yds-pagination__item--current:hover { background: var(--yds-color-primary-default); border-color: var(--yds-color-text-primary); color: var(--yds-color-primary-on); }

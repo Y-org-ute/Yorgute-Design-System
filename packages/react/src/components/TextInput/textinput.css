@@ -45,8 +45,8 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  width: var(--yds-size-icon-md);
-  height: var(--yds-size-icon-md);
+  width: var(--yds-size-icon-sm);
+  height: var(--yds-size-icon-sm);
   color: var(--yds-color-text-secondary);
 }
 .yds-control__icon > svg,

@@ -56,9 +56,11 @@
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  width: var(--yds-size-icon-md);
-  height: var(--yds-size-icon-md);
+  /* Ícone ao lado de texto é 16 (decisão 0009); sozinho, 20. */
+  width: var(--yds-size-icon-sm);
+  height: var(--yds-size-icon-sm);
 }
+.yds-button--icon-only .yds-button__icon { width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
 .yds-button__icon > svg { width: 100%; height: 100%; }
 
 /* Com ícone, o lado do ícone fica mais justo (como no app). */

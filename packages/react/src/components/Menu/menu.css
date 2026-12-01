@@ -20,7 +20,7 @@
 .yds-menu__item[data-disabled] { color: var(--yds-color-feedback-disabled-fg); cursor: not-allowed; }
 .yds-menu__item--danger { color: var(--yds-color-feedback-danger-fg); }
 .yds-menu__item--danger[data-highlighted] { background: var(--yds-color-feedback-danger-bg); }
-.yds-menu__icon { display: inline-grid; flex-shrink: 0; width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
+.yds-menu__icon { display: inline-grid; flex-shrink: 0; width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); }
 .yds-menu__icon > svg { width: 100%; height: 100%; }
 .yds-menu__separator { height: var(--yds-stroke-thin); margin: var(--yds-space-4) var(--yds-space-8); background: var(--yds-color-border-default); }
 .yds-menu__group-label { padding: var(--yds-space-8) var(--yds-space-12) var(--yds-space-4); font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-secondary); }

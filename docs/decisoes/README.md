@@ -12,3 +12,4 @@ Cada decisão de arquitetura ou de nome fica registrada aqui, com o porquê. Num
 | 0006 | Ícones: Phosphor como biblioteca recomendada | aceita |
 | 0007 | Contraste garantido no build (150 pares, papel `primary.mark`) | aceita |
 | 0008 | "Sotaque" vira "tema" | aceita |
+| 0009 | Ícone ao lado de texto é 16 | aceita |
