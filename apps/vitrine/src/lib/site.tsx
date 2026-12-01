@@ -58,7 +58,7 @@ export function Code({ code, label, children }: { code: string; label?: string; 
         {children}
         <CopyButton text={code} />
       </div>
-      <pre className="v-codeblock__pre" tabIndex={0}><code>{highlight(code)}</code></pre>
+      <pre className="v-codeblock__pre"><code>{highlight(code)}</code></pre>
     </div>
   );
 }
