@@ -5,9 +5,9 @@ Saiu do benchmark de 30/11/2026, que cruzou os 75 componentes do pacote `@yorgut
 ## Onda 0 · Fundação (agora)
 
 - [x] Repo, licença, marca, regras pra IA
-- [x] Tokens em DTCG 2025.10 e os 5 sotaques, com placar de contraste
+- [x] Tokens em DTCG 2025.10 e os 5 temas, com placar de contraste
 - [x] CI rodando o build dos tokens e os testes
-- [x] Decidir as cores de feedback dos sotaques Yorgute e Saudade (ver `docs/decisoes/0004`)
+- [x] Decidir as cores de feedback dos temas Yorgute e Saudade (ver `docs/decisoes/0004`)
 
 ## Onda Base · padronizar os 46 que já existem
 
@@ -33,8 +33,8 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 ## Vitrine
 
 - [x] Página por componente gerada do código (props do TypeScript, tokens do CSS, exemplos que são o próprio código)
-- [x] Crie seu sotaque: 2 cores viram os 30 papéis com contraste garantido (testado em 2.060 combinações aleatórias)
-- [x] axe-core ao vivo em cada exemplo; 0 problemas WCAG 2.2 AA nos 89 exemplos e nos 5 sotaques
+- [x] Crie seu tema: 2 cores viram os 30 papéis com contraste garantido (testado em 2.060 combinações aleatórias)
+- [x] axe-core ao vivo em cada exemplo; 0 problemas WCAG 2.2 AA nos 89 exemplos e nos 5 temas
 - [x] Busca ⌘K (inclusive por nome antigo) e Copiar pra IA
 - [ ] Conteúdo "quando usar / quando não usar" escrito à mão pra cada componente
 - [ ] No ar num endereço público (GitHub Pages ou Vercel)

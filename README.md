@@ -1,8 +1,8 @@
 # Yorgute DS
 
-**O design system do [Yorgute](https://yorgute.com), aberto pra qualquer produto.** Brasileiro, pt-BR primeiro e pronto pra IA. É o mesmo sistema que roda o Yorgute, uma rede social sem algoritmo de engajamento, agora com sotaques pra vestir qualquer marca.
+**O design system do [Yorgute](https://yorgute.com), aberto pra qualquer produto.** Brasileiro, pt-BR primeiro e pronto pra IA. É o mesmo sistema que roda o Yorgute, uma rede social sem algoritmo de engajamento, agora com temas pra vestir qualquer marca.
 
-> 🚧 **Versão 0.1.** Tokens em DTCG, os 5 sotaques e 88 componentes (onda Base, v1.0 essencial, v1.1 completo e v1.2 kit social). Falta pôr a Vitrine num endereço público (veja o [ROADMAP](./ROADMAP.md)).
+> 🚧 **Versão 0.1.** Tokens em DTCG, os 5 temas e 88 componentes (onda Base, v1.0 essencial, v1.1 completo e v1.2 kit social). Falta pôr a Vitrine num endereço público (veja o [ROADMAP](./ROADMAP.md)).
 
 ```bash
 npm i @yorgute/ds
@@ -17,24 +17,24 @@ import { YdsProvider, Button } from "@yorgute/ds";
 ## Por que mais um design system
 
 - **pt-BR primeiro.** Doc, exemplos e microcopy nascem em português e ganham inglês e espanhol depois. Quase nenhum DS grande nasce em português.
-- **Sotaques, não só temas.** O mesmo componente fala com o jeito da sua marca. Troca com um atributo, sem recarregar.
+- **Temas com o jeito da sua marca.** O mesmo componente muda de cara com um atributo, sem recarregar, até numa área só da página.
 - **Kit social.** Componentes que só uma rede social de verdade precisa: barra de reações, identidade de pessoa, caderninho, linha do tempo, compositor com @menção e #hashtag.
 - **Feito pra IA ler.** `llms.txt`, servidor MCP, skills prontas e regras em `AGENTS.md`. A IA usa o componente certo em vez de inventar.
-- **Contraste garantido no build.** 150 pares medidos (todos os que aparecem na tela, de texto no hover a borda de campo). Se um falhar, o build falha: sotaque sem contraste não vai pro ar.
+- **Contraste garantido no build.** 150 pares medidos (todos os que aparecem na tela, de texto no hover a borda de campo). Se um falhar, o build falha: tema sem contraste não vai pro ar.
 
-## Sotaques
+## Temas
 
-| Sotaque | Esquema | Jeito |
+| Tema | Esquema | Jeito |
 |---|---|---|
 | `limpo` (padrão) | claro | Neutro e leve, roxo forte. O ponto de partida pra qualquer marca. |
 | `madrugada` | escuro | O Limpo à noite. |
-| `yorgute` | claro | Lilás, amarelo e contorno preto. O sotaque original. |
+| `yorgute` | claro | Lilás, amarelo e contorno preto. O tema original. |
 | `nebulosa` | escuro | O Yorgute à noite. |
 | `saudade` | claro | Cara de 2004: azul-acinzentado e rosa-choque. |
 
 ```html
 <link rel="stylesheet" href="@yorgute/tokens/tokens.css">
-<html data-sotaque="saudade">
+<html data-tema="saudade">
 ```
 
 ## Ícones
@@ -57,14 +57,14 @@ Por quê e como: [decisão 0006](./docs/decisoes/0006-icones-phosphor.md).
 
 ## Testar os componentes
 
-A **Vitrine** é o site de docs, feito com o próprio DS: uma página por componente, com props geradas do código, exemplos vivos, checagem de acessibilidade ao vivo (axe-core) e o gerador **Crie seu sotaque**. Veja `apps/vitrine/README.md`.
+A **Vitrine** é o site de docs, feito com o próprio DS: uma página por componente, com props geradas do código, exemplos vivos, checagem de acessibilidade ao vivo (axe-core) e o gerador **Crie seu tema**. Veja `apps/vitrine/README.md`.
 
 ```bash
 npm install
 npm run play      # Vitrine em localhost:4321, recarrega sozinho
 npm run vitrine:build  # Vitrine estática em apps/vitrine/dist
 npm test          # tokens + testes de renderização e acessibilidade
-npm run preview   # página estática com todas as cenas nos 5 sotaques lado a lado
+npm run preview   # página estática com todas as cenas nos 5 temas lado a lado
 ```
 
 ## Tokens
@@ -77,9 +77,9 @@ npm run tokens
 
 Gera em `packages/tokens/dist/`:
 
-- `tokens.css`: variáveis `--yds-*`, uma regra por sotaque
+- `tokens.css`: variáveis `--yds-*`, uma regra por tema
 - `tokens.json`: tudo achatado, pra ferramentas e IA
-- `contraste.md`: o placar de contraste de cada sotaque
+- `contraste.md`: o placar de contraste de cada tema
 
 ## Estrutura
 
@@ -89,11 +89,11 @@ packages/
   react/      componentes React
   css/        só CSS, pra quem não usa React
   icons/      ícones
-  cli/        npx yorgute-ds add · npx yorgute-ds sotaque
+  cli/        npx yorgute-ds add · npx yorgute-ds tema
 apps/
   vitrine/    o nosso "Storybook", feito com o próprio DS
   yorgute/    o Yorgute como produto de exemplo
-sotaques/     um arquivo DTCG por sotaque
+temas/        um arquivo DTCG por tema
 receitas/     telas prontas
 skills/       skills pra agentes de IA
 mcp/          servidor MCP do DS

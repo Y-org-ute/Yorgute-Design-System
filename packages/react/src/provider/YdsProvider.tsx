@@ -4,7 +4,7 @@ import { messages, type YdsLocale, type YdsMessages } from "../i18n/messages.js"
 type YdsContextValue = {
   locale: YdsLocale;
   messages: YdsMessages;
-  /** Onde os overlays (Dialog, Menu, Popover...) se abrem. Dentro de um ThemeProvider com sotaque próprio, é a caixa dele. */
+  /** Onde os overlays (Dialog, Menu, Popover...) se abrem. Dentro de um ThemeProvider com tema próprio, é a caixa dele. */
   portalContainer?: HTMLElement | null;
 };
 
@@ -21,9 +21,9 @@ export type YdsProviderProps = {
 };
 
 /**
- * Dá idioma aos componentes. O sotaque (tema) não passa por aqui:
- * ele é o atributo `data-sotaque` na raiz, pra funcionar até sem JavaScript.
- * Quer sotaque e idioma num lugar só? Use o ThemeProvider.
+ * Dá idioma aos componentes. O tema não passa por aqui:
+ * ele é o atributo `data-tema` na raiz, pra funcionar até sem JavaScript.
+ * Quer tema e idioma num lugar só? Use o ThemeProvider.
  */
 export function YdsProvider({ locale, overrides, portalContainer, children }: YdsProviderProps) {
   const parent = useContext(YdsContext);
@@ -38,7 +38,7 @@ export function useYds() {
   return useContext(YdsContext);
 }
 
-/** Pros overlays: abrem dentro do ThemeProvider mais próximo, pra herdar o sotaque dele. */
+/** Pros overlays: abrem dentro do ThemeProvider mais próximo, pra herdar o tema dele. */
 export function usePortalContainer() {
   return useContext(YdsContext).portalContainer ?? undefined;
 }

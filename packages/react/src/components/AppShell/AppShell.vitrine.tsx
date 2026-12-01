@@ -117,7 +117,7 @@ export const scenes: Scene[] = [
         <SplitLayout aside={<div style={{ display: "grid", gap: 8 }}><Heading level={3} size="sm">Sobre</Heading><p style={{ margin: 0 }}>Lateral que empilha quando o container fica estreito.</p></div>}>
           <Heading level={3} size="display">Bem-vinda de volta</Heading>
           <Prose>
-            <p>O <strong>Prose</strong> cuida de texto longo: parágrafo, <a href="#link">link</a>, lista e citação, tudo nos tokens do sotaque.</p>
+            <p>O <strong>Prose</strong> cuida de texto longo: parágrafo, <a href="#link">link</a>, lista e citação, tudo nos tokens do tema.</p>
             <ul><li>Sem algoritmo</li><li>Sem anúncio</li><li>Com recado</li></ul>
             <blockquote>Saudade de quando a internet era da gente.</blockquote>
             <p>Código inline fica assim: <code>npm i @yorgute/ds</code>.</p>

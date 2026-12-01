@@ -11,7 +11,8 @@ export const DOCS = docsData as PageDoc[];
 export const REPO = "https://github.com/Y-org-ute/Yorgute-Design-System";
 
 export function useRoute() {
-  const read = () => decodeURIComponent(location.hash.slice(1));
+  // #sotaque é o endereço antigo do gerador (até a 0.1): leva pro #tema.
+  const read = () => { const r = decodeURIComponent(location.hash.slice(1)); return r === "sotaque" ? "tema" : r; };
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => setRoute(read());

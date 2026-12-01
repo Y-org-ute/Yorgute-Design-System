@@ -11,7 +11,7 @@ import { Home } from "./pages/Home.js";
 import { Index } from "./pages/Index.js";
 import { ComponentPage } from "./pages/ComponentPage.js";
 import { Fundamentos } from "./pages/Fundamentos.js";
-import { Sotaque } from "./pages/Sotaque.js";
+import { Tema } from "./pages/Tema.js";
 import { Playground } from "./pages/Playground.js";
 
 const BUILTIN = [
@@ -30,27 +30,27 @@ const PAGES = [
   { href: "#inicio", label: "Início", icon: <HouseIcon /> },
   { href: "#componentes", label: "Componentes", icon: <SquaresFourIcon /> },
   { href: "#fundamentos", label: "Fundamentos", icon: <SwatchesIcon /> },
-  { href: "#sotaque", label: "Crie seu sotaque", icon: <PaletteIcon /> },
+  { href: "#tema", label: "Crie seu tema", icon: <PaletteIcon /> },
   { href: "#playground", label: "Playground", icon: <FlaskIcon /> },
 ];
 
 function applyCustom(name: string, css: string) {
-  let tag = document.getElementById("yds-custom-sotaque");
-  if (!tag) { tag = document.createElement("style"); tag.id = "yds-custom-sotaque"; document.head.appendChild(tag); }
+  let tag = document.getElementById("yds-custom-tema");
+  if (!tag) { tag = document.createElement("style"); tag.id = "yds-custom-tema"; document.head.appendChild(tag); }
   tag.textContent = css;
   save("yds-custom", JSON.stringify({ name, css }));
 }
 
 function App() {
   const route = useRoute();
-  const [sotaque, setSotaque] = useState(() => read("yds-sotaque", "yorgute"));
+  const [tema, setTema] = useState(() => read("yds-tema", "yorgute"));
   const [locale, setLocale] = useState(() => read("yds-locale", "pt-BR") as YdsLocale);
   const [custom, setCustom] = useState<{ name: string; css: string } | null>(() => { try { return JSON.parse(read("yds-custom", "null")); } catch { return null; } });
   const [palette, setPalette] = useState(false);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => { if (custom) applyCustom(custom.name, custom.css); }, [custom]);
-  useEffect(() => { document.documentElement.dataset.sotaque = sotaque; save("yds-sotaque", sotaque); }, [sotaque]);
+  useEffect(() => { document.documentElement.dataset.tema = tema; save("yds-tema", tema); }, [tema]);
   useEffect(() => { document.documentElement.lang = locale; save("yds-locale", locale); }, [locale]);
 
   const page = route.startsWith("c-") ? DOCS.find((d) => `c-${d.slug}` === route) : undefined;
@@ -70,7 +70,7 @@ function App() {
     })),
   ], []);
 
-  const sotaques = custom ? [...BUILTIN, { value: custom.name, label: `${custom.name} (seu)` }] : BUILTIN;
+  const temas = custom ? [...BUILTIN, { value: custom.name, label: `${custom.name} (seu)` }] : BUILTIN;
   const nav = (
     <div className="v-side">
       <NavList label="Páginas" items={PAGES.map((p) => ({ ...p, current: `#${route || "inicio"}` === p.href }))} />
@@ -81,10 +81,10 @@ function App() {
   );
 
   let content;
-  if (!route || route === "inicio") content = <Home sotaque={sotaque} setSotaque={setSotaque} />;
+  if (!route || route === "inicio") content = <Home tema={tema} setTema={setTema} />;
   else if (route === "componentes") content = <Index />;
   else if (route === "fundamentos") content = <Fundamentos />;
-  else if (route === "sotaque") content = <Sotaque onApply={(name, css) => { setCustom({ name, css }); applyCustom(name, css); setSotaque(name); }} />;
+  else if (route === "tema") content = <Tema onApply={(name, css) => { setCustom({ name, css }); applyCustom(name, css); setTema(name); }} />;
   else if (route === "playground") content = <Playground />;
   else if (page) content = <ComponentPage key={page.name} page={page} />;
   else content = <EmptyState title="Essa página não existe" description="Pode ter mudado de nome." actions={<Button href="#componentes">Ver os componentes</Button>} />;
@@ -104,7 +104,7 @@ function App() {
                     <Button variant="neutral" className="v-search" onClick={() => setPalette(true)} startIcon={<MagnifyingGlassIcon />} aria-keyshortcuts="Meta+K Control+K">
                       <span className="v-search__label">Buscar</span> <Kbd keys={["⌘", "K"]} />
                     </Button>
-                    <Select aria-label="Sotaque" value={sotaque} onChange={(e) => startViewTransition(() => setSotaque(e.target.value))} options={sotaques} />
+                    <Select aria-label="Tema" value={tema} onChange={(e) => { const v = e.target.value; startViewTransition(() => setTema(v)); }} options={temas} />
                     <Select aria-label="Idioma dos componentes" value={locale} onChange={(e) => setLocale(e.target.value as YdsLocale)} options={IDIOMAS} />
                     <Button variant="ghost" href={REPO} aria-label="Repositório no GitHub" startIcon={<GithubLogoIcon />} className="v-gh" />
                     <Button variant="ghost" className="v-menu-btn" aria-label="Abrir o menu" startIcon={<ListIcon />} onClick={() => setMenu(true)} />

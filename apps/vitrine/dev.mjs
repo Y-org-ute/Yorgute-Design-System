@@ -16,8 +16,8 @@ await ctx.watch();
 const port = Number(process.env.PORT) || 4321;
 const { port: real } = await ctx.serve({ servedir: join(here, "public"), port });
 
-// Mudou token ou sotaque: refaz o CSS dos tokens (o esbuild percebe e recarrega a página).
-for (const dir of [join(root, "sotaques"), join(root, "packages", "tokens", "src")]) {
+// Mudou token ou tema: refaz o CSS dos tokens (o esbuild percebe e recarrega a página).
+for (const dir of [join(root, "temas"), join(root, "packages", "tokens", "src")]) {
   watch(dir, { persistent: true }, () => { try { buildTokens(); } catch {} });
 }
 

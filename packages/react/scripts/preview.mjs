@@ -1,4 +1,4 @@
-// Gera preview/index.html: todas as cenas do Button nos 5 sotaques, com o CSS real.
+// Gera preview/index.html: todas as cenas do Button nos 5 temas, com o CSS real.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,9 +14,9 @@ for (const c of comps) {
 }
 const tokens = readFileSync(join(root, "../tokens/dist/tokens.css"), "utf8");
 const styles = readFileSync(join(root, "dist/styles.css"), "utf8");
-const sotaques = ["yorgute", "nebulosa", "saudade", "limpo", "madrugada"];
+const temas = ["yorgute", "nebulosa", "saudade", "limpo", "madrugada"];
 
-const col = (s) => `<section data-sotaque="${s}" class="sot"><h2>${s}</h2>${scenes
+const col = (s) => `<section data-tema="${s}" class="sot"><h2>${s}</h2>${scenes
   .map((sc) => `<div class="scene"><h3>${sc.name}</h3><div class="row">${renderToStaticMarkup(h("div", { style: { display: "contents" } }, sc.render()), { identifierPrefix: `${s}-` })}</div></div>`)
   .join("")}</section>`;
 
@@ -30,7 +30,7 @@ body{margin:0;font-family:var(--yds-font-family-text);background:#eee}
 .sot>h2{font:700 20px var(--yds-font-family-display);margin:0 0 var(--yds-space-16);text-transform:capitalize}
 .scene{margin-bottom:var(--yds-space-20)}.scene>h3{font:400 13px var(--yds-font-family-text);color:var(--yds-color-text-secondary);margin:0 0 var(--yds-space-8)}
 .row{display:flex;flex-wrap:wrap;gap:var(--yds-space-12);align-items:center}
-</style></head><body><div class="grid">${sotaques.map(col).join("")}</div></body></html>`;
+</style></head><body><div class="grid">${temas.map(col).join("")}</div></body></html>`;
 mkdirSync(join(root, "preview"), { recursive: true });
 writeFileSync(join(root, "preview/index.html"), html);
 console.log("✓ preview/index.html");

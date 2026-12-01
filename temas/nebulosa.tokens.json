@@ -1,7 +1,7 @@
 {
   "$description": "O Yorgute à noite: fundo quase preto arroxeado, amarelo e roxo vivos. Escuro.",
   "$extensions": {
-    "yds.sotaque": {
+    "yds.tema": {
       "name": "nebulosa",
       "colorScheme": "dark",
       "origem": "valores lidos de src/ui/foundations do app Yorgute em 30/11/2026"

@@ -1,5 +1,5 @@
 {
-  "$description": "Pares de contraste que existem na tela (mapeados nos componentes). Texto: 4,5:1 (WCAG 1.4.3). Gráfico: 3:1 (WCAG 1.4.11). Usado pelo build dos tokens e pelo gerador de sotaque da Vitrine.",
+  "$description": "Pares de contraste que existem na tela (mapeados nos componentes). Texto: 4,5:1 (WCAG 1.4.3). Gráfico: 3:1 (WCAG 1.4.11). Usado pelo build dos tokens e pelo gerador de tema da Vitrine.",
   "text": [
     {
       "label": "texto principal / superfície",

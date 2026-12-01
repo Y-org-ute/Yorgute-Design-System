@@ -25,5 +25,5 @@ O `Button` do Yorgute DS público junta o `Button` e o `ButtonLink` do pacote an
 
 - **Sem ícone por padrão.** O antigo mostrava o ícone "Default" quando ninguém passava `iconName`.
 - **Link desabilitado** perde o `href`, ganha `role="link"` e `aria-disabled`: não navega e o leitor anuncia "desabilitado".
-- **Sombra sólida** saiu do componente. Acabamentos por sotaque (gradiente do Saudade, brilho do Nebulosa) entram numa camada própria depois.
+- **Sombra sólida** saiu do componente. Acabamentos por tema (gradiente do Saudade, brilho do Nebulosa) entram numa camada própria depois.
 - **Classes** `.ds-button*` viraram `.yds-button*`; tokens `--color-*` viraram `--yds-color-*`.

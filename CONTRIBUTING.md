@@ -20,7 +20,7 @@ npm run tokens
 - [ ] Código em `packages/react`, só com tokens `--yds-*`
 - [ ] Cenas na Vitrine cobrindo variantes e estados
 - [ ] Doc: quando usar, quando não usar, faça e não faça
-- [ ] Acessibilidade AA conferida nos 5 sotaques
+- [ ] Acessibilidade AA conferida nos 5 temas
 - [ ] Textos de interface vindo do `locale`
 - [ ] Página no Figma com as props iguais às do código
 

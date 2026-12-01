@@ -6,7 +6,7 @@ import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, Chec
 import { CATEGORIES } from "../lib/categories.js";
 import { DOCS, Code, firstSentence, startViewTransition } from "../lib/site.js";
 
-const SOTAQUES = [
+const TEMAS = [
   { id: "yorgute", label: "Yorgute", desc: "lilás, amarelo e contorno preto" },
   { id: "limpo", label: "Limpo", desc: "neutro, ponto de partida" },
   { id: "saudade", label: "Saudade", desc: "azul e rosa" },
@@ -44,23 +44,23 @@ function Showcase() {
   );
 }
 
-export function Home({ sotaque, setSotaque }: { sotaque: string; setSotaque: (s: string) => void }) {
+export function Home({ tema, setTema }: { tema: string; setTema: (s: string) => void }) {
   return (
     <div className="v-home">
       <section className="v-hero">
         <div className="v-hero__text">
           <Heading level={1} size="display" tabIndex={-1} id="v-h1">O design system do Yorgute, aberto pra qualquer produto.</Heading>
-          <p className="v-lede">{DOCS.length} componentes acessíveis, pt-BR primeiro e prontos pra IA. Troque o sotaque e a marca inteira muda junto, sem perder contraste. Licença MIT.</p>
+          <p className="v-lede">{DOCS.length} componentes acessíveis, pt-BR primeiro e prontos pra IA. Troque o tema e a marca inteira muda junto, sem perder contraste. Licença MIT.</p>
           <Stack direction="horizontal" gap={8} wrap>
             <Button href="#componentes" endIcon={<ArrowRightIcon />}>Ver os componentes</Button>
-            <Button href="#sotaque" variant="accent" startIcon={<PaletteIcon />}>Crie seu sotaque</Button>
+            <Button href="#tema" variant="accent" startIcon={<PaletteIcon />}>Crie seu tema</Button>
           </Stack>
-          <div className="v-sotaques" role="group" aria-label="Experimente um sotaque">
-            <span className="v-muted">Experimente um sotaque:</span>
-            <div className="v-sotaques__list">
-              {SOTAQUES.map((s) => (
-                <button key={s.id} type="button" className="v-sotaque-chip" aria-pressed={sotaque === s.id} onClick={() => startViewTransition(() => setSotaque(s.id))} data-sotaque={s.id}>
-                  <span className="v-sotaque-chip__dots" aria-hidden="true"><i /><i /><i /></span>
+          <div className="v-temas" role="group" aria-label="Experimente um tema">
+            <span className="v-muted">Experimente um tema:</span>
+            <div className="v-temas__list">
+              {TEMAS.map((s) => (
+                <button key={s.id} type="button" className="v-tema-chip" aria-pressed={tema === s.id} onClick={() => startViewTransition(() => setTema(s.id))} data-tema={s.id}>
+                  <span className="v-tema-chip__dots" aria-hidden="true"><i /><i /><i /></span>
                   <span>{s.label}</span>
                 </button>
               ))}
@@ -71,7 +71,7 @@ export function Home({ sotaque, setSotaque }: { sotaque: string; setSotaque: (s:
       </section>
 
       <section className="v-stats" aria-label="Em números">
-        {[[String(DOCS.length), "componentes"], ["5", "sotaques"], ["150", "pares de contraste, todos passam"], ["3", "idiomas: pt-BR, en, es"], ["MIT", "pra usar em qualquer produto"]].map(([n, l]) => (
+        {[[String(DOCS.length), "componentes"], ["5", "temas"], ["150", "pares de contraste, todos passam"], ["3", "idiomas: pt-BR, en, es"], ["MIT", "pra usar em qualquer produto"]].map(([n, l]) => (
           <div key={l} className="v-stat"><strong>{n}</strong><span>{l}</span></div>
         ))}
       </section>
@@ -80,7 +80,7 @@ export function Home({ sotaque, setSotaque }: { sotaque: string; setSotaque: (s:
         <Heading level={2}>Começar</Heading>
         <div className="v-start">
           <Code label="Instalar" code={`npm i @yorgute/ds @yorgute/tokens @phosphor-icons/react`} />
-          <Code label="Usar" code={`import "@yorgute/tokens/tokens.css";\nimport "@yorgute/ds/styles.css";\nimport { ThemeProvider, Button } from "@yorgute/ds";\n\n<ThemeProvider sotaque="yorgute" locale="pt-BR" global>\n  <Button>Publicar</Button>\n</ThemeProvider>`} />
+          <Code label="Usar" code={`import "@yorgute/tokens/tokens.css";\nimport "@yorgute/ds/styles.css";\nimport { ThemeProvider, Button } from "@yorgute/ds";\n\n<ThemeProvider tema="yorgute" locale="pt-BR" global>\n  <Button>Publicar</Button>\n</ThemeProvider>`} />
         </div>
         <p className="v-muted">Ainda não está no npm: a versão 0.1.0 sai em breve. Enquanto isso, clone o repositório e rode <Kbd>npm run play</Kbd>.</p>
       </section>
@@ -100,9 +100,9 @@ export function Home({ sotaque, setSotaque }: { sotaque: string; setSotaque: (s:
       <section className="v-band v-why">
         <Heading level={2}>Por que mais um design system</Heading>
         <div className="v-grid">
-          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><CheckCircleIcon /></Icon>Contraste garantido no build</Stack>}>Cada sotaque passa por 30 pares que existem na tela, do texto no hover à borda do campo. Se um falhar, o build falha.</Card>
+          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><CheckCircleIcon /></Icon>Contraste garantido no build</Stack>}>Cada tema passa por 30 pares que existem na tela, do texto no hover à borda do campo. Se um falhar, o build falha.</Card>
           <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><GlobeIcon /></Icon>pt-BR primeiro</Stack>}>Microcopy, documentação e exemplos nascem em português do Brasil. Inglês e espanhol vêm junto, nenhum texto fixo no componente.</Card>
-          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><PaletteIcon /></Icon>Sotaques, não só temas</Stack>}>A mesma interface fala com o jeito da sua marca. Troca com um atributo, até numa área só da página.</Card>
+          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><PaletteIcon /></Icon>Temas com o jeito da sua marca</Stack>}>A mesma interface fala com o jeito da sua marca. Troca com um atributo, até numa área só da página.</Card>
           <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><RobotIcon /></Icon>Feito pra IA ler</Stack>}>Cada página tem "Copiar pra IA". O repositório traz <code className="v-code-inline">llms.txt</code> e <code className="v-code-inline">AGENTS.md</code>: a IA usa o componente certo em vez de inventar.</Card>
         </div>
         <Alert status="info" title="Feito com Yorgute DS">Esta Vitrine é montada com os próprios componentes: cabeçalho, menu, busca ⌘K, tabelas e cartões.</Alert>

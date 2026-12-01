@@ -15,7 +15,7 @@ Os componentes que faltavam pra qualquer produto começar. Dialog, AlertDialog, 
 | link de pular dentro da AppShell | `SkipLink href` | A AppShell agora usa este componente |
 | `UzumakiLoading` (genérico) | `Spinner size label decorative` | `role="status"` com texto; o uzumaki da marca fica pro app de exemplo |
 | `margin` entre componentes | `Stack direction gap align justify wrap` | Espaço só dos tokens |
-| `ThemeToggle` + `data-theme` | `ThemeProvider sotaque locale global` | Sotaque e idioma num lugar só; sem `global`, vale só na caixa, e os overlays abertos ali herdam o sotaque |
+| `ThemeToggle` + `data-theme` | `ThemeProvider tema locale global` | Tema e idioma num lugar só; sem `global`, vale só na caixa, e os overlays abertos ali herdam o tema |
 | `.ds-sr-only` | `VisuallyHidden` | |
 
 ## Ícones
@@ -24,8 +24,8 @@ Recomendação oficial: Phosphor (`@phosphor-icons/react`) dentro de `<Icon>`. V
 
 ## Testado no navegador
 
-Dialog abre com o foco no fechar, Tab circula só dentro, Esc fecha e devolve o foco; AlertDialog começa no Cancelar, ignora clique fora, mostra carregando no confirmar e fecha com o aviso; Menu aberto dentro de um ThemeProvider Madrugada sai no sotaque Madrugada; ícones Phosphor nos tamanhos dos tokens; nenhum erro no console.
+Dialog abre com o foco no fechar, Tab circula só dentro, Esc fecha e devolve o foco; AlertDialog começa no Cancelar, ignora clique fora, mostra carregando no confirmar e fecha com o aviso; Menu aberto dentro de um ThemeProvider Madrugada sai no tema Madrugada; ícones Phosphor nos tamanhos dos tokens; nenhum erro no console.
 
 ## Contraste
 
-Spinner e ProgressBar usam o papel novo `primary.mark`, que passa 3:1 em todos os sotaques. Os achados desta leva (borda do Saudade, hover dos botões) foram corrigidos: veja a [decisão 0007](../decisoes/0007-contraste-garantido.md).
+Spinner e ProgressBar usam o papel novo `primary.mark`, que passa 3:1 em todos os temas. Os achados desta leva (borda do Saudade, hover dos botões) foram corrigidos: veja a [decisão 0007](../decisoes/0007-contraste-garantido.md).

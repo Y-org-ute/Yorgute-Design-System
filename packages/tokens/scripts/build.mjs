@@ -1,5 +1,5 @@
 // Gera os tokens do Yorgute DS a partir dos arquivos DTCG (2025.10).
-// Entrada: packages/tokens/src/base.tokens.json + sotaques/*.tokens.json
+// Entrada: packages/tokens/src/base.tokens.json + temas/*.tokens.json
 // Saída:   packages/tokens/dist/tokens.css, tokens.json e contraste.md
 // Sem dependências: roda com `node packages/tokens/scripts/build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..");
 const root = join(pkg, "..", "..");
-const DEFAULT = "limpo"; // sotaque aplicado quando nenhum data-sotaque é informado
+const DEFAULT = "limpo"; // tema aplicado quando nenhum data-tema é informado
 const PREFIX = "yds";
 
 const read = (f) => JSON.parse(readFileSync(f, "utf8"));
@@ -47,54 +47,57 @@ const varName = (path) => `--${PREFIX}-${path.join("-")}`;
 // Contraste WCAG 2.x
 const lum = ([r, g, b]) => [r, g, b].map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-// Pares que existem de verdade na tela: src/pairs.json (o gerador de sotaque da Vitrine usa o mesmo arquivo).
+// Pares que existem de verdade na tela: src/pairs.json (o gerador de tema da Vitrine usa o mesmo arquivo).
 const PAIRS = read(join(pkg, "src", "pairs.json"));
 const TEXT_PAIRS = PAIRS.text.map((p) => [p.label, p.fg, p.bg]);
 const GRAPHIC_PAIRS = PAIRS.graphic.map((p) => [p.label, p.fg, p.bg]);
 
 const base = flatten(read(join(pkg, "src", "base.tokens.json")));
-const sotDir = join(root, "sotaques");
-const sotaques = readdirSync(sotDir).filter((f) => f.endsWith(".tokens.json")).sort().map((f) => {
-  const doc = read(join(sotDir, f));
-  const meta = doc.$extensions?.["yds.sotaque"] ?? {};
+const temaDir = join(root, "temas");
+const temas = readdirSync(temaDir).filter((f) => f.endsWith(".tokens.json")).sort().map((f) => {
+  const doc = read(join(temaDir, f));
+  // "yds.sotaque" é o nome antigo da extensão (até a 0.1): ainda é lido, pra temas feitos antes da troca.
+  const meta = doc.$extensions?.["yds.tema"] ?? doc.$extensions?.["yds.sotaque"] ?? {};
   return { name: meta.name ?? f.replace(".tokens.json", ""), scheme: meta.colorScheme ?? "light", desc: doc.$description ?? "", tokens: flatten(doc) };
 });
 
-// Todo sotaque precisa ter exatamente os mesmos papéis
+// Todo tema precisa ter exatamente os mesmos papéis
 const keyset = (s) => s.tokens.map((t) => t.path.join(".")).sort().join("|");
-const ref = sotaques.find((s) => s.name === DEFAULT) ?? sotaques[0];
-const errors = sotaques.filter((s) => keyset(s) !== keyset(ref)).map((s) => `O sotaque "${s.name}" não tem os mesmos papéis que "${ref.name}".`);
+const ref = temas.find((s) => s.name === DEFAULT) ?? temas[0];
+const errors = temas.filter((s) => keyset(s) !== keyset(ref)).map((s) => `O tema "${s.name}" não tem os mesmos papéis que "${ref.name}".`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 
 const block = (tokens) => tokens.map((t) => `  ${varName(t.path)}: ${css(t)};`).join("\n");
 let out = `/* Yorgute DS · tokens gerados de DTCG 2025.10. Não edite à mão: rode \`npm run tokens\`. */\n\n`;
 out += `:root {\n${block(base)}\n}\n\n`;
-const def = sotaques.find((s) => s.name === DEFAULT);
-out += `:root,\n[data-sotaque="${def.name}"] {\n  color-scheme: ${def.scheme};\n${block(def.tokens)}\n}\n`;
-for (const s of sotaques.filter((s) => s.name !== DEFAULT)) {
-  out += `\n/* ${s.desc} */\n[data-sotaque="${s.name}"] {\n  color-scheme: ${s.scheme};\n${block(s.tokens)}\n}\n`;
+// data-sotaque é o nome antigo do atributo (até a 0.1). Continua funcionando até a 1.0.
+const sel = (name) => `[data-tema="${name}"],\n[data-sotaque="${name}"]`;
+const def = temas.find((s) => s.name === DEFAULT);
+out += `:root,\n${sel(def.name)} {\n  color-scheme: ${def.scheme};\n${block(def.tokens)}\n}\n`;
+for (const s of temas.filter((s) => s.name !== DEFAULT)) {
+  out += `\n/* ${s.desc} */\n${sel(s.name)} {\n  color-scheme: ${s.scheme};\n${block(s.tokens)}\n}\n`;
 }
 
 const dist = join(pkg, "dist");
 mkdirSync(dist, { recursive: true });
 writeFileSync(join(dist, "tokens.css"), out);
 
-const json = { prefix: PREFIX, default: DEFAULT, base: Object.fromEntries(base.map((t) => [t.path.join("."), css(t)])), sotaques: Object.fromEntries(sotaques.map((s) => [s.name, { colorScheme: s.scheme, description: s.desc, tokens: Object.fromEntries(s.tokens.map((t) => [t.path.join("."), css(t)])) }])) };
+const json = { prefix: PREFIX, default: DEFAULT, base: Object.fromEntries(base.map((t) => [t.path.join("."), css(t)])), temas: Object.fromEntries(temas.map((s) => [s.name, { colorScheme: s.scheme, description: s.desc, tokens: Object.fromEntries(s.tokens.map((t) => [t.path.join("."), css(t)])) }])) };
 writeFileSync(join(dist, "tokens.json"), JSON.stringify(json, null, 2));
 // Fontes DTCG publicadas junto, pra quem quiser gerar pra outra plataforma.
 mkdirSync(join(dist, "dtcg"), { recursive: true });
 copyFileSync(join(pkg, "src", "base.tokens.json"), join(dist, "dtcg", "base.tokens.json"));
-for (const f of readdirSync(sotDir).filter((f) => f.endsWith(".tokens.json"))) copyFileSync(join(sotDir, f), join(dist, "dtcg", f));
+for (const f of readdirSync(temaDir).filter((f) => f.endsWith(".tokens.json"))) copyFileSync(join(temaDir, f), join(dist, "dtcg", f));
 
-let md = `# Placar de contraste dos sotaques\n\nGerado por \`npm run tokens\`. São os pares que aparecem de verdade nos componentes. Texto: 4,5:1 (WCAG 1.4.3). Elemento gráfico e borda de controle: 3:1 (WCAG 1.4.11). Se algum par falhar, o build falha.\n\n| Sotaque | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
+let md = `# Placar de contraste dos temas\n\nGerado por \`npm run tokens\`. São os pares que aparecem de verdade nos componentes. Texto: 4,5:1 (WCAG 1.4.3). Elemento gráfico e borda de controle: 3:1 (WCAG 1.4.11). Se algum par falhar, o build falha.\n\n| Tema | Par | Contraste | Resultado |\n|---|---|---|---|\n`;
 let below = 0;
 let belowGraphic = 0;
 const failures = [];
-for (const s of sotaques) {
+for (const s of temas) {
   // Cor com transparência é composta sobre a superfície antes de medir.
   const raw = (k) => {
     const t = s.tokens.find((x) => x.path.join(".") === k);
-    if (!t) throw new Error(`O sotaque ${s.name} não tem o papel ${k}`);
+    if (!t) throw new Error(`O tema ${s.name} não tem o papel ${k}`);
     return t.value;
   };
   const surface = raw("color.bg.surface").components;
@@ -116,10 +119,10 @@ for (const s of sotaques) {
   }
 }
 writeFileSync(join(dist, "contraste.md"), md);
-const pairs = sotaques.length * (TEXT_PAIRS.length + GRAPHIC_PAIRS.length);
+const pairs = temas.length * (TEXT_PAIRS.length + GRAPHIC_PAIRS.length);
 if (failures.length) {
   console.error(`✗ ${failures.length} de ${pairs} pares de contraste não passam:\n  ` + failures.join("\n  "));
   if (!process.env.YDS_ALLOW_CONTRAST_FAILURES) process.exit(1);
 } else {
-  console.log(`✓ ${base.length} tokens base · ${sotaques.length} sotaques × ${ref.tokens.length} papéis de cor · ${pairs} pares de contraste, todos passam (ver dist/contraste.md)`);
+  console.log(`✓ ${base.length} tokens base · ${temas.length} temas × ${ref.tokens.length} papéis de cor · ${pairs} pares de contraste, todos passam (ver dist/contraste.md)`);
 }

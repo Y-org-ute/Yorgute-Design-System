@@ -9,7 +9,7 @@ import { Code, startViewTransition } from "../lib/site.js";
 
 const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "minha-marca";
 
-export function Sotaque({ onApply }: { onApply: (name: string, css: string) => void }) {
+export function Tema({ onApply }: { onApply: (name: string, css: string) => void }) {
   const toast = useToast();
   const [name, setName] = useState("minha-marca");
   const [primary, setPrimary] = useState("#0f766e");
@@ -18,18 +18,18 @@ export function Sotaque({ onApply }: { onApply: (name: string, css: string) => v
   const slug = slugify(name);
   const out = useMemo(() => generate(primary, accent, scheme), [primary, accent, scheme]);
   const css = toCss(slug, out.roles, scheme);
-  const dtcg = toDtcg(slug, out.roles, scheme, `Sotaque ${name}, gerado a partir de ${primary} e ${accent}.`);
+  const dtcg = toDtcg(slug, out.roles, scheme, `Tema ${name}, gerado a partir de ${primary} e ${accent}.`);
   const passed = out.results.filter((r) => r.pass).length;
   const style = { colorScheme: scheme, ...Object.fromEntries(Object.entries(out.roles).map(([k, v]) => [`--yds-${k.replace(/\./g, "-")}`, v])) } as CSSProperties;
 
   return (
     <div className="v-page">
-      <Heading level={1} size="display" tabIndex={-1} id="v-h1">Crie seu sotaque</Heading>
+      <Heading level={1} size="display" tabIndex={-1} id="v-h1">Crie seu tema</Heading>
       <p className="v-lede">Escolha duas cores da sua marca. O Yorgute DS monta os 30 papéis de cor e ajusta cada um até passar nos mesmos 30 pares de contraste que o build exige. Nada sai daqui sem acessibilidade.</p>
 
       <div className="v-maker">
         <div className="v-maker__form">
-          <Field label="Nome do sotaque" description={`Vai virar data-sotaque="${slug}".`}><TextInput value={name} onChange={(e) => setName(e.target.value)} /></Field>
+          <Field label="Nome do tema" description={`Vai virar data-tema="${slug}".`}><TextInput value={name} onChange={(e) => setName(e.target.value)} /></Field>
           <ColorPicker label="Cor principal" value={primary} onValueChange={setPrimary} description="Botão principal, seleção, marca." />
           <ColorPicker label="Cor de destaque" value={accent} onValueChange={setAccent} description="Chamadas, selos, o amarelinho do Yorgute." />
           <SegmentedControl label="Fundo" showLabel value={scheme} onValueChange={(v) => setScheme(v as Scheme)} options={[{ value: "light", label: "Claro" }, { value: "dark", label: "Escuro" }]} />
@@ -37,10 +37,10 @@ export function Sotaque({ onApply }: { onApply: (name: string, css: string) => v
             <StatusLabel status={passed === out.results.length ? "success" : "danger"} dot>{passed} de {out.results.length} pares de contraste passam</StatusLabel>
             {out.adjusted.length ? <p className="v-muted">Ajustei {out.adjusted.length} papel(éis) pra passar: {out.adjusted.map((k) => k.replace("color.", "")).join(", ")}.</p> : <p className="v-muted">Suas cores passaram de primeira.</p>}
           </div>
-          <Button variant="accent" onClick={() => { startViewTransition(() => onApply(slug, css)); toast.show({ title: `A Vitrine agora fala ${slug}`, description: "Volte pro Yorgute no seletor de sotaque, lá em cima.", status: "success" }); }}>Usar na Vitrine inteira</Button>
+          <Button variant="accent" onClick={() => { startViewTransition(() => onApply(slug, css)); toast.show({ title: `A Vitrine agora fala ${slug}`, description: "Volte pro Yorgute no seletor de tema, lá em cima.", status: "success" }); }}>Usar na Vitrine inteira</Button>
         </div>
 
-        <div className="v-maker__preview yds-theme" style={style} aria-label="Prévia do sotaque" role="group">
+        <div className="v-maker__preview yds-theme" style={style} aria-label="Prévia do tema" role="group">
           <Stack gap={16}>
             <Stack direction="horizontal" justify="between" align="center">
               <UserIdentity handle="ana" name="Ana Souza" meta="há 12 min" />
@@ -76,11 +76,11 @@ export function Sotaque({ onApply }: { onApply: (name: string, css: string) => v
         <TabList aria-label="Formato"><Tab value="css">CSS</Tab><Tab value="dtcg">DTCG (JSON)</Tab><Tab value="contraste">Contraste</Tab></TabList>
         <TabPanel value="css"><Code code={css} label={`${slug}.css`} /></TabPanel>
         <TabPanel value="dtcg">
-          <p className="v-muted">Salve como <code className="v-code-inline">sotaques/{slug}.tokens.json</code> e rode <code className="v-code-inline">npm run tokens</code>: o build confere o contraste de novo.</p>
+          <p className="v-muted">Salve como <code className="v-code-inline">temas/{slug}.tokens.json</code> e rode <code className="v-code-inline">npm run tokens</code>: o build confere o contraste de novo.</p>
           <Code code={dtcg} label={`${slug}.tokens.json`} />
         </TabPanel>
         <TabPanel value="contraste">
-          <Table caption={`Contraste do sotaque ${slug}`} captionHidden>
+          <Table caption={`Contraste do tema ${slug}`} captionHidden>
             <thead><tr><th scope="col">Par</th><th scope="col" className="yds-num">Contraste</th><th scope="col">Resultado</th></tr></thead>
             <tbody>{out.results.map((r) => <tr key={r.label}><td>{r.label}</td><td className="yds-num">{r.ratio.toFixed(2).replace(".", ",")}:1</td><td><StatusLabel status={r.pass ? "success" : "danger"} dot>{r.pass ? `passa (mín. ${String(r.min).replace(".", ",")})` : "não passa"}</StatusLabel></td></tr>)}</tbody>
           </Table>

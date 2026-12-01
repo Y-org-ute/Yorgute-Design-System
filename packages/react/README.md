@@ -1,6 +1,6 @@
 # @yorgute/ds
 
-Os componentes React do Yorgute DS: 88 componentes acessíveis, com textos em português, inglês e espanhol e cinco sotaques de cor.
+Os componentes React do Yorgute DS: 88 componentes acessíveis, com textos em português, inglês e espanhol e cinco temas de cor.
 
 ```bash
 npm i @yorgute/ds
@@ -13,14 +13,14 @@ import "@yorgute/tokens/tokens.css";
 import "@yorgute/ds/styles.css";
 import { YdsProvider, Button } from "@yorgute/ds";
 
-// no <html>: data-sotaque="yorgute" (ou limpo, madrugada, nebulosa, saudade)
+// no <html>: data-tema="yorgute" (ou limpo, madrugada, nebulosa, saudade)
 <YdsProvider locale="pt-BR">
   <Button>Postar</Button>
   <Button variant="accent" href="/espacos">Ver espaços</Button>
 </YdsProvider>
 ```
 
-Pra trocar o sotaque só de uma área, use `ThemeProvider`. Menus, janelas e afins abertos ali dentro herdam o sotaque.
+Pra trocar o tema só de uma área, use `ThemeProvider`. Menus, janelas e afins abertos ali dentro herdam o tema.
 
 ## Ícones
 
@@ -52,7 +52,7 @@ import { HeartIcon } from "@phosphor-icons/react";
 
 ## Acessibilidade
 
-Mirado em WCAG 2.2 AA. Os pares de contraste dos cinco sotaques são medidos no build e o build falha se algum cair. A Vitrine roda o axe-core em cada exemplo.
+Mirado em WCAG 2.2 AA. Os pares de contraste dos cinco temas são medidos no build e o build falha se algum cair. A Vitrine roda o axe-core em cada exemplo.
 
 ## Mais
 

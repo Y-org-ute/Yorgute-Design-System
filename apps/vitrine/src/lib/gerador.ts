@@ -1,4 +1,4 @@
-// Crie seu sotaque: 2 cores viram os 30 papéis, e cada par de contraste da tela é ajustado até passar.
+// Crie seu tema: 2 cores viram os 30 papéis, e cada par de contraste da tela é ajustado até passar.
 import { contrastRatio, fixContrast, hexToRgb, rgbToHex } from "../../../../packages/react/src/utils/color.js";
 import pairs from "../../../../packages/tokens/src/pairs.json";
 
@@ -109,7 +109,7 @@ export function generate(primary: string, accent: string, scheme: Scheme) {
 }
 
 export const toCss = (name: string, r: Roles, scheme: Scheme) =>
-  `[data-sotaque="${name}"] {\n  color-scheme: ${scheme};\n${Object.keys(r).sort().map((k) => `  --yds-${k.replace(/\./g, "-")}: ${r[k]};`).join("\n")}\n}\n`;
+  `[data-tema="${name}"] {\n  color-scheme: ${scheme};\n${Object.keys(r).sort().map((k) => `  --yds-${k.replace(/\./g, "-")}: ${r[k]};`).join("\n")}\n}\n`;
 
 export function toDtcg(name: string, r: Roles, scheme: Scheme, description: string) {
   const color: Record<string, unknown> = { $type: "color" };
@@ -119,5 +119,5 @@ export function toDtcg(name: string, r: Roles, scheme: Scheme, description: stri
     for (const p of path.slice(0, -1)) node = (node[p] ??= {}) as Record<string, unknown>;
     node[path[path.length - 1]] = { $value: { colorSpace: "srgb", components: hexToRgb(hex)!.map((c) => Math.round(c * 10000) / 10000), hex } };
   }
-  return JSON.stringify({ $description: description, $extensions: { "yds.sotaque": { name, colorScheme: scheme, origem: "Crie seu sotaque, na Vitrine do Yorgute DS" } }, color }, null, 2) + "\n";
+  return JSON.stringify({ $description: description, $extensions: { "yds.tema": { name, colorScheme: scheme, origem: "Crie seu tema, na Vitrine do Yorgute DS" } }, color }, null, 2) + "\n";
 }

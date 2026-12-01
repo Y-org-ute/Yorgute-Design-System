@@ -68,14 +68,14 @@ export function Footer_basico() {
   );
 }
 
-/** Sotaque só numa área
-Os overlays abertos ali dentro herdam o sotaque. */
+/** Tema só numa área
+Os overlays abertos ali dentro herdam o tema. */
 export function ThemeProvider_area() {
   return (
     <Stack direction="horizontal" gap={12} wrap>
       {(["madrugada", "saudade"] as const).map((s) => (
-        <ThemeProvider key={s} sotaque={s} style={{ padding: 16, borderRadius: 16 }}>
-          <Menu trigger={<Button variant="neutral">Menu {s}</Button>}><MenuItem>Abre no sotaque {s}</MenuItem></Menu>
+        <ThemeProvider key={s} tema={s} style={{ padding: 16, borderRadius: 16 }}>
+          <Menu trigger={<Button variant="neutral">Menu {s}</Button>}><MenuItem>Abre no tema {s}</MenuItem></Menu>
         </ThemeProvider>
       ))}
     </Stack>

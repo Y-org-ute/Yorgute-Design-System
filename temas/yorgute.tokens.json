@@ -1,7 +1,7 @@
 {
-  "$description": "O sotaque original: lilás, amarelo e contorno preto. Claro.",
+  "$description": "O tema original: lilás, amarelo e contorno preto. Claro.",
   "$extensions": {
-    "yds.sotaque": {
+    "yds.tema": {
       "name": "yorgute",
       "colorScheme": "light",
       "origem": "valores lidos de src/ui/foundations do app Yorgute em 30/11/2026"

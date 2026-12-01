@@ -1,4 +1,4 @@
-/* Button · só tokens --yds-*. O sotaque muda as cores; o componente não sabe qual é. */
+/* Button · só tokens --yds-*. O tema muda as cores; o componente não sabe qual é. */
 .yds-button {
   --yds-button-bg: var(--yds-color-primary-default);
   --yds-button-bg-hover: var(--yds-color-primary-strong);

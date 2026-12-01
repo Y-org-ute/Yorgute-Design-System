@@ -9,7 +9,7 @@ import { categoryOf, CATEGORIES, FORMERLY } from "../lib/categories.js";
 import { checkA11y } from "../lib/axe.js";
 import { useToast } from "../../../../packages/react/src/index.js";
 
-const SOTAQUES = ["página", "limpo", "madrugada", "yorgute", "nebulosa", "saudade"];
+const TEMAS = ["página", "limpo", "madrugada", "yorgute", "nebulosa", "saudade"];
 
 function A11yCheck({ target, deps }: { target: React.RefObject<HTMLDivElement | null>; deps: unknown[] }) {
   const [state, setState] = useState<{ status: "idle" | "running" | "done" | "error"; version?: string; violations?: { id: string; help: string; count: number }[] }>({ status: "idle" });
@@ -40,7 +40,7 @@ function A11yCheck({ target, deps }: { target: React.RefObject<HTMLDivElement | 
 }
 
 function Example({ ex }: { ex: ExampleDoc }) {
-  const [sotaque, setSotaque] = useState("página");
+  const [tema, setTema] = useState("página");
   const stage = useRef<HTMLDivElement>(null);
   const Comp = examples[ex.module]?.[ex.id] as (() => React.ReactElement) | undefined;
   const id = `ex-${ex.id.toLowerCase()}`;
@@ -50,12 +50,12 @@ function Example({ ex }: { ex: ExampleDoc }) {
         <Heading level={3} size="sm" id={id}>{ex.title}</Heading>
         {ex.description ? <p className="v-muted"><Rich text={ex.description} /></p> : null}
       </div>
-      <ThemeProvider sotaque={sotaque === "página" ? undefined : sotaque} className="v-example__stage">
+      <ThemeProvider tema={tema === "página" ? undefined : tema} className="v-example__stage">
         <div ref={stage} className="v-example__inner">{Comp ? createElement(Comp) : null}</div>
       </ThemeProvider>
       <div className="v-example__tools">
-        <SegmentedControl label={`Sotaque do exemplo ${ex.title}`} value={sotaque} onValueChange={setSotaque} options={SOTAQUES.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />
-        <A11yCheck target={stage} deps={[ex.id, sotaque]} />
+        <SegmentedControl label={`Tema do exemplo ${ex.title}`} value={tema} onValueChange={setTema} options={TEMAS.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />
+        <A11yCheck target={stage} deps={[ex.id, tema]} />
       </div>
       <Code code={ex.code} label="Código do exemplo" />
     </section>
@@ -72,7 +72,7 @@ function forAI(p: PageDoc) {
     lines.push("");
   }
   for (const e of p.examples) lines.push(`## Exemplo: ${e.title}`, "", "```tsx", e.code, "```", "");
-  lines.push("Regras: só tokens --yds-*; sotaque via data-sotaque ou ThemeProvider; ícones Phosphor dentro de <Icon>; textos de interface vêm do YdsProvider.");
+  lines.push("Regras: só tokens --yds-*; tema via data-tema ou ThemeProvider; ícones Phosphor dentro de <Icon>; textos de interface vêm do YdsProvider.");
   return lines.join("\n");
 }
 
@@ -140,7 +140,7 @@ export function ComponentPage({ page }: { page: PageDoc }) {
       {page.tokens.length ? (
         <>
           <Heading level={2}>Tokens que ele usa</Heading>
-          <p className="v-muted">Mude o sotaque e esses valores mudam juntos. Nenhuma cor ou medida fica solta no componente.</p>
+          <p className="v-muted">Mude o tema e esses valores mudam juntos. Nenhuma cor ou medida fica solta no componente.</p>
           <ul className="v-tokens">
             {page.tokens.map((t) => <li key={t}>{swatch(t) ? <span className="v-tokens__swatch" style={{ background: `var(${t})` }} aria-hidden="true" /> : null}<code>{t}</code></li>)}
           </ul>

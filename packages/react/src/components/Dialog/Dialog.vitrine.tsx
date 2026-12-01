@@ -100,15 +100,15 @@ export const scenes: Scene[] = [
     ),
   },
   {
-    name: "Sotaque por área",
+    name: "Tema por área",
     render: () => (
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, width: "100%" }}>
         {(["madrugada", "saudade", "nebulosa"] as const).map((s) => (
-          <ThemeProvider key={s} sotaque={s} className="v-theme-box">
+          <ThemeProvider key={s} tema={s} className="v-theme-box">
             <Stack gap={12}>
               <strong style={{ textTransform: "capitalize" }}>{s}</strong>
-              <Menu trigger={<Button variant="neutral">Menu aqui dentro</Button>}><MenuItem>Abre no sotaque {s}</MenuItem></Menu>
-              <Popover trigger={<Button variant="ghost">Popover</Button>} title={`Sotaque ${s}`} description="O overlay herda o sotaque da caixa." />
+              <Menu trigger={<Button variant="neutral">Menu aqui dentro</Button>}><MenuItem>Abre no tema {s}</MenuItem></Menu>
+              <Popover trigger={<Button variant="ghost">Popover</Button>} title={`Tema ${s}`} description="O overlay herda o tema da caixa." />
             </Stack>
           </ThemeProvider>
         ))}

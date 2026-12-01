@@ -17,4 +17,4 @@ Overlays e navegação agora ficam sobre o Base UI (decisão 0005): foco, teclad
 
 ## Testado no navegador
 
-Menu abre, setas navegam e Esc fecha com o foco de volta no botão; a gaveta prende o foco e fecha com Esc; popover, toast, abas no teclado, accordion e paginação funcionando; troca de sotaque e idioma sem recarregar; nenhum erro no console.
+Menu abre, setas navegam e Esc fecha com o foco de volta no botão; a gaveta prende o foco e fecha com Esc; popover, toast, abas no teclado, accordion e paginação funcionando; troca de tema e idioma sem recarregar; nenhum erro no console.

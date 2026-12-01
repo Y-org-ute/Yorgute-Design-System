@@ -1,7 +1,7 @@
 {
   "$description": "O Limpo à noite: preto, cinza e lilás. Escuro.",
   "$extensions": {
-    "yds.sotaque": {
+    "yds.tema": {
       "name": "madrugada",
       "colorScheme": "dark",
       "origem": "valores lidos de src/ui/foundations do app Yorgute em 30/11/2026"

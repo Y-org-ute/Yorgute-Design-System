@@ -1,6 +1,6 @@
-# Sotaques
+# Temas
 
-Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org): os mesmos 30 papéis de cor, com valores diferentes. O build falha se um sotaque tiver papel a mais ou a menos.
+Cada arquivo aqui é um tema em [DTCG 2025.10](https://www.designtokens.org): os mesmos 30 papéis de cor, com valores diferentes. O build falha se um tema tiver papel a mais ou a menos.
 
 | Papel | Pra quê |
 |---|---|
@@ -13,12 +13,12 @@ Cada arquivo aqui é um sotaque em [DTCG 2025.10](https://www.designtokens.org):
 | `feedback.{success,danger,info,disabled}.{bg,fg}` | estados; `fg` é texto e ícone |
 | `feedback.{success,danger,info}.accent` | a cor clara do estado, só de enfeite |
 
-## Criar o sotaque da sua marca
+## Criar o tema da sua marca
 
-Copie `limpo.tokens.json`, troque os valores e o nome em `$extensions.yds.sotaque.name`, e rode `npm run tokens`. O placar em `packages/tokens/dist/contraste.md` diz o que passa AA.
+Copie `limpo.tokens.json`, troque os valores e o nome em `$extensions.yds.tema.name`, e rode `npm run tokens`. O placar em `packages/tokens/dist/contraste.md` diz o que passa AA.
 
-Em breve: `npx yorgute-ds sotaque --cor "#e4572e"` gera tudo a partir de uma cor.
+Em breve: `npx yorgute-ds tema --cor "#e4572e"` gera tudo a partir de uma cor.
 
 ## Contraste
 
-`npm run tokens` mede 30 pares por sotaque (texto 4,5:1, gráfico 3:1) e **falha se algum não passar**. Veja `packages/tokens/dist/contraste.md` e a [decisão 0007](../docs/decisoes/0007-contraste-garantido.md).
+`npm run tokens` mede 30 pares por tema (texto 4,5:1, gráfico 3:1) e **falha se algum não passar**. Veja `packages/tokens/dist/contraste.md` e a [decisão 0007](../docs/decisoes/0007-contraste-garantido.md).

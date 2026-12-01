@@ -1,4 +1,4 @@
-/* Avatar · tamanhos do app (24, 32, 40, 96). Fundo das iniciais vem de 5 papéis do sotaque. */
+/* Avatar · tamanhos do app (24, 32, 40, 96). Fundo das iniciais vem de 5 papéis do tema. */
 .yds-avatar {
   --yds-avatar-size: var(--yds-space-32);
   --yds-avatar-bg: color-mix(in srgb, var(--yds-color-primary-strong) 40%, var(--yds-color-bg-surface));

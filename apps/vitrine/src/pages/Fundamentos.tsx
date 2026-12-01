@@ -3,12 +3,12 @@ import tokens from "../../../../packages/tokens/dist/tokens.json";
 import { hexToRgb, rgbToHex } from "../../../../packages/react/src/utils/color.js";
 import { measure } from "../lib/gerador.js";
 
-type Tokens = { base: Record<string, string>; sotaques: Record<string, { colorScheme: string; description: string; tokens: Record<string, string> }> };
+type Tokens = { base: Record<string, string>; temas: Record<string, { colorScheme: string; description: string; tokens: Record<string, string> }> };
 const T = tokens as Tokens;
-const NAMES = Object.keys(T.sotaques);
-const roles = Object.keys(T.sotaques[NAMES[0]].tokens);
+const NAMES = Object.keys(T.temas);
+const roles = Object.keys(T.temas[NAMES[0]].tokens);
 
-// Cor com alfa (#rrggbbaa) vira sólida sobre a superfície do sotaque, pra medir.
+// Cor com alfa (#rrggbbaa) vira sólida sobre a superfície do tema, pra medir.
 const solid = (hex: string, surface: string) => {
   if (hex.length !== 9) return hex;
   const a = parseInt(hex.slice(7), 16) / 255;
@@ -16,7 +16,7 @@ const solid = (hex: string, surface: string) => {
   return rgbToHex(c.map((x, i) => x * a + s[i] * (1 - a)) as [number, number, number]);
 };
 const solidRoles = (name: string) => {
-  const t = T.sotaques[name].tokens;
+  const t = T.temas[name].tokens;
   return Object.fromEntries(Object.entries(t).map(([k, v]) => [k, solid(v, t["color.bg.surface"])]));
 };
 
@@ -27,17 +27,17 @@ export function Fundamentos() {
   return (
     <div className="v-page">
       <Heading level={1} size="display" tabIndex={-1} id="v-h1">Fundamentos</Heading>
-      <p className="v-lede">Os tokens em DTCG 2025.10: {Object.keys(T.base).length} de base e {roles.length} papéis de cor em cada um dos {NAMES.length} sotaques. Componente nenhum usa valor solto.</p>
+      <p className="v-lede">Os tokens em DTCG 2025.10: {Object.keys(T.base).length} de base e {roles.length} papéis de cor em cada um dos {NAMES.length} temas. Componente nenhum usa valor solto.</p>
       <Tabs defaultValue="cores">
         <TabList aria-label="Fundamentos"><Tab value="cores">Cores</Tab><Tab value="contraste">Contraste</Tab><Tab value="tipo">Tipografia</Tab><Tab value="espaco">Espaço e raio</Tab></TabList>
         <TabPanel value="cores">
-          <Table caption="Papéis de cor por sotaque">
+          <Table caption="Papéis de cor por tema">
             <thead><tr><th scope="col">Papel</th>{NAMES.map((n) => <th key={n} scope="col">{n}</th>)}</tr></thead>
             <tbody>
               {roles.map((r) => (
                 <tr key={r}>
                   <th scope="row"><code className="v-code-inline">--yds-{r.replace(/\./g, "-")}</code></th>
-                  {NAMES.map((n) => { const v = T.sotaques[n].tokens[r]; return <td key={n}><span className="v-swatch" style={{ background: v }} aria-hidden="true" /> <code className="v-type">{v}</code></td>; })}
+                  {NAMES.map((n) => { const v = T.temas[n].tokens[r]; return <td key={n}><span className="v-swatch" style={{ background: v }} aria-hidden="true" /> <code className="v-type">{v}</code></td>; })}
                 </tr>
               ))}
             </tbody>
@@ -50,7 +50,7 @@ export function Fundamentos() {
             return (
               <section key={n} className="v-props">
                 <Heading level={2} size="sm">{n} · {res.filter((r) => r.pass).length} de {res.length} passam</Heading>
-                <Table caption={`Contraste do sotaque ${n}`} captionHidden>
+                <Table caption={`Contraste do tema ${n}`} captionHidden>
                   <thead><tr><th scope="col">Par</th><th scope="col" className="yds-num">Contraste</th><th scope="col">Mínimo</th><th scope="col">Resultado</th></tr></thead>
                   <tbody>{res.map((r) => <tr key={r.label}><td>{r.label}</td><td className="yds-num">{r.ratio.toFixed(2).replace(".", ",")}:1</td><td>{String(r.min).replace(".", ",")}:1</td><td><StatusLabel status={r.pass ? "success" : "danger"} dot>{r.pass ? "passa" : "não passa"}</StatusLabel></td></tr>)}</tbody>
                 </Table>

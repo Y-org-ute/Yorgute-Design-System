@@ -13,7 +13,7 @@ export type ScrollAreaProps = {
 };
 
 /**
- * Área com rolagem própria e barra fininha nos tokens do sotaque. A rolagem continua nativa
+ * Área com rolagem própria e barra fininha nos tokens do tema. A rolagem continua nativa
  * (roda do mouse, toque, teclado), com sombrinha avisando que tem mais conteúdo.
  */
 export function ScrollArea({ children, maxHeight, orientation = "vertical", label, className }: ScrollAreaProps) {

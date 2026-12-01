@@ -25,4 +25,4 @@ Fecha a onda Base. Layout, texto, campos especiais e navegação. Tudo nos token
 
 ## Testado no navegador
 
-Combobox filtra ("ou" → Ouro Preto), Enter escolhe, mostra "Nada encontrado" e a lista abre com a largura do campo; setas trocam o segmentado; digitar 123456 preenche as 6 casas do código; enviar o formulário vazio leva o foco pro resumo e o link de erro leva o foco pro campo; casca no celular com a barra de baixo; sotaques Yorgute e Madrugada; nenhum erro no console.
+Combobox filtra ("ou" → Ouro Preto), Enter escolhe, mostra "Nada encontrado" e a lista abre com a largura do campo; setas trocam o segmentado; digitar 123456 preenche as 6 casas do código; enviar o formulário vazio leva o foco pro resumo e o link de erro leva o foco pro campo; casca no celular com a barra de baixo; temas Yorgute e Madrugada; nenhum erro no console.

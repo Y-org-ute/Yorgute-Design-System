@@ -5,7 +5,7 @@ labels: bug
 ---
 
 **Componente:**
-**Sotaque:** limpo / madrugada / yorgute / nebulosa / saudade
+**Tema:** limpo / madrugada / yorgute / nebulosa / saudade
 **O que aconteceu:**
 **O que era pra acontecer:**
 **Como reproduzir:**

@@ -1,22 +1,22 @@
 # Yorgute DS
 
-> Design system brasileiro, aberto e pronto pra IA. React + tokens DTCG. pt-BR primeiro. Temas se chamam sotaques e trocam com o atributo data-sotaque na raiz.
+> Design system brasileiro, aberto e pronto pra IA. React + tokens DTCG. pt-BR primeiro. Temas trocam com o atributo data-tema na raiz (data-sotaque, o nome antigo, ainda funciona até a 1.0).
 
-Estado: versão 0. Tokens, sotaques e 88 componentes funcionam (onda Base, v1.0, v1.1 e kit social v1.2).
+Estado: versão 0. Tokens, temas e 88 componentes funcionam (onda Base, v1.0, v1.1 e kit social v1.2).
 Componentes (@yorgute/ds): Accordion, Alert, AlertDialog, AppShell, Avatar, AvatarGroup, Badge, Banner, BottomNav, Breadcrumbs, Button, ButtonGroup, Card, Carousel, CharacterCount, Checkbox, Chip, ColorPicker, Combobox, CommandPalette, Composer, ContextMenu, Cover, DateInput, DatePicker, Dialog, Drawer, EmptyState, ErrorSummary, Feed, Field, Fieldset, FileUpload, Footer, Header, Heading, HoverCard, Icon, Image, ImageCropper, InlineEdit, Kbd, Link, List, LiveIndicator, MadeWithYorgute, Marquee, Masonry, Menu, NavList, Notebook, NumberInput, OTPInput, Pagination, PasswordInput, Popover, ProgressBar, Prose, Radio, Rating, ReactionBar, RelativeTime, ScrollArea, SearchInput, SegmentedControl, Select, Separator, Skeleton, SkipLink, Slider, Spinner, SplitLayout, Stack, StatusLabel, Stepper, Switch, Table, Tabs, Tag, TextInput, Textarea, ThemeProvider, Toast, ToggleGroup, Tooltip, Truncate, UserIdentity, VisuallyHidden. Também: SocialText (com Composer), FeedItem, cropImage, contrastRatio, fixContrast.
 Ícones: use Phosphor (@phosphor-icons/react) dentro do componente Icon: <Icon><HeartIcon /></Icon>; ícone sozinho com significado leva label.
 Guias de migração do pacote antigo: docs/migracao/ (button, formularios, mostrar, navegar, estrutura, essencial, completo, social).
 
 ## Comece por aqui
 
-- [README](README.md): o que é, sotaques, estrutura
+- [README](README.md): o que é, temas, estrutura
 - [AGENTS.md](AGENTS.md): regras inegociáveis pra agentes
 - [ROADMAP](ROADMAP.md): o que existe e o que vem
 
 ## Tokens
 
 - [Tokens base](packages/tokens/src/base.tokens.json): espaço, raio, traço, tipografia
-- [Sotaques](sotaques/): limpo (padrão), madrugada, yorgute, nebulosa, saudade
+- [Temas](temas/): limpo (padrão), madrugada, yorgute, nebulosa, saudade
 - Variáveis CSS geradas: prefixo --yds-, por exemplo --yds-color-primary-default, --yds-space-16, --yds-radius-lg
 
 ## Decisões

@@ -85,10 +85,25 @@ test("Stack: gap vira variável do token", () => {
   assert.match(out, /yds-stack--horizontal yds-stack--wrap/);
 });
 
-test("ThemeProvider: sotaque na caixa e idioma pros filhos", () => {
-  const out = html(h(ThemeProvider, { sotaque: "madrugada", locale: "en" }, h(Spinner)));
-  assert.match(out, /data-sotaque="madrugada"/);
+test("ThemeProvider: tema na caixa e idioma pros filhos", () => {
+  const out = html(h(ThemeProvider, { tema: "madrugada", locale: "en" }, h(Spinner)));
+  assert.match(out, /data-tema="madrugada"/);
   assert.match(out, /Loading/);
-  const nested = html(h(YdsProvider, { locale: "es" }, h(ThemeProvider, { sotaque: "saudade" }, h(SkipLink))));
+  const nested = html(h(YdsProvider, { locale: "es" }, h(ThemeProvider, { tema: "saudade" }, h(SkipLink))));
   assert.doesNotMatch(nested, /Pular pro conteúdo/);
+});
+
+test("ThemeProvider: sotaque, o nome antigo, ainda funciona até a 1.0", () => {
+  const out = html(h(ThemeProvider, { sotaque: "nebulosa" }, h(Spinner)));
+  assert.match(out, /data-tema="nebulosa"/);
+  const both = html(h(ThemeProvider, { tema: "limpo", sotaque: "nebulosa" }, h(Spinner)));
+  assert.match(both, /data-tema="limpo"/, "tema ganha do apelido antigo");
+});
+
+test("tokens.css: data-tema e data-sotaque (nome antigo) valem pros 5 temas", async () => {
+  const { readFileSync } = await import("node:fs");
+  const css = readFileSync(new URL("../../tokens/dist/tokens.css", import.meta.url), "utf8");
+  for (const t of ["limpo", "madrugada", "yorgute", "nebulosa", "saudade"]) {
+    assert.match(css, new RegExp(`\\[data-tema="${t}"\\],\\s*\\[data-sotaque="${t}"\\]`));
+  }
 });

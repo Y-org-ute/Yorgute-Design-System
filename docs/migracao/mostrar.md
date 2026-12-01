@@ -6,7 +6,7 @@
 | `Alert linkLabel linkHref` | `Alert action={<Link …/>}` | Qualquer ação, não só link |
 | `Banner variant="cadastre"` etc. | `Banner title actions media tone` | Genérico. Os 3 banners do Yorgute viram exemplos montados com ele |
 | `Toast` (card solto) | `ToastProvider` + `useToast().show({...})` | Fila, tempo, pausa no hover e aviso pro leitor de tela pelo Base UI |
-| `Tag tone variation edgeVariation` | `Tag tone shape` | `shape="flag"` é a bandeirola; tons seguem os papéis do sotaque |
+| `Tag tone variation edgeVariation` | `Tag tone shape` | `shape="flag"` é a bandeirola; tons seguem os papéis do tema |
 | `Chip label` | `Chip>{texto}</Chip>` | `onSelectedChange`; remover com `onRemove` (rótulo "Remover X" no idioma) |
 | `Avatar size="small"…` | `Avatar size="sm" | "md" | "lg" | "xl"` + `name` obrigatório | Sem foto ou foto quebrada: iniciais em cor fixa pelo nome. `decorative` ao lado do nome escrito |
 | `AvatarStack actors` | `AvatarGroup people max label` | O popover com a lista completa volta no lote 3 |

@@ -1,5 +1,5 @@
 {
-  "$description": "Tokens que valem igual em todos os sotaques: espaço, raio, traço e tipografia. Valores lidos do app Yorgute (src/ui/foundations) em 30/11/2026.",
+  "$description": "Tokens que valem igual em todos os temas: espaço, raio, traço e tipografia. Valores lidos do app Yorgute (src/ui/foundations) em 30/11/2026.",
   "space": {
     "$type": "dimension",
     "4": {
