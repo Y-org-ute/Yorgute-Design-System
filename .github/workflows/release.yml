@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      # Publicação confiável (OIDC) precisa do npm 11.5.1 ou mais novo; o Node 22 vem com o 10.
+      # Publicação confiável (OIDC) e fila (npm stage) precisam do npm 11.15 ou mais novo; o Node 22 vem com o 10.
       - run: npm install -g npm@11
       - run: npm ci --no-audit --no-fund
       - run: npm test
@@ -36,10 +36,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Sem changeset pendente: publica o que ainda não está no npm. Sem token:
+      # Sem changeset pendente: põe na fila do npm o que ainda não foi. Sem token:
       # o npm confere pelo OIDC que quem publica é este fluxo, neste repo.
-      - name: Publicar no npm
+      # A versão só vai pro ar quando a Natasha aprova no npmjs.com, com 2FA.
+      - name: Pôr na fila do npm
         if: steps.changesets.outputs.hasChangesets == 'false'
         run: |
-          npm run release
-          git push origin --tags
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm run build
+          ./scripts/stage-publish.sh

@@ -27,7 +27,8 @@ Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable 
 
 - [x] `@yorgute/tokens` e `@yorgute/ds` prontos pro npm: Changesets, changelog, fluxo de publicação no GitHub e teste de instalação num projeto limpo
 - [x] 0.1.0 publicada no npm em 30/11/2026: [`@yorgute/ds`](https://www.npmjs.com/package/@yorgute/ds) e [`@yorgute/tokens`](https://www.npmjs.com/package/@yorgute/tokens)
-- [ ] Publicação confiável (trusted publishing) ligada nos dois pacotes no npm (o fluxo já está pronto)
+- [x] Publicação confiável (trusted publishing) com fila: o GitHub põe na fila do npm e a Natasha aprova com 2FA
+- [ ] Primeira versão pela fila (valida a configuração no npm)
 
 ## Vitrine
 
