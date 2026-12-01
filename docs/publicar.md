@@ -35,8 +35,9 @@ npm login                          # conta com 2FA e acesso à org yorgute
 npm test                           # tokens, contraste e testes
 npm publish -w @yorgute/tokens     # o build roda sozinho antes
 npm publish -w @yorgute/ds
-git tag @yorgute/tokens@X.Y.Z && git tag @yorgute/ds@X.Y.Z
-git push --follow-tags
+git tag -a @yorgute/tokens@X.Y.Z -m "@yorgute/tokens X.Y.Z"
+git tag -a @yorgute/ds@X.Y.Z -m "@yorgute/ds X.Y.Z"
+git push --follow-tags            # só leva tag anotada (-a)
 ```
 
 Foi assim que saiu a 0.1.0, em 30/11/2026.
