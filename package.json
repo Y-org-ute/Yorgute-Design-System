@@ -21,7 +21,7 @@
     "release": "npm run build && changeset publish"
   },
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0"
