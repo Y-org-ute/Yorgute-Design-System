@@ -20,17 +20,26 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      # Publicação confiável (OIDC) precisa do npm 11.5.1 ou mais novo; o Node 22 vem com o 10.
+      - run: npm install -g npm@11
       - run: npm ci --no-audit --no-fund
       - run: npm test
-      - name: PR "Versionar pacotes" ou publicação no npm
+
+      # Com changeset pendente: abre ou atualiza o PR "chore: versionar pacotes".
+      - name: PR de versão
+        id: changesets
         uses: changesets/action@v1
         with:
           version: npm run version-packages
-          publish: npm run release
           title: "chore: versionar pacotes"
           commit: "chore: versionar pacotes"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+
+      # Sem changeset pendente: publica o que ainda não está no npm. Sem token:
+      # o npm confere pelo OIDC que quem publica é este fluxo, neste repo.
+      - name: Publicar no npm
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: |
+          npm run release
+          git push origin --tags

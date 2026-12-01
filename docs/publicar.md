@@ -15,22 +15,31 @@ Tipo de versão, enquanto for 0.x:
 
 ## Configuração, uma vez só
 
-- **Token do npm:** em npmjs.com, Access Tokens, crie um token *Granular* com permissão de escrita só nos pacotes da org `yorgute`. No GitHub, em Settings, Secrets and variables, Actions, crie o secret `NPM_TOKEN` com ele.
-- **PRs pelo GitHub Actions:** em Settings, Actions, General, marque "Allow GitHub Actions to create and approve pull requests". Sem isso, o PR de versão não abre.
+A publicação usa **publicação confiável** (trusted publishing): o npm confere pelo GitHub que quem está publicando é o fluxo `release.yml` deste repo. Não tem token pra guardar nem pra vencer, e cada versão sai com o selo de proveniência.
 
-Depois da primeira versão no ar, dá pra trocar o token por publicação confiável (trusted publishing): no npm, em cada pacote, Settings, Trusted Publisher, aponte pro repo `Y-org-ute/Yorgute-Design-System` e o fluxo `release.yml`. Aí o secret `NPM_TOKEN` pode sair.
+- **No npm**, em cada pacote (`@yorgute/tokens` e `@yorgute/ds`): Settings, Trusted Publisher, GitHub Actions. Organização ou usuário `Y-org-ute`, repositório `Yorgute-Design-System`, arquivo `release.yml`, ambiente em branco.
+- **No GitHub**, em Settings, Actions, General: marque "Allow GitHub Actions to create and approve pull requests". Sem isso, o PR de versão não abre.
+
+Depois de configurar e ver a primeira publicação automática funcionar, dá pra endurecer cada pacote no npm em Settings, Publishing access: "Require two-factor authentication and disallow tokens". Aí só o fluxo do GitHub e você, com 2FA, conseguem publicar.
+
+Não use token com bypass de 2FA: o npm vai desligar a publicação direta com esse tipo de token em janeiro de 2027.
 
 ## Publicar à mão
 
 Se precisar publicar do computador (a primeira versão, por exemplo):
 
+A conta precisa ter 2FA ligada pra publicar (o npm exige desde 2025). Publique um pacote de cada vez, tokens primeiro, porque o `npm publish` pede a confirmação da 2FA no terminal:
+
 ```bash
-npm login                # conta com acesso à org yorgute
-npm test                 # tokens, contraste e testes
-npm run release          # build + publica o que ainda não está no npm
+npm login                          # conta com 2FA e acesso à org yorgute
+npm test                           # tokens, contraste e testes
+npm publish -w @yorgute/tokens     # o build roda sozinho antes
+npm publish -w @yorgute/ds
+git tag @yorgute/tokens@X.Y.Z && git tag @yorgute/ds@X.Y.Z
+git push --follow-tags
 ```
 
-`npm run release` só publica versões que ainda não existem no npm, então rodar de novo não faz mal. Ele também cria as tags `@yorgute/tokens@0.1.0` e `@yorgute/ds@0.1.0`; mande pro GitHub com `git push --follow-tags`.
+Foi assim que saiu a 0.1.0, em 30/11/2026.
 
 ## Conferir antes
 
