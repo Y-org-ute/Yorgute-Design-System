@@ -75,20 +75,21 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .yds-drawer .v-side__scroll { height: auto; }
 
 /* Barra que gruda no topo do miolo quando o título sobe (como no hub antigo) */
-/* Barra da trilha: sempre colada embaixo do header, no topo do miolo */
-.v-subbar {
-  position: sticky; top: var(--v-header-h, 64px); z-index: 30;
+/* Barra da trilha: desce colada no header quando o título da página sai de vista */
+.v-subbar { position: sticky; top: var(--v-header-h, 64px); z-index: 30; height: 0; }
+.v-subbar__bar {
   display: flex; align-items: center; justify-content: space-between; gap: var(--yds-space-16);
   min-height: calc(var(--yds-size-control-md) + var(--yds-space-16));
-  margin-block: calc(var(--yds-space-24) * -1) var(--yds-space-24);
   padding: var(--yds-space-4) var(--yds-space-8) var(--yds-space-4) var(--yds-space-16);
   border: var(--yds-stroke-regular) solid var(--yds-color-border-default); border-top: 0;
   border-radius: 0 0 var(--yds-radius-lg) var(--yds-radius-lg);
   background: linear-gradient(var(--yds-color-bg-hover), var(--yds-color-bg-hover)), var(--yds-color-bg-surface);
   color: var(--yds-color-text-primary);
+  transform: translateY(-120%); opacity: 0; transition: transform 0.2s ease, opacity 0.2s ease;
 }
+.v-subbar[data-stuck] .v-subbar__bar { transform: translateY(0); opacity: 1; }
 .v-subbar .yds-breadcrumbs { min-width: 0; overflow: hidden; }
-.v-subbar__top[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .v-subbar__bar { transition: none; } }
 
 /* Footer: de ponta a ponta, como o do kawe.ski */
 .v-footer { margin-top: var(--yds-space-40); }

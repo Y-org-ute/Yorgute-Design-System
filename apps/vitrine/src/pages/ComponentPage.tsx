@@ -1,6 +1,6 @@
 import { createElement, useEffect, useRef, useState } from "react";
 import {
-  Heading, Tag, Table, Stack, SegmentedControl, ThemeProvider, StatusLabel, Spinner, Link, Button, Card, Icon,
+  Breadcrumbs, Heading, Tag, Table, Stack, SegmentedControl, ThemeProvider, StatusLabel, Spinner, Link, Button, Card, Icon,
 } from "../../../../packages/react/src/index.js";
 import { ArrowLeftIcon, ArrowRightIcon, GithubLogoIcon, SparkleIcon } from "@phosphor-icons/react";
 import examples from "../../.cache/examples.js";
@@ -87,6 +87,7 @@ export function ComponentPage({ page }: { page: PageDoc }) {
   const swatch = (t: string) => t.startsWith("--yds-color-");
   return (
     <article className="v-page">
+      <Breadcrumbs items={[{ label: "Componentes", href: "#componentes" }, { label: cat?.title ?? "", href: `#componentes` }, { label: page.name }]} />
       <header className="v-page__head">
         <Heading level={1} size="display" tabIndex={-1} id="v-h1">{page.name}</Heading>
         <Stack direction="horizontal" gap={8} wrap>

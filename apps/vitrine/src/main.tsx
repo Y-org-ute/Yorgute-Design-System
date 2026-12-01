@@ -123,22 +123,30 @@ function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNaviga
 
 /* A barra que gruda no topo do miolo quando o título da página sobe: trilha e voltar ao topo. */
 function SubBar({ trail }: { trail: { label: string; href?: string }[] }) {
-  // A barra fica sempre colada embaixo do header; o "Topo" só aparece depois de rolar.
-  const [scrolled, setScrolled] = useState(false);
+  // Aparece só depois que o título da página passa por baixo do header (ou depois de 240px, se não tiver título).
+  const [stuck, setStuck] = useState(false);
   useEffect(() => {
     let raf = 0;
-    const check = () => { raf = 0; setScrolled(window.scrollY > 240); };
+    const check = () => {
+      raf = 0;
+      const h1 = document.getElementById("v-h1");
+      const headerH = document.querySelector(".v-header")?.getBoundingClientRect().height ?? 64;
+      setStuck(h1 ? h1.getBoundingClientRect().bottom < headerH : window.scrollY > 240);
+    };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
     check();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+    window.addEventListener("hashchange", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("hashchange", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <div className="v-subbar" data-scrolled={scrolled || undefined}>
-      <Breadcrumbs items={trail} />
-      <Button variant="ghost" className="v-subbar__top" hidden={!scrolled} startIcon={<ArrowUpIcon />} onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("v-h1")?.focus({ preventScroll: true }); }}>
-        Topo
-      </Button>
+    <div className="v-subbar" data-stuck={stuck || undefined} aria-hidden={!stuck} inert={!stuck}>
+      <div className="v-subbar__bar">
+        <Breadcrumbs items={trail} aria-label="Trilha da página, na barra fixa" />
+        <Button variant="ghost" startIcon={<ArrowUpIcon />} onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("v-h1")?.focus({ preventScroll: true }); }}>
+          Topo
+        </Button>
+      </div>
     </div>
   );
 }
