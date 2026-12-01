@@ -2,12 +2,12 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   YdsProvider, ToastProvider, TooltipProvider, AppShell, Header, NavList, Button, Drawer, Footer, CommandPalette, Link, EmptyState,
-  SearchInput, ScrollArea, Accordion, AccordionItem, Menu, MenuItem, MenuGroup, Breadcrumbs, Icon, Kbd,
+  SearchInput, ScrollArea, Accordion, AccordionItem, Menu, MenuItem, MenuGroup, Breadcrumbs, Icon, Kbd, ToggleGroup, Toggle, SegmentedControl,
   type YdsLocale, type Command,
 } from "../../../packages/react/src/index.js";
 import {
   ListIcon, HouseIcon, SquaresFourIcon, SwatchesIcon, PaletteIcon, FlaskIcon, GithubLogoIcon, TranslateIcon, CheckIcon, ArrowUpIcon,
-  CursorClickIcon, TextboxIcon, BellIcon, ImageIcon, CompassIcon, StackIcon, LayoutIcon, UsersThreeIcon, MagnifyingGlassIcon,
+  CursorClickIcon, TextboxIcon, BellIcon, ImageIcon, CompassIcon, StackIcon, LayoutIcon, UsersThreeIcon,
 } from "@phosphor-icons/react";
 import { DOCS, REPO, useRoute, read, save, firstSentence, startViewTransition } from "./lib/site.js";
 import { CATEGORIES, FORMERLY, categoryOf } from "./lib/categories.js";
@@ -59,7 +59,7 @@ const matches = (name: string, q: string) => {
 };
 
 /* A sidebar do hub antigo: caixa fixa, busca no topo e as categorias que abrem e fecham. */
-function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNavigate?: () => void; onOpenPalette: () => void }) {
+function Sidebar({ route, onNavigate, onOpenPalette, inDrawer = false, extra }: { route: string; onNavigate?: () => void; onOpenPalette: () => void; inDrawer?: boolean; extra?: ReactNode }) {
   const current = route.startsWith("c-") ? DOCS.find((d) => `c-${d.slug}` === route) : undefined;
   const currentCat = current ? categoryOf(current.name)?.id : undefined;
   const [query, setQuery] = useState("");
@@ -73,7 +73,7 @@ function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNaviga
   const results = query.trim() ? CATEGORIES.flatMap((c) => c.items.filter((n) => matches(n, query))) : [];
 
   return (
-    <div className="v-side" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) onNavigate?.(); }}>
+    <div className={inDrawer ? "v-side v-side--drawer" : "v-side"} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) onNavigate?.(); }}>
       <div className="v-side__search" role="search">
         <SearchInput
           aria-label="Buscar componente"
@@ -82,11 +82,14 @@ function Sidebar({ route, onNavigate, onOpenPalette }: { route: string; onNaviga
           onChange={(e) => setQuery(e.target.value)}
           onSearch={() => { if (results[0]) { location.hash = link(results[0]).href; setQuery(""); onNavigate?.(); } }}
         />
-        <button type="button" className="v-side__palette" onClick={onOpenPalette} aria-keyshortcuts="Meta+K Control+K">
-          <span className="yds-visually-hidden">Abrir a busca completa</span>
-          <Kbd keys={["⌘", "K"]} />
-        </button>
+        {inDrawer ? null : (
+          <button type="button" className="v-side__palette" onClick={onOpenPalette} aria-keyshortcuts="Meta+K Control+K">
+            <span className="yds-visually-hidden">Abrir a busca completa</span>
+            <Kbd keys={["⌘", "K"]} />
+          </button>
+        )}
       </div>
+      {extra}
       <ScrollArea className="v-side__scroll" label="Navegação da Vitrine">
         <div className="v-side__inner">
           {query.trim() ? (
@@ -219,17 +222,13 @@ function App() {
               <div ref={headerRef} className="v-header">
                 <Header
                   logo={
-                    <span className="v-logo-row">
-                      <Button variant="ghost" className="v-menu-btn" aria-label="Abrir o menu" startIcon={<ListIcon />} onClick={() => setMenu(true)} />
-                      <a href="#inicio" className="v-logo"><span className="v-logo__line"><span className="v-wordmark" role="img" aria-label="Yorgute" /><strong>DS</strong></span><span className="v-logo__sub">Vitrine</span></a>
-                    </span>
+                    <a href="#inicio" className="v-logo"><span className="v-wordmark" role="img" aria-label="Yorgute" /><span className="v-logo__sub">design system</span></a>
                   }
                   actions={
                     <div className="v-actions">
-                      <Button variant="ghost" className="v-search-btn" aria-label="Buscar" startIcon={<MagnifyingGlassIcon />} onClick={() => setPalette(true)} aria-keyshortcuts="Meta+K Control+K" />
                       <Menu
                         align="end"
-                        trigger={<Button variant="neutral" className="v-pick" startIcon={<PaletteIcon />} aria-label={`Tema: ${temaLabel}`}><span className="v-pick__label">{temaLabel}</span></Button>}
+                        trigger={<Button variant="neutral" className="v-pick v-desk" startIcon={<PaletteIcon />} aria-label={`Tema: ${temaLabel}`}><span className="v-pick__label">{temaLabel}</span></Button>}
                       >
                         <MenuGroup label="Tema">
                           {temas.map((t) => (
@@ -241,7 +240,7 @@ function App() {
                       </Menu>
                       <Menu
                         align="end"
-                        trigger={<Button variant="neutral" className="v-pick" startIcon={<TranslateIcon />} aria-label={`Idioma dos componentes: ${idiomaLabel}`}><span className="v-pick__label">{idiomaLabel}</span></Button>}
+                        trigger={<Button variant="neutral" className="v-pick v-desk" startIcon={<TranslateIcon />} aria-label={`Idioma dos componentes: ${idiomaLabel}`}><span className="v-pick__label">{idiomaLabel}</span></Button>}
                       >
                         <MenuGroup label="Idioma dos componentes">
                           {IDIOMAS.map((i) => (
@@ -252,6 +251,7 @@ function App() {
                         </MenuGroup>
                       </Menu>
                       <Button variant="ghost" href={REPO} aria-label="Código no GitHub" startIcon={<GithubLogoIcon />} className="v-gh" />
+                      <Button variant="ghost" className="v-menu-btn" aria-label="Abrir o menu" startIcon={<ListIcon />} onClick={() => setMenu(true)} />
                     </div>
                   }
                 />
@@ -261,7 +261,7 @@ function App() {
             footer={
               <Footer
                 className="v-footer"
-                brand={<><span className="v-footer__logo"><span className="v-wordmark" role="img" aria-label="Yorgute" /><strong>DS</strong></span><span>O design system do Yorgute, aberto pra qualquer produto. Brasileiro, pt-BR primeiro e pronto pra IA.</span><code className="v-footer__cmd">npm i @yorgute/ds</code></>}
+                brand={<><span className="v-footer__logo"><span className="v-wordmark" role="img" aria-label="Yorgute" /><span className="v-logo__sub">design system</span></span><span>O design system do Yorgute, aberto pra qualquer produto. Brasileiro, pt-BR primeiro e pronto pra IA.</span><code className="v-footer__cmd">npm i @yorgute/ds</code></>}
                 columns={[
                   { title: "Comece", links: PAGES.map((p) => ({ label: p.label, href: p.href })) },
                   { title: "O pacote", links: [
@@ -288,8 +288,30 @@ function App() {
             <SubBar trail={trail} />
             {content}
           </AppShell>
-          <Drawer open={menu} onOpenChange={setMenu} side="left" title="Menu">
-            <Sidebar route={route} onNavigate={() => setMenu(false)} onOpenPalette={() => { setMenu(false); setPalette(true); }} />
+          <Drawer open={menu} onOpenChange={setMenu} side="right" title="Menu">
+            <Sidebar
+              inDrawer
+              route={route}
+              onNavigate={() => setMenu(false)}
+              onOpenPalette={() => { setMenu(false); setPalette(true); }}
+              extra={
+                <div className="v-prefs">
+                  <div className="v-prefs__row">
+                    <p className="v-side__title" id="v-prefs-tema">Tema</p>
+                    <ToggleGroup aria-label="Tema" className="v-prefs__temas" value={[tema]} onValueChange={(v) => { if (v[0]) { const t = v[0]; startViewTransition(() => setTema(t)); } }}>
+                      {temas.map((t) => (
+                        <Toggle key={t.value} value={t.value} icon={<span className="v-swatch" data-tema={t.value} aria-hidden="true" />}>{t.label}</Toggle>
+                      ))}
+                    </ToggleGroup>
+                  </div>
+                  <div className="v-prefs__row">
+                    <p className="v-side__title">Idioma dos componentes</p>
+                    <SegmentedControl label="Idioma dos componentes" value={locale} onValueChange={(v) => setLocale(v as YdsLocale)} options={IDIOMAS.map((i) => ({ value: i.value, label: i.label }))} />
+                  </div>
+                  <Button variant="neutral" href={REPO} startIcon={<GithubLogoIcon />}>Código no GitHub</Button>
+                </div>
+              }
+            />
           </Drawer>
           <CommandPalette commands={commands} open={palette} onOpenChange={setPalette} placeholder="Buscar componente ou página" />
         </ToastProvider>
