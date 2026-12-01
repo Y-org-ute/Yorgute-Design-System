@@ -3,7 +3,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 export type IconProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
   /** O SVG. Recomendado: um ícone do Phosphor (`@phosphor-icons/react`), como `<HeartIcon />`. Qualquer SVG funciona. */
   children: ReactNode;
-  /** `sm` 16 · `md` 20 (padrão) · `lg` 24. */
+  /** `sm` 16: ao lado de texto (decisão 0009) · `md` 20 (padrão): ícone sozinho · `lg` 24: destaque. */
   size?: "sm" | "md" | "lg";
   /** Se o ícone sozinho carrega significado, descreva aqui. Sem label, ele é decorativo. */
   label?: string;

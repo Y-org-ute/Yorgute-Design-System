@@ -5,5 +5,6 @@
 .yds-toggle[data-pressed] { background: var(--yds-color-primary-soft); border-color: var(--yds-color-primary-mark); box-shadow: inset 0 calc(var(--yds-stroke-regular) * -1) 0 var(--yds-color-primary-mark); }
 .yds-toggle:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-stroke-thin); }
 .yds-toggle[data-disabled] { color: var(--yds-color-feedback-disabled-fg); cursor: not-allowed; }
-.yds-toggle__icon { display: inline-grid; width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
+.yds-toggle__icon { display: inline-grid; width: var(--yds-size-icon-sm); height: var(--yds-size-icon-sm); }
+.yds-toggle--icon .yds-toggle__icon { width: var(--yds-size-icon-md); height: var(--yds-size-icon-md); }
 .yds-toggle__icon > svg { width: 100%; height: 100%; }
