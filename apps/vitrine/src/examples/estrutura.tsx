@@ -22,7 +22,7 @@ export function AppShell_basico() {
 
 /** Topo do site */
 export function Header_basico() {
-  return <Header logo={<strong>Yorgute</strong>} nav={<Link href="#buscar">Buscar</Link>} actions={<Button>Entrar</Button>} sticky={false} />;
+  return <Header logo={<strong>Logo</strong>} nav={<Link href="#buscar">Buscar</Link>} actions={<Button>Entrar</Button>} sticky={false} />;
 }
 
 /** Conteúdo com lateral

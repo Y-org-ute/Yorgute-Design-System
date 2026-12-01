@@ -63,7 +63,22 @@ function Sidebar({ route, onNavigate, onOpenPalette, inDrawer = false, extra }: 
   const currentCat = current ? categoryOf(current.name)?.id : undefined;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<string[]>(() => (currentCat ? [currentCat] : []));
-  useEffect(() => { if (currentCat) setOpen((o) => (o.includes(currentCat) ? o : [...o, currentCat])); }, [currentCat]);
+  const side = useRef<HTMLDivElement>(null);
+  // Ao entrar num componente de outro grupo: fecha os outros, abre só o dele e rola o menu até o topo do grupo.
+  useEffect(() => {
+    if (!currentCat) return;
+    setOpen([currentCat]);
+    const t = window.setTimeout(() => {
+      const root = side.current;
+      const vp = root?.querySelector<HTMLElement>(".yds-scroll__viewport");
+      const item = root?.querySelector<HTMLElement>(`[data-cat="${currentCat}"]`);
+      if (!vp || !item) return;
+      const top = item.getBoundingClientRect().top - vp.getBoundingClientRect().top + vp.scrollTop;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      vp.scrollTo({ top: Math.max(0, top - 8), behavior: reduce ? "auto" : "smooth" });
+    }, 260); // depois da sanfona terminar de fechar e abrir
+    return () => window.clearTimeout(t);
+  }, [currentCat]);
 
   const link = (name: string) => {
     const d = DOCS.find((x) => x.name === name)!;
@@ -72,7 +87,7 @@ function Sidebar({ route, onNavigate, onOpenPalette, inDrawer = false, extra }: 
   const results = query.trim() ? CATEGORIES.flatMap((c) => c.items.filter((n) => matches(n, query))) : [];
 
   return (
-    <div className={inDrawer ? "v-side v-side--drawer" : "v-side"} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) onNavigate?.(); }}>
+    <div ref={side} className={inDrawer ? "v-side v-side--drawer" : "v-side"} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) onNavigate?.(); }}>
       <div className="v-side__search" role="search">
         <SearchInput
           aria-label="Buscar componente"
@@ -107,6 +122,7 @@ function Sidebar({ route, onNavigate, onOpenPalette, inDrawer = false, extra }: 
                     <AccordionItem
                       key={c.id}
                       value={c.id}
+                      data-cat={c.id}
                       headingLevel={2}
                       title={<span className="v-side__cat"><Icon size="sm">{CAT_ICON[c.id]}</Icon>{c.title}<span className="v-side__count">{c.items.length}</span></span>}
                     >
