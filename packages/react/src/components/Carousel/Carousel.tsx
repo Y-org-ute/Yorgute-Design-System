@@ -13,7 +13,7 @@ export type CarouselProps = {
 };
 
 /**
- * Fila de slides que rola de lado: arraste, rolagem de trackpad ou os botões. Sem autoplay de propósito
+ * Fila de slides que rola de lado: arraste, rolagem de trackpad, as setas ou as bolinhas. Sem autoplay de propósito
  * (movimento sozinho atrapalha quem lê devagar). Cada slide se anuncia como "2 de 5".
  */
 export function Carousel({ label, children, perView = 1, className }: CarouselProps) {
@@ -21,20 +21,33 @@ export function Carousel({ label, children, perView = 1, className }: CarouselPr
   const track = useRef<HTMLDivElement>(null);
   const slides = Children.toArray(children);
   const [edge, setEdge] = useState({ start: true, end: slides.length <= perView });
+  const [active, setActive] = useState(0);
+  // Quantas paradas a fila tem: com 2 por vez e 4 slides, são 3 (1-2, 2-3, 3-4).
+  const stops = Math.max(1, slides.length - Math.floor(perView) + 1);
+  const stepOf = (el: HTMLDivElement) => {
+    const slide = el.querySelector<HTMLElement>(".yds-carousel__slide");
+    return slide ? slide.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || "0") : el.clientWidth;
+  };
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
     const max = el.scrollWidth - el.clientWidth;
-    setEdge({ start: Math.abs(el.scrollLeft) < 4, end: Math.abs(el.scrollLeft) > max - 4 });
-  }, []);
+    const left = Math.abs(el.scrollLeft);
+    setEdge({ start: left < 4, end: left > max - 4 });
+    setActive(left > max - 4 ? stops - 1 : Math.round(left / stepOf(el)));
+  }, [stops]);
   useEffect(() => { update(); }, [update, slides.length]);
+  const behavior = (): ScrollBehavior => (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
   const go = (dir: 1 | -1) => {
     const el = track.current;
     if (!el) return;
-    const slide = el.querySelector<HTMLElement>(".yds-carousel__slide");
-    const step = slide ? slide.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || "0") : el.clientWidth;
-    const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
+    el.scrollBy({ left: dir * stepOf(el), behavior: behavior() });
+  };
+  const goTo = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    el.scrollTo({ left: (rtl ? -1 : 1) * i * stepOf(el), behavior: behavior() });
   };
   return (
     <section aria-roledescription={messages.carousel} aria-label={label} className={["yds-carousel", className].filter(Boolean).join(" ")} style={{ ["--yds-carousel-per-view" as string]: perView }}>
@@ -45,6 +58,11 @@ export function Carousel({ label, children, perView = 1, className }: CarouselPr
       </div>
       {slides.length > perView ? (
         <div className="yds-carousel__controls">
+          <div className="yds-carousel__dots">
+            {Array.from({ length: stops }, (_, i) => (
+              <button key={i} type="button" className="yds-carousel__dot" aria-label={messages.goToSlide(i + 1)} aria-current={i === active ? "true" : undefined} onClick={() => goTo(i)} />
+            ))}
+          </div>
           <button type="button" className="yds-carousel__button" aria-label={messages.previousSlide} onClick={() => go(-1)} disabled={edge.start}><ChevronLeftIcon /></button>
           <button type="button" className="yds-carousel__button" aria-label={messages.nextSlide} onClick={() => go(1)} disabled={edge.end}><ChevronRightIcon /></button>
         </div>

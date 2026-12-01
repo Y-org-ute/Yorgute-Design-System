@@ -80,10 +80,11 @@ test("FileUpload: input nativo dentro do rótulo, ligado ao Field", () => {
   assert.match(out, /Escolher arquivo/);
 });
 
-test("DatePicker: input nativo de data com ícone decorativo", () => {
+test("DatePicker: input nativo de data e um ícone só, que abre o seletor", () => {
   const out = html(h(DatePicker, { min: "2026-01-01" }));
   assert.match(out, /type="date"/);
   assert.match(out, /min="2026-01-01"/);
+  assert.match(out, /<button type="button" class="yds-control__icon yds-date__trigger" tabindex="-1" aria-label="Abrir o seletor"/);
   assert.match(html(h(DatePicker, { kind: "time" })), /type="time"/);
 });
 

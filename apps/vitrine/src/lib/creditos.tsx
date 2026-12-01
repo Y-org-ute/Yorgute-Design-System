@@ -22,6 +22,7 @@ export const FOTOS_POR_PAGINA: Record<string, string[]> = {
   Cover: ["surf"],
   Card: ["bh"],
   Masonry: ["bh", "niemeyer", "surf", "duda"],
+  Carousel: ["surf", "bh", "niemeyer", "duda"],
   ImageCropper: ["ana"],
   Notebook: ["surf"],
 };

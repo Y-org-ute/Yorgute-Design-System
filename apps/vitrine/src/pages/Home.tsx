@@ -1,10 +1,17 @@
 import { useState } from "react";
 import {
-  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, Kbd,
+  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, Kbd, MadeWithYorgute,
 } from "../../../../packages/react/src/index.js";
 import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, CheckCircleIcon } from "@phosphor-icons/react";
 import { CATEGORIES } from "../lib/categories.js";
 import { DOCS, Code, firstSentence, startViewTransition } from "../lib/site.js";
+
+/** O selo em HTML puro, pra quem não usa o DS: cores fixas de propósito, porque ali não tem token. */
+const SELO_HTML = `<a href="https://ds.yorgute.com" target="_blank" rel="noopener"
+  style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid #151515;border-radius:999px;background:#fff;color:#151515;font:500 13px/1.4 system-ui,sans-serif;text-decoration:none">
+  <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#fbbf0e"></span>
+  Feito com <strong>Yorgute DS</strong>
+</a>`;
 
 const TEMAS = [
   { id: "yorgute", label: "Yorgute", desc: "lilás, amarelo e contorno preto" },
@@ -82,7 +89,25 @@ export function Home({ tema, setTema }: { tema: string; setTema: (s: string) => 
           <Code label="Instalar" code={`npm i @yorgute/ds @yorgute/tokens @phosphor-icons/react`} />
           <Code label="Usar" code={`import "@yorgute/tokens/tokens.css";\nimport "@yorgute/ds/styles.css";\nimport { ThemeProvider, Button } from "@yorgute/ds";\n\n<ThemeProvider tema="yorgute" locale="pt-BR" global>\n  <Button>Publicar</Button>\n</ThemeProvider>`} />
         </div>
-        <p className="v-muted">Ainda não está no npm: a versão 0.1.0 sai em breve. Enquanto isso, clone o repositório e rode <Kbd>npm run play</Kbd>.</p>
+        <p className="v-muted">Os dois pacotes estão no npm: <a href="https://www.npmjs.com/package/@yorgute/ds">@yorgute/ds</a> e <a href="https://www.npmjs.com/package/@yorgute/tokens">@yorgute/tokens</a>. Pra mexer no código, clone o repositório e rode <Kbd>npm run play</Kbd>.</p>
+      </section>
+
+      <section className="v-band" aria-labelledby="v-selo">
+        <Heading level={2} id="v-selo">Mostre que usa</Heading>
+        <p className="v-muted v-band__lede">Usou o Yorgute DS? Coloque o selo no rodapé. A licença MIT não obriga, mas é o jeito mais simples de dar crédito e de mais gente chegar no projeto.</p>
+        <div className="v-selo">
+          <Stack direction="horizontal" gap={16} align="center" wrap>
+            <MadeWithYorgute />
+            <MadeWithYorgute variant="filled" />
+          </Stack>
+          <div className="v-start">
+            <Code label="Com o DS (React)" code={`import { MadeWithYorgute } from "@yorgute/ds";
+
+<MadeWithYorgute />
+<MadeWithYorgute variant="filled" />`} />
+            <Code label="Sem o DS (HTML)" code={SELO_HTML} />
+          </div>
+        </div>
       </section>
 
       <section className="v-band">

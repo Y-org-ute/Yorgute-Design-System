@@ -52,7 +52,8 @@ function Example({ ex }: { ex: ExampleDoc }) {
         {ex.description ? <p className="v-muted"><Rich text={ex.description} /></p> : null}
       </div>
       <ThemeProvider tema={tema === "página" ? undefined : tema} className="v-example__stage">
-        <div ref={stage} className="v-example__inner">{Comp ? createElement(Comp) : null}</div>
+        {/* Link de exemplo é de mentira: o clique não sai da página (e não cai num "#recados" que não existe) */}
+        <div ref={stage} className="v-example__inner" onClickCapture={(e) => { if ((e.target as Element).closest?.("a[href]")) e.preventDefault(); }}>{Comp ? createElement(Comp) : null}</div>
       </ThemeProvider>
       <div className="v-example__tools">
         <SegmentedControl label={`Tema do exemplo ${ex.title}`} value={tema} onValueChange={setTema} options={TEMAS.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />

@@ -1,5 +1,5 @@
 import {
-  AppShell, Header, SplitLayout, Stack, Separator, Footer, ThemeProvider, VisuallyHidden, MadeWithYorgute, NavList, Heading, Button, Link, Avatar, Menu, MenuItem,
+  AppShell, Header, SplitLayout, Stack, Separator, Footer, ThemeProvider, VisuallyHidden, MadeWithYorgute, NavList, Heading, Button, Link, Avatar, Menu, MenuItem, Card,
 } from "../../../../packages/react/src/index.js";
 import { HouseIcon, ChatCircleIcon } from "@phosphor-icons/react";
 
@@ -26,11 +26,11 @@ export function Header_basico() {
 }
 
 /** Conteúdo com lateral
-Empilha quando o próprio container fica estreito. */
+O `children` vai na coluna larga e o `aside` na lateral. Quando o próprio container fica estreito, a lateral desce pra baixo do conteúdo. */
 export function SplitLayout_basico() {
   return (
-    <SplitLayout aside={<p style={{ margin: 0 }}>Regras do espaço, membros e links.</p>}>
-      <p style={{ margin: 0 }}>Recados do Surf BH aparecem aqui.</p>
+    <SplitLayout aside={<Card eyebrow="aside · a lateral" title="Sobre o espaço">Regras, membros e links do Surf BH.</Card>}>
+      <Card eyebrow="children · o conteúdo" title="Recados">Os recados do Surf BH aparecem aqui, na coluna larga.</Card>
     </SplitLayout>
   );
 }

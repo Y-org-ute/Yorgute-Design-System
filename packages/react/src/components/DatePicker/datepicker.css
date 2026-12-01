@@ -1,3 +1,7 @@
 .yds-date__input { font-variant-numeric: tabular-nums; }
-.yds-date__input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; }
-.yds-date__input::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+.yds-date__input::-webkit-calendar-picker-indicator { display: none; }
+.yds-date__trigger { padding: 0; border: 0; border-radius: var(--yds-radius-sm); background: none; cursor: pointer; }
+.yds-date__trigger:hover:not(:disabled) { color: var(--yds-color-text-primary); }
+.yds-date__trigger:disabled { cursor: not-allowed; }
+/* No Firefox o botão do calendário é do próprio campo e não dá pra esconder: aí some o nosso */
+@supports (-moz-appearance: none) { .yds-date__trigger { display: none; } }
