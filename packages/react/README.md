@@ -1,5 +1,7 @@
 # @yorgute/ds
 
+[![npm](https://img.shields.io/npm/v/@yorgute/ds?label=npm&color=6d47c0)](https://www.npmjs.com/package/@yorgute/ds) [![CI](https://github.com/Y-org-ute/Yorgute-Design-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Y-org-ute/Yorgute-Design-System/actions/workflows/ci.yml) [![Vulnerabilidades conhecidas](https://snyk.io/test/npm/@yorgute/ds/badge.svg)](https://snyk.io/test/npm/@yorgute/ds) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-151515)](https://github.com/Y-org-ute/Yorgute-Design-System/blob/main/LICENSE)
+
 Os componentes React do Yorgute DS: 88 componentes acessíveis, com textos em português, inglês e espanhol e cinco temas de cor.
 
 ```bash
@@ -56,7 +58,8 @@ Mirado em WCAG 2.2 AA. Os pares de contraste dos cinco temas são medidos no bui
 
 ## Mais
 
-- [Repositório, Vitrine e guias de migração](https://github.com/Y-org-ute/Yorgute-Design-System)
+- [Vitrine: uma página por componente, com exemplos vivos](https://ds.yorgute.com)
+- [Repositório e guias de migração](https://github.com/Y-org-ute/Yorgute-Design-System)
 - [Changelog](./CHANGELOG.md)
 
 Licença MIT. O nome e a marca Yorgute têm regras próprias: veja `MARCA.md` no repositório.

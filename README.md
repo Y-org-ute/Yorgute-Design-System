@@ -1,8 +1,10 @@
 # Yorgute DS
 
+[![npm](https://img.shields.io/npm/v/@yorgute/ds?label=npm&color=6d47c0)](https://www.npmjs.com/package/@yorgute/ds) [![CI](https://github.com/Y-org-ute/Yorgute-Design-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Y-org-ute/Yorgute-Design-System/actions/workflows/ci.yml) [![Vulnerabilidades conhecidas](https://snyk.io/test/github/Y-org-ute/Yorgute-Design-System/badge.svg)](https://snyk.io/test/github/Y-org-ute/Yorgute-Design-System) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-151515)](https://github.com/Y-org-ute/Yorgute-Design-System/blob/main/LICENSE)
+
 **O design system do [Yorgute](https://yorgute.com), aberto pra qualquer produto.** Brasileiro, pt-BR primeiro e pronto pra IA. É o mesmo sistema que roda o Yorgute, uma rede social sem algoritmo de engajamento, agora com temas pra vestir qualquer marca.
 
-> 🚧 **Versão 0.1.** Tokens em DTCG, os 5 temas e 88 componentes (onda Base, v1.0 essencial, v1.1 completo e v1.2 kit social). Falta pôr a Vitrine num endereço público (veja o [ROADMAP](./ROADMAP.md)).
+> 🚧 **Versão 0.** Tokens em DTCG, os 5 temas e 88 componentes (onda Base, v1.0 essencial, v1.1 completo e v1.2 kit social). Docs e exemplos vivos na [Vitrine](https://ds.yorgute.com); o que vem a seguir está no [ROADMAP](./ROADMAP.md).
 
 ```bash
 npm i @yorgute/ds
