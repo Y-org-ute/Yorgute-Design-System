@@ -1,6 +1,6 @@
 {
   "name": "@yorgute/ds",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Componentes React do Yorgute DS.",
   "keywords": [
     "design-system",
@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@yorgute/tokens": "^0.2.0"
+    "@yorgute/tokens": "^0.3.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
