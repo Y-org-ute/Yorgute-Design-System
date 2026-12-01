@@ -132,12 +132,48 @@ export function SegmentedControl_basico() {
   return <SegmentedControl label="Ver espaços como" showLabel options={[{ value: "grade", label: "Grade" }, { value: "lista", label: "Lista" }]} />;
 }
 
-/** Grupo de campos */
+/** Grupo de campos
+O título vira o `<legend>`: o leitor de tela anuncia "Endereço" ao entrar em qualquer campo do grupo. */
 export function Fieldset_basico() {
   return (
-    <Fieldset legend="Privacidade" description="Quem pode ver o que você posta.">
-      <Checkbox defaultChecked>Amizades veem meus recados</Checkbox>
-      <Checkbox>Aparecer na busca</Checkbox>
+    <Fieldset legend="Endereço" description="Só a cidade aparece no seu perfil." style={{ maxWidth: 420 }}>
+      <Field label="CEP"><TextInput inputMode="numeric" autoComplete="postal-code" placeholder="30140-000" /></Field>
+      <Stack direction="horizontal" gap={12} wrap>
+        <Field label="Cidade"><TextInput autoComplete="address-level2" defaultValue="Belo Horizonte" /></Field>
+        <Field label="Estado">
+          <Select defaultValue="MG" options={[{ value: "MG", label: "Minas Gerais" }, { value: "SP", label: "São Paulo" }, { value: "RJ", label: "Rio de Janeiro" }, { value: "BA", label: "Bahia" }]} />
+        </Field>
+      </Stack>
+    </Fieldset>
+  );
+}
+
+/** Desligar o grupo inteiro
+Com `disabled`, todos os campos de dentro desligam juntos, sem passar a prop um por um. */
+export function Fieldset_desligado() {
+  const [privada, setPrivada] = useState(true);
+  return (
+    <Stack gap={16} style={{ maxWidth: 420 }}>
+      <Switch checked={privada} onCheckedChange={setPrivada}>Conta privada</Switch>
+      <Fieldset legend="Quem pode ver" description={privada ? "Desligado: com a conta privada, só amizades veem." : "Escolha o que fica público."} disabled={privada}>
+        <Checkbox defaultChecked>Recados no meu perfil</Checkbox>
+        <Checkbox>Aparecer na busca</Checkbox>
+        <Checkbox>Mostrar meus espaços</Checkbox>
+      </Fieldset>
+    </Stack>
+  );
+}
+
+/** Erro do grupo
+Quando a regra é do conjunto, o erro fica no Fieldset, não num campo só. */
+export function Fieldset_erro() {
+  const [marcados, setMarcados] = useState<string[]>([]);
+  const toggle = (v: string, on: boolean) => setMarcados((m) => (on ? [...m, v] : m.filter((x) => x !== v)));
+  return (
+    <Fieldset legend="Avisos por email" description="Escolha pelo menos um." error={marcados.length ? undefined : "Escolha pelo menos um aviso."} style={{ maxWidth: 420 }}>
+      <Checkbox onCheckedChange={(on) => toggle("recados", on)}>Recados novos</Checkbox>
+      <Checkbox onCheckedChange={(on) => toggle("amizades", on)}>Pedidos de amizade</Checkbox>
+      <Checkbox onCheckedChange={(on) => toggle("novidades", on)}>Novidades do Yorgute</Checkbox>
     </Fieldset>
   );
 }
