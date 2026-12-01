@@ -138,12 +138,12 @@ export function Fieldset_basico() {
   return (
     <Fieldset legend="Endereço" description="Só a cidade aparece no seu perfil." style={{ maxWidth: 420 }}>
       <Field label="CEP"><TextInput inputMode="numeric" autoComplete="postal-code" placeholder="30140-000" /></Field>
-      <Stack direction="horizontal" gap={12} wrap>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
         <Field label="Cidade"><TextInput autoComplete="address-level2" defaultValue="Belo Horizonte" /></Field>
         <Field label="Estado">
           <Select defaultValue="MG" options={[{ value: "MG", label: "Minas Gerais" }, { value: "SP", label: "São Paulo" }, { value: "RJ", label: "Rio de Janeiro" }, { value: "BA", label: "Bahia" }]} />
         </Field>
-      </Stack>
+      </div>
     </Fieldset>
   );
 }
