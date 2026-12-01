@@ -1,6 +1,13 @@
 /* Vitrine do Yorgute DS · só tokens do DS. */
 body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-text-primary); font-family: var(--yds-font-family-text); }
 .v-muted { color: var(--yds-color-text-secondary); }
+/* De onde vêm os ícones e as fotos */
+.v-credit { display: flex; gap: var(--yds-space-12); align-items: flex-start; max-width: 68ch; padding: var(--yds-space-12) var(--yds-space-16); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-lg); background: var(--yds-color-accent-soft); color: var(--yds-color-text-primary); font-size: var(--yds-font-size-control); line-height: 1.5; }
+.v-credit p { margin: 0; }
+.v-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.v-credit code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+.v-credit__mark { display: inline-grid; flex-shrink: 0; width: var(--yds-space-24); height: var(--yds-space-24); margin-top: 1px; }
+.v-credit__mark > svg { width: 100%; height: 100%; }
 .v-lede { margin: 0; max-width: 68ch; font-size: calc(var(--yds-font-size-text) + 2px); line-height: 1.55; color: var(--yds-color-text-secondary); }
 .v-code-inline { padding: 0.1em 0.35em; border-radius: var(--yds-radius-sm); background: var(--yds-color-bg-hover); font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .v-type { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--yds-font-size-label); color: var(--yds-color-text-secondary); overflow-wrap: anywhere; }
@@ -117,7 +124,7 @@ body { margin: 0; background: var(--yds-color-bg-base); color: var(--yds-color-t
 .v-codeblock { min-width: 0; border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-lg); background: var(--yds-color-bg-surface); overflow: hidden; }
 .v-codeblock__bar { display: flex; align-items: center; gap: var(--yds-space-8); padding: var(--yds-space-4) var(--yds-space-4) var(--yds-space-4) var(--yds-space-16); border-bottom: var(--yds-stroke-thin) solid var(--yds-color-border-default); }
 .v-codeblock__label { margin-inline-end: auto; font-size: var(--yds-font-size-label); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-secondary); }
-.v-codeblock__pre { margin: 0; padding: var(--yds-space-16); overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--yds-font-size-label); line-height: 1.6; tab-size: 2; }
+.v-codeblock__pre { margin: 0; padding: var(--yds-space-16); white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--yds-font-size-label); line-height: 1.6; tab-size: 2; }
 .v-codeblock__pre:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: calc(var(--yds-stroke-regular) * -1); }
 .v-tk-t { color: var(--yds-color-feedback-info-fg); font-weight: var(--yds-font-weight-bold); }
 .v-tk-a { color: var(--yds-color-text-secondary); }

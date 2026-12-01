@@ -6,7 +6,6 @@ import {
 import { HouseIcon, WavesIcon, BookOpenIcon } from "@phosphor-icons/react";
 
 const pessoas = [{ handle: "ana", name: "Ana Souza" }, { handle: "bia", name: "Bia Lima" }, { handle: "caio", name: "Caio Reis" }];
-const foto = (a: string, b: string, h = 600) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="${h}"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="${h}" fill="url(#g)"/></svg>`)}`;
 
 /** Feed com posts
 Page Down e Page Up pulam de post em post. */
@@ -78,18 +77,23 @@ export function Notebook_basico() {
         { id: "a", icon: <HouseIcon />, label: "Mora em Belo Horizonte" },
         { id: "b", icon: <WavesIcon />, label: "Surfa desde 2019", highlight: true },
         { id: "c", icon: <BookOpenIcon />, label: "Lendo Torto Arado" },
-      ]} photo={{ src: foto("#2f6ea0", "#ffd23f"), alt: "Ana segurando a prancha" }} photoCaption="Itacaré, 2025" />
+      ]} photo={{ src: "https://images.unsplash.com/photo-1737794262048-6fbae5b71e79?w=800&q=80&auto=format&fit=crop", alt: "Surfista pegando uma onda" }} photoCaption="Itacaré, 2025" />
     </div>
   );
 }
 
 /** Mural na ordem certa */
 export function Masonry_basico() {
-  const fotos = [["#7b2ff7", "#ffd23f", 420], ["#2f6ea0", "#9db2d3", 300], ["#cb037b", "#ffd5ee", 500], ["#2fa074", "#d8f0e6", 340]] as const;
+  const fotos = [
+    ["https://images.unsplash.com/photo-1718978618987-e51a1e21e262?w=480&q=80&auto=format&fit=crop", "Belo Horizonte com a serra ao fundo"],
+    ["https://images.unsplash.com/photo-1564369499298-342280a99c44?w=480&q=80&auto=format&fit=crop", "Ipê rosa na frente do Edifício Niemeyer"],
+    ["https://images.unsplash.com/photo-1737794262048-6fbae5b71e79?w=480&q=80&auto=format&fit=crop", "Surfista pegando uma onda"],
+    ["https://images.unsplash.com/photo-1542596594-b47fea509622?w=480&q=80&auto=format&fit=crop", "Duda sorrindo de braços abertos"],
+  ] as const;
   return (
     <div style={{ width: "100%" }}>
       <Masonry label="Fotos" minColumnWidth={160} gap={12}>
-        {fotos.map(([a, b, h], i) => <img key={i} src={foto(a, b, h)} alt={`Foto ${i + 1}`} style={{ display: "block", width: "100%", borderRadius: 12 }} />)}
+        {fotos.map(([src, alt]) => <img key={src} src={src} alt={alt} loading="lazy" style={{ display: "block", width: "100%", borderRadius: 12 }} />)}
       </Masonry>
     </div>
   );
@@ -121,5 +125,5 @@ export function InlineEdit_basico() {
 
 /** Enquadrar a foto de perfil */
 export function ImageCropper_basico() {
-  return <ImageCropper src={foto("#7b2ff7", "#ffd23f")} alt="Sua foto de perfil" size={240} />;
+  return <ImageCropper src="https://images.unsplash.com/photo-1621130668430-e7794ba3d9dd?w=800&q=80&auto=format&fit=crop" alt="Sua foto de perfil" size={240} />;
 }
