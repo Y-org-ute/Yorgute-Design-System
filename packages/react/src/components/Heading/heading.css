@@ -1,4 +1,4 @@
-.yds-heading { margin: 0; font-family: var(--yds-font-family-display); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-primary); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.yds-heading { margin: 0; font-family: var(--yds-font-family-display); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-primary); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; }
 .yds-heading--display { font-size: calc(var(--yds-font-size-heading-lg) * 1.5); font-weight: var(--yds-font-weight-heavy); line-height: 1.05; }
 .yds-heading--lg { font-size: var(--yds-font-size-heading-lg); }
 .yds-heading--md { font-size: var(--yds-font-size-heading-sm); }

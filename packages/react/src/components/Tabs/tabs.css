@@ -1,5 +1,5 @@
 /* Tabs · sublinhado que desliza (Indicator do Base UI expõe --active-tab-*). */
-.yds-tabs { display: grid; gap: var(--yds-space-16); min-width: 0; font-family: var(--yds-font-family-text); }
+.yds-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--yds-space-16); min-width: 0; font-family: var(--yds-font-family-text); }
 .yds-tabs__list {
   position: relative;
   display: flex;
@@ -39,3 +39,4 @@
 }
 .yds-tabs__panel:focus-visible { outline: var(--yds-stroke-regular) solid var(--yds-color-text-primary); outline-offset: var(--yds-space-4); border-radius: var(--yds-radius-sm); }
 @media (prefers-reduced-motion: reduce) { .yds-tabs__indicator { transition: none; } }
+.yds-tabs__panel { min-width: 0; }

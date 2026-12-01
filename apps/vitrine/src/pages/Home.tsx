@@ -1,0 +1,121 @@
+import { useState } from "react";
+import {
+  Heading, Button, Stack, Card, Tag, UserIdentity, SocialText, ReactionBar, RelativeTime, Switch, SegmentedControl, ProgressBar, Badge, Icon, Avatar, LiveIndicator, Alert, Kbd,
+} from "../../../../packages/react/src/index.js";
+import { ArrowRightIcon, PaletteIcon, BellSimpleIcon, RobotIcon, GlobeIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import { CATEGORIES } from "../lib/categories.js";
+import { DOCS, Code, firstSentence, startViewTransition } from "../lib/site.js";
+
+const SOTAQUES = [
+  { id: "yorgute", label: "Yorgute", desc: "lilás, amarelo e contorno preto" },
+  { id: "limpo", label: "Limpo", desc: "neutro, ponto de partida" },
+  { id: "saudade", label: "Saudade", desc: "azul e rosa" },
+  { id: "madrugada", label: "Madrugada", desc: "escuro, alto contraste" },
+  { id: "nebulosa", label: "Nebulosa", desc: "escuro, roxo e dourado" },
+];
+
+function Showcase() {
+  const [liked, setLiked] = useState(true);
+  return (
+    <div className="v-showcase" aria-label="Exemplo com componentes de verdade" role="group">
+      <Card as="div" className="v-showcase__post">
+        <Stack gap={12}>
+          <Stack direction="horizontal" justify="between" align="center">
+            <UserIdentity handle="ana" name="Ana Souza" meta={<RelativeTime date={new Date(Date.now() - 12 * 60000)} />} />
+            <Tag tone="accent" shape="flag">Surf BH</Tag>
+          </Stack>
+          <SocialText text="Aula aberta sábado na Lagoa! Quem topa? @bia @caio #surfbh" mentionHref={(u) => `#c-user-identity`} hashtagHref={() => "#c-composer"} />
+          <ReactionBar likes={liked ? 24 : 23} replies={5} liked={liked} onToggleLike={() => setLiked((v) => !v)} onReply={() => {}} />
+        </Stack>
+      </Card>
+      <Card as="div" className="v-showcase__side">
+        <Stack gap={16}>
+          <Stack direction="horizontal" gap={12} align="center">
+            <LiveIndicator status="online"><Avatar name="Bia Lima" /></LiveIndicator>
+            <Stack gap={0}><strong>Bia Lima</strong><span className="v-muted">online agora</span></Stack>
+            <Badge count={3} label="3 avisos"><Icon size="lg"><BellSimpleIcon /></Icon></Badge>
+          </Stack>
+          <Switch defaultChecked>Amizades veem meus recados</Switch>
+          <SegmentedControl label="Ver espaços como" options={[{ value: "grade", label: "Grade" }, { value: "lista", label: "Lista" }]} fullWidth />
+          <ProgressBar value={70} label="Enviando foto" showValue />
+        </Stack>
+      </Card>
+    </div>
+  );
+}
+
+export function Home({ sotaque, setSotaque }: { sotaque: string; setSotaque: (s: string) => void }) {
+  return (
+    <div className="v-home">
+      <section className="v-hero">
+        <div className="v-hero__text">
+          <Heading level={1} size="display" tabIndex={-1} id="v-h1">O design system do Yorgute, aberto pra qualquer produto.</Heading>
+          <p className="v-lede">{DOCS.length} componentes acessíveis, pt-BR primeiro e prontos pra IA. Troque o sotaque e a marca inteira muda junto, sem perder contraste. Licença MIT.</p>
+          <Stack direction="horizontal" gap={8} wrap>
+            <Button href="#componentes" endIcon={<ArrowRightIcon />}>Ver os componentes</Button>
+            <Button href="#sotaque" variant="accent" startIcon={<PaletteIcon />}>Crie seu sotaque</Button>
+          </Stack>
+          <div className="v-sotaques" role="group" aria-label="Experimente um sotaque">
+            <span className="v-muted">Experimente um sotaque:</span>
+            <div className="v-sotaques__list">
+              {SOTAQUES.map((s) => (
+                <button key={s.id} type="button" className="v-sotaque-chip" aria-pressed={sotaque === s.id} onClick={() => startViewTransition(() => setSotaque(s.id))} data-sotaque={s.id}>
+                  <span className="v-sotaque-chip__dots" aria-hidden="true"><i /><i /><i /></span>
+                  <span>{s.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <Showcase />
+      </section>
+
+      <section className="v-stats" aria-label="Em números">
+        {[[String(DOCS.length), "componentes"], ["5", "sotaques"], ["150", "pares de contraste, todos passam"], ["3", "idiomas: pt-BR, en, es"], ["MIT", "pra usar em qualquer produto"]].map(([n, l]) => (
+          <div key={l} className="v-stat"><strong>{n}</strong><span>{l}</span></div>
+        ))}
+      </section>
+
+      <section className="v-band">
+        <Heading level={2}>Começar</Heading>
+        <div className="v-start">
+          <Code label="Instalar" code={`npm i @yorgute/ds @yorgute/tokens @phosphor-icons/react`} />
+          <Code label="Usar" code={`import "@yorgute/tokens/tokens.css";\nimport "@yorgute/ds/styles.css";\nimport { ThemeProvider, Button } from "@yorgute/ds";\n\n<ThemeProvider sotaque="yorgute" locale="pt-BR" global>\n  <Button>Publicar</Button>\n</ThemeProvider>`} />
+        </div>
+        <p className="v-muted">Ainda não está no npm: a versão 0.1.0 sai em breve. Enquanto isso, clone o repositório e rode <Kbd>npm run play</Kbd>.</p>
+      </section>
+
+      <section className="v-band">
+        <Heading level={2}>Por função</Heading>
+        <div className="v-grid">
+          {CATEGORIES.map((c) => (
+            <Card key={c.id} as="div" title={c.title} href={`#componentes`} eyebrow={`${c.items.length} componentes`}>
+              <p className="v-muted" style={{ margin: 0 }}>{c.description}</p>
+              <p className="v-chips">{c.items.slice(0, 5).join(" · ")}{c.items.length > 5 ? " …" : ""}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="v-band v-why">
+        <Heading level={2}>Por que mais um design system</Heading>
+        <div className="v-grid">
+          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><CheckCircleIcon /></Icon>Contraste garantido no build</Stack>}>Cada sotaque passa por 30 pares que existem na tela, do texto no hover à borda do campo. Se um falhar, o build falha.</Card>
+          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><GlobeIcon /></Icon>pt-BR primeiro</Stack>}>Microcopy, documentação e exemplos nascem em português do Brasil. Inglês e espanhol vêm junto, nenhum texto fixo no componente.</Card>
+          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><PaletteIcon /></Icon>Sotaques, não só temas</Stack>}>A mesma interface fala com o jeito da sua marca. Troca com um atributo, até numa área só da página.</Card>
+          <Card as="div" title={<Stack direction="horizontal" gap={8} align="center"><Icon><RobotIcon /></Icon>Feito pra IA ler</Stack>}>Cada página tem "Copiar pra IA". O repositório traz <code className="v-code-inline">llms.txt</code> e <code className="v-code-inline">AGENTS.md</code>: a IA usa o componente certo em vez de inventar.</Card>
+        </div>
+        <Alert status="info" title="Feito com Yorgute DS">Esta Vitrine é montada com os próprios componentes: cabeçalho, menu, busca ⌘K, tabelas e cartões.</Alert>
+      </section>
+
+      <section className="v-band">
+        <Heading level={2}>Comece por estes</Heading>
+        <div className="v-grid">
+          {["Button", "Field", "Dialog", "Feed", "CommandPalette", "ThemeProvider"].map((n) => DOCS.find((d) => d.name === n)!).map((d) => (
+            <Card key={d.name} as="div" title={d.name} href={`#c-${d.slug}`}><span className="v-muted">{firstSentence(d.description)}</span></Card>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

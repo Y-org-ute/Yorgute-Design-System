@@ -2,13 +2,14 @@
 // Acha sozinho todo arquivo *.vitrine.tsx dos componentes e mostra as cenas.
 import { mkdirSync, watch } from "node:fs";
 import { join } from "node:path";
-import { here, root, generate, buildTokens, esbuildOptions, esbuild } from "./shared.mjs";
+import { here, root, generate, buildTokens, buildDocs, esbuildOptions, esbuild } from "./shared.mjs";
 
 const out = join(here, "public", "build");
 mkdirSync(out, { recursive: true });
 
 buildTokens();
 const count = generate();
+buildDocs();
 
 const ctx = await esbuild.context(esbuildOptions(out, false));
 await ctx.watch();

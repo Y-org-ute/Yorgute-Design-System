@@ -1,13 +1,14 @@
 // npm run vitrine:build · gera a Vitrine estática em apps/vitrine/dist (dá pra abrir em qualquer hospedagem).
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { here, generate, buildTokens, esbuildOptions, esbuild } from "./shared.mjs";
+import { here, generate, buildTokens, buildDocs, esbuildOptions, esbuild } from "./shared.mjs";
 
 const dist = join(here, "dist");
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 buildTokens();
 const count = generate();
+buildDocs();
 await esbuild.build(esbuildOptions(dist, true));
 
 // Mesma página do dev, com caminhos relativos e sem o recarregamento automático.

@@ -42,7 +42,7 @@ export function ColorPicker({ label, value, defaultValue = "#6d47c0", onValueCha
         <span className={["yds-control", "yds-color__hex", !hexToRgb(draft) && "yds-control--invalid"].filter(Boolean).join(" ")}>
           <input id={`${id}-hex`} className="yds-control__input" value={draft} maxLength={7} spellCheck={false} autoComplete="off" aria-describedby={[descId, contrastWith ? `${id}-contrast` : null].filter(Boolean).join(" ") || undefined} onChange={(e) => { const v = e.target.value.startsWith("#") ? e.target.value : `#${e.target.value}`; setDraft(v); if (hexToRgb(v)) set(v.toLowerCase()); }} />
         </span>
-        {contrastWith ? <span className="yds-color__preview" aria-hidden="true" style={{ background: contrastWith, color }}>Aa</span> : null}
+        {contrastWith ? <span className="yds-color__preview" aria-hidden="true" data-sample="Aa" style={{ background: contrastWith, color }} /> : null}
       </div>
       {contrastWith && ratio !== null ? (
         <div className="yds-color__contrast">

@@ -1,0 +1,156 @@
+import { createElement, useEffect, useRef, useState } from "react";
+import {
+  Breadcrumbs, Heading, Tag, Table, Stack, SegmentedControl, ThemeProvider, StatusLabel, Spinner, Link, Button, Card, Icon,
+} from "../../../../packages/react/src/index.js";
+import { ArrowLeftIcon, ArrowRightIcon, GithubLogoIcon, SparkleIcon } from "@phosphor-icons/react";
+import examples from "../../.cache/examples.js";
+import { DOCS, REPO, Code, Rich, copy, firstSentence, type ExampleDoc, type PageDoc } from "../lib/site.js";
+import { categoryOf, CATEGORIES, FORMERLY } from "../lib/categories.js";
+import { checkA11y } from "../lib/axe.js";
+import { useToast } from "../../../../packages/react/src/index.js";
+
+const SOTAQUES = ["página", "limpo", "madrugada", "yorgute", "nebulosa", "saudade"];
+
+function A11yCheck({ target, deps }: { target: React.RefObject<HTMLDivElement | null>; deps: unknown[] }) {
+  const [state, setState] = useState<{ status: "idle" | "running" | "done" | "error"; version?: string; violations?: { id: string; help: string; count: number }[] }>({ status: "idle" });
+  useEffect(() => {
+    let alive = true;
+    const t = setTimeout(async () => {
+      if (!target.current) return;
+      setState({ status: "running" });
+      try {
+        const r = await checkA11y(target.current);
+        if (alive) setState({ status: "done", ...r });
+      } catch {
+        if (alive) setState({ status: "error" });
+      }
+    }, 500);
+    return () => { alive = false; clearTimeout(t); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  if (state.status === "idle" || state.status === "running") return <span className="v-a11y"><Spinner size="sm" decorative /> Conferindo acessibilidade…</span>;
+  if (state.status === "error") return <span className="v-a11y">A checagem automática não carregou (sem internet?).</span>;
+  if (!state.violations!.length) return <StatusLabel status="success" dot>axe-core {state.version}: nenhum problema WCAG 2.2 AA</StatusLabel>;
+  return (
+    <div className="v-a11y v-a11y--fail" role="status">
+      <StatusLabel status="danger" dot>axe-core {state.version}: {state.violations!.length} problema(s)</StatusLabel>
+      <ul>{state.violations!.map((v) => <li key={v.id}><code>{v.id}</code> · {v.help} ({v.count})</li>)}</ul>
+    </div>
+  );
+}
+
+function Example({ ex }: { ex: ExampleDoc }) {
+  const [sotaque, setSotaque] = useState("página");
+  const stage = useRef<HTMLDivElement>(null);
+  const Comp = examples[ex.module]?.[ex.id] as (() => React.ReactElement) | undefined;
+  const id = `ex-${ex.id.toLowerCase()}`;
+  return (
+    <section className="v-example" aria-labelledby={id}>
+      <div className="v-example__head">
+        <Heading level={3} size="sm" id={id}>{ex.title}</Heading>
+        {ex.description ? <p className="v-muted"><Rich text={ex.description} /></p> : null}
+      </div>
+      <ThemeProvider sotaque={sotaque === "página" ? undefined : sotaque} className="v-example__stage">
+        <div ref={stage} className="v-example__inner">{Comp ? createElement(Comp) : null}</div>
+      </ThemeProvider>
+      <div className="v-example__tools">
+        <SegmentedControl label={`Sotaque do exemplo ${ex.title}`} value={sotaque} onValueChange={setSotaque} options={SOTAQUES.map((s) => ({ value: s, label: s === "página" ? "Da página" : s[0].toUpperCase() + s.slice(1) }))} />
+        <A11yCheck target={stage} deps={[ex.id, sotaque]} />
+      </div>
+      <Code code={ex.code} label="Código do exemplo" />
+    </section>
+  );
+}
+
+function forAI(p: PageDoc) {
+  const lines = [`# ${p.name} (@yorgute/ds)`, "", p.description.replace(/\s*\n\s*/g, " "), "", "```tsx", `import { ${p.components.map((c) => c.name).join(", ")} } from "@yorgute/ds";`, "```", ""];
+  for (const c of p.components) {
+    lines.push(`## ${c.name} props`, "", "| prop | tipo | padrão | descrição |", "|---|---|---|---|");
+    for (const pr of c.props) lines.push(`| ${pr.name}${pr.optional ? "" : " (obrigatória)"} | \`${pr.type.replace(/\|/g, "\\|")}\` | ${pr.default ?? ""} | ${pr.description.replace(/\s*\n\s*/g, " ")} |`);
+    const inh = Object.entries(c.inherited).map(([k, v]) => `${v} de ${k}`).join(", ");
+    if (inh) lines.push("", `Também aceita: ${inh}.`);
+    lines.push("");
+  }
+  for (const e of p.examples) lines.push(`## Exemplo: ${e.title}`, "", "```tsx", e.code, "```", "");
+  lines.push("Regras: só tokens --yds-*; sotaque via data-sotaque ou ThemeProvider; ícones Phosphor dentro de <Icon>; textos de interface vêm do YdsProvider.");
+  return lines.join("\n");
+}
+
+export function ComponentPage({ page }: { page: PageDoc }) {
+  const toast = useToast();
+  const cat = categoryOf(page.name);
+  const order = CATEGORIES.flatMap((c) => c.items);
+  const i = order.indexOf(page.name);
+  const prev = DOCS.find((d) => d.name === order[i - 1]);
+  const next = DOCS.find((d) => d.name === order[i + 1]);
+  const usesBase = page.baseUI;
+  const swatch = (t: string) => t.startsWith("--yds-color-");
+  return (
+    <article className="v-page">
+      <Breadcrumbs items={[{ label: "Componentes", href: "#componentes" }, { label: cat?.title ?? "", href: `#componentes` }, { label: page.name }]} />
+      <header className="v-page__head">
+        <Heading level={1} size="display" tabIndex={-1} id="v-h1">{page.name}</Heading>
+        <Stack direction="horizontal" gap={8} wrap>
+          {cat ? <Tag tone="primary">{cat.title}</Tag> : null}
+          <Tag>{usesBase ? "Base UI por baixo" : "HTML nativo"}</Tag>
+          {page.components.length > 1 ? <Tag>{page.components.length} peças</Tag> : null}
+          {FORMERLY[page.name] ? <Tag>Antes: {FORMERLY[page.name].join(", ")}</Tag> : null}
+        </Stack>
+        <p className="v-lede"><Rich text={page.description.replace(/\s*\n\s*/g, " ")} /></p>
+        <Stack direction="horizontal" gap={8} wrap>
+          <Button variant="accent" startIcon={<SparkleIcon />} onClick={async () => { const ok = await copy(forAI(page)); toast.show(ok ? { title: "Copiado pra IA", description: "Cole no Claude, Cursor ou Copilot.", status: "success" } : { title: "Não deu pra copiar", status: "danger" }); }}>Copiar pra IA</Button>
+          <Button variant="neutral" href={`${REPO}/tree/main/packages/react/src/components/${page.name}`} startIcon={<GithubLogoIcon />}>Código no GitHub</Button>
+        </Stack>
+      </header>
+
+      <Code code={`import { ${page.components.map((c) => c.name).join(", ")} } from "@yorgute/ds";`} label="Importar" />
+
+      <Heading level={2}>Exemplos</Heading>
+      {page.examples.map((ex) => <Example key={ex.id} ex={ex} />)}
+
+      <Heading level={2}>Props</Heading>
+      {page.components.map((c) => (
+        <section key={c.name} className="v-props">
+          {page.components.length > 1 ? <p className="v-props__desc"><strong>{c.name}</strong>{c.description ? <> · <Rich text={firstSentence(c.description)} /></> : null}</p> : null}
+          {c.props.length ? (
+            <Table caption={`Props do ${c.name}`} captionHidden>
+              <thead><tr><th scope="col">Prop</th><th scope="col">Tipo</th><th scope="col">Padrão</th><th scope="col">Pra quê</th></tr></thead>
+              <tbody>
+                {c.props.map((p) => (
+                  <tr key={p.name}>
+                    <td><code className="v-code-inline">{p.name}</code>{p.optional ? null : <span className="v-required"> obrigatória</span>}</td>
+                    <td><code className="v-type">{p.type}</code></td>
+                    <td>{p.default ? <code className="v-code-inline">{p.default}</code> : <span className="v-muted">·</span>}</td>
+                    <td><Rich text={p.description.replace(/\s*\n\s*/g, " ")} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          ) : null}
+          {Object.keys(c.inherited).length ? (
+            <p className="v-muted">
+              Também aceita {Object.entries(c.inherited).map(([k, v], j) => (
+                <span key={k}>{j ? " e " : ""}{k === "Base UI" ? <Link href="https://base-ui.com/react/overview/quick-start" external>{v} props do Base UI</Link> : `${v} atributos de HTML`}</span>
+              ))}.
+            </p>
+          ) : null}
+        </section>
+      ))}
+
+      {page.tokens.length ? (
+        <>
+          <Heading level={2}>Tokens que ele usa</Heading>
+          <p className="v-muted">Mude o sotaque e esses valores mudam juntos. Nenhuma cor ou medida fica solta no componente.</p>
+          <ul className="v-tokens">
+            {page.tokens.map((t) => <li key={t}>{swatch(t) ? <span className="v-tokens__swatch" style={{ background: `var(${t})` }} aria-hidden="true" /> : null}<code>{t}</code></li>)}
+          </ul>
+        </>
+      ) : null}
+
+      <nav className="v-pager" aria-label="Outros componentes">
+        {prev ? <Card title={<span className="v-pager__label"><Icon size="sm"><ArrowLeftIcon /></Icon> {prev.name}</span>} href={`#c-${prev.slug}`} tone="flat" eyebrow="Anterior" as="div" /> : <span />}
+        {next ? <Card title={<span className="v-pager__label">{next.name} <Icon size="sm"><ArrowRightIcon /></Icon></span>} href={`#c-${next.slug}`} tone="flat" eyebrow="Próximo" as="div" /> : <span />}
+      </nav>
+    </article>
+  );
+}

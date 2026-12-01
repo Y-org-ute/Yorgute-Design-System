@@ -28,6 +28,8 @@ export function generate() {
   return vitrines.length;
 }
 
+export const buildDocs = () => execFileSync(process.execPath, [join(here, "docgen.mjs")], { stdio: "inherit" });
+
 export const buildTokens = () => execFileSync(process.execPath, [join(root, "packages", "tokens", "scripts", "build.mjs")], { stdio: "inherit" });
 
 // Os imports com .js nos fontes apontam pros .ts/.tsx (padrão NodeNext).
@@ -52,7 +54,7 @@ export const esbuildOptions = (outdir, production) => ({
   jsx: "automatic",
   sourcemap: !production,
   minify: production,
-  loader: { ".tsx": "tsx", ".ts": "ts" },
+  loader: { ".tsx": "tsx", ".ts": "ts", ".json": "json" },
   resolveExtensions: [".tsx", ".ts", ".jsx", ".js", ".css"],
   plugins: [jsToTs],
   define: { "process.env.NODE_ENV": production ? '"production"' : '"development"' },

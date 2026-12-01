@@ -23,6 +23,15 @@ Juntar ou renomear: Button + ButtonLink, CheckboxControl + CheckboxOption, Radio
 
 Fica fora do núcleo: DocHeader, DocSection, ComponentsIndexDrawer e TokenTable (vão pra Vitrine); BrandLogo, LegalOverlay, PageIntro, SpaceCoverHeader, PublicPageShell e os cards de atividade (vão pro app de exemplo).
 
+## Vitrine
+
+- [x] Página por componente gerada do código (props do TypeScript, tokens do CSS, exemplos que são o próprio código)
+- [x] Crie seu sotaque: 2 cores viram os 30 papéis com contraste garantido (testado em 2.060 combinações aleatórias)
+- [x] axe-core ao vivo em cada exemplo; 0 problemas WCAG 2.2 AA nos 89 exemplos e nos 5 sotaques
+- [x] Busca ⌘K (inclusive por nome antigo) e Copiar pra IA
+- [ ] Conteúdo "quando usar / quando não usar" escrito à mão pra cada componente
+- [ ] No ar num endereço público (GitHub Pages ou Vercel)
+
 ## v1.0 · essencial (14) ✓
 
 - [x] Dialog, Alert dialog, Badge, Card, Field, Fieldset, Progress bar, Search input, Separator, Skip link, Spinner, Stack / layout, Theme provider, Visually hidden

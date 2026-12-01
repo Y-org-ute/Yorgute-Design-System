@@ -1,7 +1,7 @@
-.yds-segmented { display: inline-grid; gap: var(--yds-space-4); margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--yds-font-family-text); }
+.yds-segmented { display: inline-grid; max-width: 100%; gap: var(--yds-space-4); margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--yds-font-family-text); }
 .yds-segmented--full { display: grid; }
 .yds-segmented__legend { padding: 0; margin-bottom: var(--yds-space-4); font-size: var(--yds-font-size-control); font-weight: var(--yds-font-weight-bold); color: var(--yds-color-text-primary); }
-.yds-segmented__track { display: inline-flex; gap: var(--yds-space-4); padding: var(--yds-space-4); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-full); background: var(--yds-color-bg-hover); }
+.yds-segmented__track { display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: var(--yds-space-4); padding: var(--yds-space-4); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); border-radius: var(--yds-radius-full); background: var(--yds-color-bg-hover); }
 .yds-segmented--full .yds-segmented__track { display: flex; }
 .yds-segmented--full .yds-segmented__option { flex: 1; }
 .yds-segmented__option { position: relative; display: flex; cursor: pointer; }

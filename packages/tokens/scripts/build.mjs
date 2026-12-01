@@ -47,43 +47,10 @@ const varName = (path) => `--${PREFIX}-${path.join("-")}`;
 // Contraste WCAG 2.x
 const lum = ([r, g, b]) => [r, g, b].map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-// Pares que existem de verdade na tela (mapeados nos componentes). `mix(a, %, b)` imita o color-mix do CSS.
-// Texto precisa de 4,5:1 (WCAG 1.4.3). Elemento gráfico e borda de controle, 3:1 (WCAG 1.4.11).
-const mix = (a, pct, b) => ({ mix: [a, pct, b] });
-const TEXT_PAIRS = [
-  ["texto principal / superfície", "color.text.primary", "color.bg.surface"],
-  ["texto principal / fundo", "color.text.primary", "color.bg.base"],
-  ["texto principal / hover", "color.text.primary", "color.bg.hover"],
-  ["texto secundário / superfície", "color.text.secondary", "color.bg.surface"],
-  ["texto secundário / fundo", "color.text.secondary", "color.bg.base"],
-  ["texto secundário / hover", "color.text.secondary", "color.bg.hover"],
-  ["texto / destaque suave (principal)", "color.text.primary", "color.primary.soft"],
-  ["texto / destaque suave (amarelinho)", "color.text.primary", "color.accent.soft"],
-  ["botão principal", "color.primary.on", "color.primary.default"],
-  ["botão principal no hover", "color.primary.on", "color.primary.strong"],
-  ["botão de destaque", "color.accent.on", "color.accent.default"],
-  ["botão de destaque no hover", "color.accent.on", "color.accent.strong"],
-  ["sucesso / fundo de sucesso", "color.feedback.success.fg", "color.feedback.success.bg"],
-  ["perigo / fundo de perigo", "color.feedback.danger.fg", "color.feedback.danger.bg"],
-  ["informação / fundo de informação", "color.feedback.info.fg", "color.feedback.info.bg"],
-  ["sucesso no hover", "color.feedback.success.fg", mix("color.feedback.success.accent", 20, "color.feedback.success.bg")],
-  ["perigo no hover", "color.feedback.danger.fg", mix("color.feedback.danger.accent", 20, "color.feedback.danger.bg")],
-  ["mensagem de sucesso / superfície", "color.feedback.success.fg", "color.bg.surface"],
-  ["mensagem de erro / superfície", "color.feedback.danger.fg", "color.bg.surface"],
-  ["informação / superfície", "color.feedback.info.fg", "color.bg.surface"],
-  ["avatar cor 1", "color.text.primary", mix("color.primary.strong", 40, "color.bg.surface")],
-  ["avatar cor 2", "color.text.primary", mix("color.accent.strong", 35, "color.bg.surface")],
-  ["avatar cor 3", "color.text.primary", mix("color.feedback.success.accent", 40, "color.bg.surface")],
-  ["avatar cor 4", "color.text.primary", mix("color.feedback.danger.accent", 40, "color.bg.surface")],
-  ["avatar cor 5", "color.text.primary", mix("color.feedback.info.accent", 40, "color.bg.surface")],
-];
-const GRAPHIC_PAIRS = [
-  ["borda de campo / superfície", "color.border.field", "color.bg.surface"],
-  ["borda de campo / fundo", "color.border.field", "color.bg.base"],
-  ["marca gráfica / superfície", "color.primary.mark", "color.bg.surface"],
-  ["marca gráfica / fundo", "color.primary.mark", "color.bg.base"],
-  ["marca gráfica / trilho", "color.primary.mark", "color.bg.hover"],
-];
+// Pares que existem de verdade na tela: src/pairs.json (o gerador de sotaque da Vitrine usa o mesmo arquivo).
+const PAIRS = read(join(pkg, "src", "pairs.json"));
+const TEXT_PAIRS = PAIRS.text.map((p) => [p.label, p.fg, p.bg]);
+const GRAPHIC_PAIRS = PAIRS.graphic.map((p) => [p.label, p.fg, p.bg]);
 
 const base = flatten(read(join(pkg, "src", "base.tokens.json")));
 const sotDir = join(root, "sotaques");

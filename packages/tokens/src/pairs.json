@@ -1,0 +1,199 @@
+{
+  "$description": "Pares de contraste que existem na tela (mapeados nos componentes). Texto: 4,5:1 (WCAG 1.4.3). Gráfico: 3:1 (WCAG 1.4.11). Usado pelo build dos tokens e pelo gerador de sotaque da Vitrine.",
+  "text": [
+    {
+      "label": "texto principal / superfície",
+      "fg": "color.text.primary",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "texto principal / fundo",
+      "fg": "color.text.primary",
+      "bg": "color.bg.base"
+    },
+    {
+      "label": "texto principal / hover",
+      "fg": "color.text.primary",
+      "bg": "color.bg.hover"
+    },
+    {
+      "label": "texto secundário / superfície",
+      "fg": "color.text.secondary",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "texto secundário / fundo",
+      "fg": "color.text.secondary",
+      "bg": "color.bg.base"
+    },
+    {
+      "label": "texto secundário / hover",
+      "fg": "color.text.secondary",
+      "bg": "color.bg.hover"
+    },
+    {
+      "label": "texto / destaque suave (principal)",
+      "fg": "color.text.primary",
+      "bg": "color.primary.soft"
+    },
+    {
+      "label": "texto / destaque suave (amarelinho)",
+      "fg": "color.text.primary",
+      "bg": "color.accent.soft"
+    },
+    {
+      "label": "botão principal",
+      "fg": "color.primary.on",
+      "bg": "color.primary.default"
+    },
+    {
+      "label": "botão principal no hover",
+      "fg": "color.primary.on",
+      "bg": "color.primary.strong"
+    },
+    {
+      "label": "botão de destaque",
+      "fg": "color.accent.on",
+      "bg": "color.accent.default"
+    },
+    {
+      "label": "botão de destaque no hover",
+      "fg": "color.accent.on",
+      "bg": "color.accent.strong"
+    },
+    {
+      "label": "sucesso / fundo de sucesso",
+      "fg": "color.feedback.success.fg",
+      "bg": "color.feedback.success.bg"
+    },
+    {
+      "label": "perigo / fundo de perigo",
+      "fg": "color.feedback.danger.fg",
+      "bg": "color.feedback.danger.bg"
+    },
+    {
+      "label": "informação / fundo de informação",
+      "fg": "color.feedback.info.fg",
+      "bg": "color.feedback.info.bg"
+    },
+    {
+      "label": "sucesso no hover",
+      "fg": "color.feedback.success.fg",
+      "bg": {
+        "mix": [
+          "color.feedback.success.accent",
+          20,
+          "color.feedback.success.bg"
+        ]
+      }
+    },
+    {
+      "label": "perigo no hover",
+      "fg": "color.feedback.danger.fg",
+      "bg": {
+        "mix": [
+          "color.feedback.danger.accent",
+          20,
+          "color.feedback.danger.bg"
+        ]
+      }
+    },
+    {
+      "label": "mensagem de sucesso / superfície",
+      "fg": "color.feedback.success.fg",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "mensagem de erro / superfície",
+      "fg": "color.feedback.danger.fg",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "informação / superfície",
+      "fg": "color.feedback.info.fg",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "avatar cor 1",
+      "fg": "color.text.primary",
+      "bg": {
+        "mix": [
+          "color.primary.strong",
+          40,
+          "color.bg.surface"
+        ]
+      }
+    },
+    {
+      "label": "avatar cor 2",
+      "fg": "color.text.primary",
+      "bg": {
+        "mix": [
+          "color.accent.strong",
+          35,
+          "color.bg.surface"
+        ]
+      }
+    },
+    {
+      "label": "avatar cor 3",
+      "fg": "color.text.primary",
+      "bg": {
+        "mix": [
+          "color.feedback.success.accent",
+          40,
+          "color.bg.surface"
+        ]
+      }
+    },
+    {
+      "label": "avatar cor 4",
+      "fg": "color.text.primary",
+      "bg": {
+        "mix": [
+          "color.feedback.danger.accent",
+          40,
+          "color.bg.surface"
+        ]
+      }
+    },
+    {
+      "label": "avatar cor 5",
+      "fg": "color.text.primary",
+      "bg": {
+        "mix": [
+          "color.feedback.info.accent",
+          40,
+          "color.bg.surface"
+        ]
+      }
+    }
+  ],
+  "graphic": [
+    {
+      "label": "borda de campo / superfície",
+      "fg": "color.border.field",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "borda de campo / fundo",
+      "fg": "color.border.field",
+      "bg": "color.bg.base"
+    },
+    {
+      "label": "marca gráfica / superfície",
+      "fg": "color.primary.mark",
+      "bg": "color.bg.surface"
+    },
+    {
+      "label": "marca gráfica / fundo",
+      "fg": "color.primary.mark",
+      "bg": "color.bg.base"
+    },
+    {
+      "label": "marca gráfica / trilho",
+      "fg": "color.primary.mark",
+      "bg": "color.bg.hover"
+    }
+  ]
+}

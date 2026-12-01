@@ -70,6 +70,10 @@ export function buttonClassName({
     .join(" ");
 }
 
+/**
+ * Botão pra uma ação. Com `href`, vira link com a mesma aparência (junta Button e ButtonLink).
+ * Só ícone? Passe `aria-label`. Carregando, mantém o foco e anuncia pro leitor de tela.
+ */
 export function Button(props: ButtonProps) {
   const { messages } = useYds();
   const {

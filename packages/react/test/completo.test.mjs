@@ -96,6 +96,7 @@ test("Stepper: lista ordenada, passo atual com aria-current", () => {
 
 test("Carousel: região com roledescription e slides numerados", () => {
   const out = html(h(Carousel, { label: "Fotos" }, h("img", { alt: "a" }), h("img", { alt: "b" }), h("img", { alt: "c" })));
+  assert.doesNotMatch(out, /<ul/);
   assert.match(out, /aria-roledescription="Carrossel"/);
   assert.match(out, /aria-label="2 de 3"/);
   assert.match(out, /aria-label="Anterior"[^>]*disabled=""/);

@@ -2,7 +2,7 @@
 
 **O design system do [Yorgute](https://yorgute.com), aberto pra qualquer produto.** Brasileiro, pt-BR primeiro e pronto pra IA. É o mesmo sistema que roda o Yorgute, uma rede social sem algoritmo de engajamento, agora com sotaques pra vestir qualquer marca.
 
-> 🚧 **Versão 0, quase lá.** Já funciona: tokens em DTCG, os 5 sotaques e 88 componentes (onda Base, v1.0 essencial, v1.1 completo e v1.2 kit social). Falta publicar no npm e a Vitrine no ar (veja o [ROADMAP](./ROADMAP.md)).
+> 🚧 **Versão 0, quase lá.** Já funciona: tokens em DTCG, os 5 sotaques e 88 componentes (onda Base, v1.0 essencial, v1.1 completo e v1.2 kit social). Falta publicar no npm e pôr a Vitrine num endereço público (veja o [ROADMAP](./ROADMAP.md)).
 
 ## Por que mais um design system
 
@@ -47,9 +47,12 @@ Por quê e como: [decisão 0006](./docs/decisoes/0006-icones-phosphor.md).
 
 ## Testar os componentes
 
+A **Vitrine** é o site de docs, feito com o próprio DS: uma página por componente, com props geradas do código, exemplos vivos, checagem de acessibilidade ao vivo (axe-core) e o gerador **Crie seu sotaque**. Veja `apps/vitrine/README.md`.
+
 ```bash
 npm install
-npm run play      # playground interativo em localhost:4321, recarrega sozinho
+npm run play      # Vitrine em localhost:4321, recarrega sozinho
+npm run vitrine:build  # Vitrine estática em apps/vitrine/dist
 npm test          # tokens + testes de renderização e acessibilidade
 npm run preview   # página estática com todas as cenas nos 5 sotaques lado a lado
 ```

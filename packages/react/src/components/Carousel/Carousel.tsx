@@ -18,7 +18,7 @@ export type CarouselProps = {
  */
 export function Carousel({ label, children, perView = 1, className }: CarouselProps) {
   const { messages } = useYds();
-  const track = useRef<HTMLUListElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const slides = Children.toArray(children);
   const [edge, setEdge] = useState({ start: true, end: slides.length <= perView });
   const update = useCallback(() => {
@@ -38,11 +38,11 @@ export function Carousel({ label, children, perView = 1, className }: CarouselPr
   };
   return (
     <section aria-roledescription={messages.carousel} aria-label={label} className={["yds-carousel", className].filter(Boolean).join(" ")} style={{ ["--yds-carousel-per-view" as string]: perView }}>
-      <ul ref={track} className="yds-carousel__track" onScroll={update} tabIndex={0}>
+      <div ref={track} className="yds-carousel__track" onScroll={update} tabIndex={0}>
         {slides.map((child, i) => (
-          <li key={i} role="group" aria-roledescription="slide" aria-label={messages.slide(i + 1, slides.length)} className="yds-carousel__slide">{child}</li>
+          <div key={i} role="group" aria-roledescription="slide" aria-label={messages.slide(i + 1, slides.length)} className="yds-carousel__slide">{child}</div>
         ))}
-      </ul>
+      </div>
       {slides.length > perView ? (
         <div className="yds-carousel__controls">
           <button type="button" className="yds-carousel__button" aria-label={messages.previousSlide} onClick={() => go(-1)} disabled={edge.start}><ChevronLeftIcon /></button>

@@ -17,3 +17,5 @@
 .yds-color__ratio--pass .yds-color__mark, .yds-color__ratio--fail .yds-color__mark { color: var(--yds-color-bg-surface); background: var(--yds-color-feedback-success-fg); font-size: var(--yds-font-size-label); }
 .yds-color__ratio--fail .yds-color__mark { background: var(--yds-color-feedback-danger-fg); }
 .yds-color__fix { display: inline-block; width: var(--yds-space-16); height: var(--yds-space-16); border-radius: var(--yds-radius-sm); border: var(--yds-stroke-thin) solid var(--yds-color-border-default); vertical-align: middle; }
+/* A amostra mostra a cor mesmo quando ela não passa: é prévia, não texto (por isso vem do CSS). */
+.yds-color__preview::before { content: attr(data-sample); }
