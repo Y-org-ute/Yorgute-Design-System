@@ -1,7 +1,7 @@
 import {
   AppShell, Header, SplitLayout, Stack, Separator, Footer, ThemeProvider, VisuallyHidden, MadeWithYorgute, NavList, Heading, Button, Link, Avatar, Menu, MenuItem, Card,
 } from "../../../../packages/react/src/index.js";
-import { HouseIcon, ChatCircleIcon } from "@phosphor-icons/react";
+import { HouseIcon, ChatCircleIcon, GoogleLogoIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
 
 /** Casca da página
 Grid 280 · 1fr a partir de 900px, com o link de pular pro conteúdo. */
@@ -49,9 +49,9 @@ export function Stack_basico() {
 export function Separator_basico() {
   return (
     <Stack gap={16} style={{ maxWidth: 320 }}>
-      <Button variant="neutral" fullWidth>Entrar com Google</Button>
+      <Button variant="neutral" fullWidth startIcon={<GoogleLogoIcon />}>Entrar com Google</Button>
       <Separator label="ou" />
-      <Button fullWidth>Entrar com email</Button>
+      <Button fullWidth startIcon={<EnvelopeSimpleIcon />}>Entrar com email</Button>
     </Stack>
   );
 }
