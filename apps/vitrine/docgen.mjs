@@ -24,7 +24,7 @@ const rawDoc = (node) => {
   const docs = node ? ts.getJSDocCommentsAndTags(node).filter((d) => d.kind === ts.SyntaxKind.JSDoc) : [];
   const last = docs[docs.length - 1];
   if (!last) return "";
-  return last.getText().replace(/^\/\*\*\s?/, "").replace(/\s*\*\/$/, "").split("\n").map((l) => l.replace(/^\s*\* ?/, "")).join("\n").trim();
+  return last.getText().replace(/^\/\*\*\s?/, "").replace(/\s*\*\/$/, "").split("\n").map((l) => l.replace(/^\s*\* ?/, "")).join("\n").split(/\n@\w+/)[0].trim();
 };
 const doc = (sym) => rawDoc(sym?.valueDeclaration ?? sym?.declarations?.[0]);
 const isOwn = (decl) => decl && decl.getSourceFile().fileName.startsWith(src);
