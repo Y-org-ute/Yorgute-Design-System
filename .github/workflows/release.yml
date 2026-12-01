@@ -15,12 +15,13 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
-      # Publicação confiável (OIDC) e fila (npm stage) precisam do npm 11.15 ou mais novo; o Node 22 vem com o 10.
+      # Publicação confiável (OIDC) e fila (npm stage) precisam do npm 11.15 ou mais novo; garante a versão,
+      # seja qual for o npm que vem com o Node.
       - run: npm install -g npm@11
       - run: npm ci --no-audit --no-fund
       - run: npm test
@@ -28,19 +29,18 @@ jobs:
       # Com changeset pendente: abre ou atualiza o PR "chore: versionar pacotes".
       - name: PR de versão
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
+        # v2 da action (Changesets CLI 3): entradas com nome novo; o token padrão já vem do GitHub.
         with:
-          version: npm run version-packages
-          title: "chore: versionar pacotes"
-          commit: "chore: versionar pacotes"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: npm run version-packages
+          pr-title: "chore: versionar pacotes"
+          commit-message: "chore: versionar pacotes"
 
       # Sem changeset pendente: põe na fila do npm o que ainda não foi. Sem token:
       # o npm confere pelo OIDC que quem publica é este fluxo, neste repo.
       # A versão só vai pro ar quando a Natasha aprova no npmjs.com, com 2FA.
       - name: Pôr na fila do npm
-        if: steps.changesets.outputs.hasChangesets == 'false'
+        if: steps.changesets.outputs.has-changesets == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

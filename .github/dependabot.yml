@@ -1,0 +1,29 @@
+# Atualizações de dependência: o Dependabot abre PRs, que passam pelo CI e pelo mesmo fluxo de squash.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      # um PR só pras atualizações pequenas, pra não lotar a fila
+      menores:
+        update-types: [minor, patch]
+    ignore:
+      # O TypeScript 7 (versão nativa em Go) não tem a API em JavaScript que o
+      # apps/vitrine/docgen.mjs usa pra ler as props. Fica no 5.x até essa API voltar.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: "chore"
