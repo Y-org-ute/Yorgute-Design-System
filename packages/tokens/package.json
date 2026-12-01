@@ -1,6 +1,6 @@
 {
   "name": "@yorgute/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tokens do Yorgute DS em DTCG 2025.10, com CSS e JSON gerados.",
   "keywords": [
     "design-system",
